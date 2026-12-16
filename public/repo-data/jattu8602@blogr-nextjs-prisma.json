@@ -1,0 +1,1 @@
+{"name":"jattu8602/blogr-nextjs-prisma","branch":"main","state":"indexed","total":15,"trimmed":false,"paths":[".gitignore","README.md","components/","components/Header.tsx","components/Layout.tsx","components/Post.tsx","next-env.d.ts","package-lock.json","package.json","pages/","pages/_app.tsx","pages/index.tsx","pages/p/","pages/p/[id].tsx","tsconfig.json"]}

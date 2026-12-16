@@ -71,3 +71,11 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Project library and resumes
+
+- `/code` is a searchable snapshot of the public `jattu8602` account repositories, plus selected public project repositories hosted by other owners.
+- `/code/:owner/:repository` combines GitHub metadata in `src/data/repositories.json`, authored walkthroughs in `src/data/project-notes.ts`, and a lazily loaded path snapshot from `public/repo-data/`.
+- `/resumes` publishes the PDFs, matching LaTeX files and matching Overleaf projects in `public/downloads/resumes/`. The projects in `src/data/resumes.json` are keyed by the lowercase GitHub owner and repository found in each PDF’s project links. Update the PDF, source and project links together.
+
+To update a repository snapshot, use its public default branch and GitHub Trees API. Store each file as `public/repo-data/<owner>@<repository>.json` using lowercase names. Keep the original path names and append `/` for directories. Exclude environment, credential, and private key paths. Use `state: "root"` and `trimmed: true` when GitHub provides the root listing only. Use `state: "empty"` for empty repositories. The detail page always links back to GitHub for the live source tree.

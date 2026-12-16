@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - Identity and Access Management}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{11.75}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} Identity \& Access Management}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+AI and Data Science undergraduate with application authentication and authorization work using JWT token versioning, page-level RBAC, AWS Cognito and Google OAuth. Designed lifecycle and access-review controls in a Forage IAM simulation.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Identity in apps & NextAuth, AWS Cognito, Google OAuth, JWT token versioning, page-level RBAC, Clerk \\
+IAM design & Joiner/mover/leaver workflows, lifecycle provisioning, SSO, MFA, least privilege, access reviews \\
+Governance & Approval evidence, exception routing, privileged access, OIDC, SAML 2.0 and SCIM concepts \\
+Application tooling & TypeScript, Java, SQL, PostgreSQL, MongoDB, REST APIs, Git, Docker, Postman
+\end{tabularx}
+\section*{Experience}
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Implemented JWT token versioning and a hierarchical RBAC model with administrator creation and page-level permissions.
+\item Built and maintained web and Android preparation workflows for a platform serving 15,000+ users.
+\end{itemize}
+\gap
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Built API-driven frontend workflows in a NestJS monorepo using PostgreSQL and AWS Cognito; coordinated client and backend integration.
+\end{itemize}
+\section*{Selected Projects}
+\project{TechCorp IAM Solution Design}{Forage design simulation}
+\begin{itemize}
+\item Proposed HR-driven access lifecycle controls for joiners, movers, leavers and contractors.
+\item Designed centralized identity, SSO and MFA, role-based access bundles, approvals for privileged access and periodic reviews.
+\item Specified service-desk routing for exceptions and retention of request, approval and policy-decision evidence for audits.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/timetable}{Samayak Timetable Admin}}{Anugat AI engineering assignment}
+\begin{itemize}
+\item Worked on publication status and administrator workflows in an application with server-side role enforcement and request correlation IDs.
+\item Implemented status changes across the data model and UI to support controlled publication of timetable records.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/OUTLAWED}{Outlawed}}{NextAuth and session controls}
+\begin{itemize}
+\item Designed authentication with NextAuth, encrypted server-side sessions, environment-based secret management and token versioning.
+\end{itemize}
+\gap
+\project{\href{https://github.com/presentsir/attendance_app}{PresentSir | LNCT Idea Lab}}{Google authentication and Next.js}
+\begin{itemize}
+\item Contributed Google sign-in to the attendance web dashboard, alongside a Flutter interface for the wider attendance workflow.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/samadhan_tracker}{Samadhan Tracker}}{Clerk, Google OAuth, Next.js}
+\begin{itemize}
+\item Refactored task loading and GitHub progress checks in a learning dashboard that uses Clerk for sign-in and protected routes.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://github.com/jattu8602/passifloraproperties}{Passiflora Properties}:} Built property navigation and media views within a NextAuth-enabled app supporting OAuth and email sign-in.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item Cisco Networking Academy coursework: Introduction to Cybersecurity.
+\item Infosys Springboard coursework: Database Management Systems Parts 1 and 2; second prize, LNCT web competition.
+\end{itemize}
+\end{document}

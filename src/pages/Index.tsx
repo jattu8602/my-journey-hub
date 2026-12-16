@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
 import { useLenis } from "@/hooks/useLenis"
 import { useScrollProgress } from "@/hooks/useScrollProgress"
 import { Dock } from "@/components/Dock"
@@ -67,35 +68,41 @@ const projects = [
   },
   {
     title: "PresentSir.in @ Idea Lab",
+    projectPath: "/code/presentsir/attendance_app",
     description: "Smart ESP32-based attendance system combining custom microcontroller firmware with a cloud dashboard for real-time biometric processing.",
     tech: ["ESP32", "IoT", "Next.js", "Firebase"],
     links: { live: "https://presentsir.in" },
   },
   {
     title: "Outlawed.in",
+    projectPath: "/code/jattu8602/outlawed",
     description: "CLAT test prep platform with timed mock exams, instant score analytics, subscription tiers, and real-time performance tracking for 1,000+ aspirants.",
     tech: ["Next.js", "Analytics", "Payments", "Timed Tests"],
     links: { live: "https://outlawed.in" },
   },
   {
     title: "Farmcs.in @ Idea Lab",
+    projectPath: "/code/jattu8602/farmcs_starter",
     description: "Agri-tech startup combining AI, IoT sensors, and drone data feeds for crop monitoring. Conducted technical workshops for 500+ student engineers.",
     tech: ["Next.js", "MongoDB", "ESP32", "Drones"],
     links: { live: "https://farmcs.in" },
   },
   {
     title: "GoGreen (Kriyeta - Top 5)",
+    projectPath: "/code/jattu8602/gogreen",
     description: "AI-powered travel & city sustainability mobile app. Secured Top 5 out of 2,000+ teams at Kriyeta Hackathon with TomTom & Google Maps APIs.",
     tech: ["React Native", "Google Maps", "TomTom", "Clerk"],
   },
   {
     title: "Dakshedu.in",
+    projectPath: "/code/jattu8602/daksh",
     description: "Instagram-style educational social platform with high-speed media rendering, user profiles, feeds, and a scalable API-first backend.",
     tech: ["Next.js", "API Routes", "Media Delivery", "Social Graph"],
     links: { live: "https://dakshedu.in" },
   },
   {
     title: "CalmChase @ Passiflora Resorts",
+    projectPath: "/code/jattu8602/passifloraproperties",
     description: "Building 3+ production websites including real estate platform, WordPress news site, and EV mobility site as Frontend Developer Intern.",
     tech: ["WordPress", "Next.js", "Client Work", "Vercel"],
     links: { live: "https://passifloraproperties.com" },
@@ -377,6 +384,12 @@ export default function Index() {
           <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed">
             I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.
           </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <Button asChild size="sm" variant="outline">
+              <Link to="/code">Browse the project library <ArrowUpRight className="ml-1.5 size-4" aria-hidden /></Link>
+            </Button>
+            <Button asChild size="sm" variant="outline"><Link to="/resumes">View role-specific resumes</Link></Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -405,6 +418,11 @@ export default function Index() {
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                    {project.projectPath && (
+                      <Link to={project.projectPath} className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 hover:border-accent hover:underline">
+                        Project details <ArrowUpRight className="size-3.5" aria-hidden />
+                      </Link>
+                    )}
                     {project.links?.live && (
                       <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-md bg-foreground text-background px-3 py-1.5 hover:opacity-90 transition-opacity shadow-sm cursor-pointer">
                         <ExternalLink className="w-3.5 h-3.5" />

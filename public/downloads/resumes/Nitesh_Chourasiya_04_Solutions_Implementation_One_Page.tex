@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - Solutions Consulting and SaaS Implementation}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{11.55}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} Solutions / SaaS Implementation}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+Technical product builder who translates client workflows into working web, mobile and API integrations. Experience connecting authentication, payment, document-import and AI services, with an Android release and two LNCT Idea Lab projects.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Implementation & Requirements mapping, workflow configuration, bulk data imports, release validation, documentation \\
+Integrations & REST APIs, Postman, AWS Cognito, Google OAuth, Razorpay, Firebase, Google Play \\
+Troubleshooting & Docker, Linux, Git, API response checks, timeout handling, smoke tests \\
+Application systems & Next.js, TypeScript, Flutter, PostgreSQL, MongoDB, Prisma, Socket.IO
+\end{tabularx}
+\section*{Experience}
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Built client-facing interfaces and internal workflows from requirements in Next.js and TypeScript, coordinating API integration with backend engineers.
+\item Worked with PostgreSQL and AWS Cognito, and packaged an existing web workflow as an Android application for Google Play.
+\end{itemize}
+\gap
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Delivered practice, mock-interview and live collaboration workflows across web and Android for a platform serving 15,000+ users.
+\end{itemize}
+\section*{Selected Projects}
+\project{\href{https://github.com/jattu8602/timetable}{Samayak Timetable Admin}}{Anugat AI engineering assignment}
+\begin{itemize}
+\item Translated timetable-import requirements into OCR parsing and course-type mapping that turns PDF output into structured academic records.
+\item Implemented publication controls in the schema and admin interface and bulk downloads for administrators reviewing timetable data.
+\end{itemize}
+\gap
+\project{\href{https://github.com/presentsir/attendance_app}{PresentSir | LNCT Idea Lab}}{ESP32, Flutter, Firebase, Next.js}
+\begin{itemize}
+\item Worked on mobile and dashboard workflows for a connected attendance prototype and contributed Google authentication to the web application.
+\item Added a Flutter attendance assistant that answers questions using classroom attendance statistics.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/OUTLAWED}{Outlawed}}{Assessments, subscriptions, user reporting}
+\begin{itemize}
+\item Implemented timed assessments, section-wise analytics and subscription flows across a CLAT platform serving 2,000+ active users.
+\item Added a passage review step and retries so question-generation issues could be addressed before an assessment was assembled.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/ai_trans_app}{ScribeAI}}{REST APIs, Deepgram, Gemini}
+\begin{itemize}
+\item Integrated browser audio capture, asynchronous uploads, Deepgram transcription and Gemini summaries, with timeout handling.
+\end{itemize}
+\gap
+\project{Amazon Brand Operations}{Implementation case study}
+\begin{itemize}
+\item Designed freshness checks, escalation rules and separate operator and client approval thresholds for an AI assistant workflow.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://notesmates.in}{NotesMates}:} Co-built notes delivery and Razorpay subscriptions for a platform reporting 2,000+ active students.\par
+\textbf{\href{https://github.com/jattu8602/passifloraproperties}{Passiflora Properties}:} Implemented property navigation and a media gallery in a client-facing real estate application.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item Solo Top 8 among 3,000+ teams, Prayatna 2.0 (PresentSir); second prize, LNCT Website Development Competition.
+\item LinkedIn Learning coursework: Practical GitHub Project Management.
+\end{itemize}
+\end{document}

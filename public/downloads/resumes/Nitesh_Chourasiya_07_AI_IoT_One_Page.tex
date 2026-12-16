@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - AI and IoT | Connected Devices}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{12.15}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} AI + IoT / Connected Devices}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+AI and Data Science undergraduate with software contributions to two LNCT Idea Lab teams. Built ESP32-adjacent mobile and web workflows, Android BLE device discovery and a Flutter assistant that uses attendance statistics.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Connected devices & ESP32 project experience, Bluetooth Low Energy scanning, Android runtime permissions, discovery UI \\
+Mobile and cloud & Flutter, Dart, React Native, Firebase, Next.js, Google Play, REST APIs \\
+Applied AI & Attendance-statistics insights, Gemini API, Deepgram transcription, asynchronous chunk processing \\
+Programming & TypeScript, JavaScript, Python, Java, Git, Docker, PostgreSQL, MongoDB
+\end{tabularx}
+\section*{Selected Projects}
+\project{\href{https://github.com/presentsir/attendance_app}{PresentSir | LNCT Idea Lab}}{ESP32, Flutter, Firebase, Next.js}
+\begin{itemize}
+\item Developed Flutter and Next.js components for an ESP32-based attendance prototype with a mobile app and cloud dashboard.
+\item Implemented a Flutter assistant that generates insights from attendance statistics and answers attendance questions. Contributed Google sign-in for the web dashboard.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/farmcs_starter}{FarmCS | LNCT Idea Lab}}{ESP32 sensor and drone inputs, Next.js, MongoDB}
+\begin{itemize}
+\item Contributed web software to an agritech team combining ESP32 and drone data for crop monitoring.
+\item Supported technical workshop outreach reported to reach 500+ engineering students.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/ble-oled-app}{BLE OLED App}}{React Native, TypeScript, Android BLE}
+\begin{itemize}
+\item Implemented BLE device discovery, Android runtime permission handling and the device list. Managed scan state and surfaced discovery errors in the mobile prototype.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/gogreen}{GoGreen and Companion Site}}{React Native, Gemini, TomTom, Google Maps}
+\begin{itemize}
+\item Worked on a mobile routing prototype with Gemini itinerary generation and documented emissions assumptions.
+\item Contributed a mobile-friendly companion site that showcases the prototype and provides its Android APK download.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/ai_trans_app}{ScribeAI}}{Web Audio, Deepgram, Gemini}
+\begin{itemize}
+\item Mixed microphone and system inputs and separated browser audio capture from transcription with asynchronous chunk uploads and timeout handling.
+\end{itemize}
+\section*{Experience}
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Built API-driven React and TypeScript interfaces in a NestJS monorepo, and released a web application wrapper for Android via Google Play.
+\end{itemize}
+\gap
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Developed web and Android practice features for a platform serving 15,000+ users and implemented live presence and group communication with Socket.IO.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://github.com/jattu8602/timetable}{Samayak}:} Improved timetable PDF parsing and publication controls in an Anugat AI assignment with queued imports and admin reporting.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item Solo Top 8 among 3,000+ teams, Prayatna 2.0 (PresentSir mobile prototype).
+\item Top 5 among 2,000+ teams, Kriyeta 4.0 (GoGreen); Cisco Networking Academy coursework in IoT and Digital Transformation.
+\end{itemize}
+\end{document}

@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/code/:owner/:repository",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/resumes",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -26,6 +26,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.niteshjatin.me/resumes</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://niteshchourasiya.vercel.app/dragon</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
