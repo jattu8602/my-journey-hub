@@ -1,5 +1,3 @@
-import { Navigation } from '@/components/Navigation';
-import { useLenis } from '@/hooks/useLenis';
 import TableOfContents from '@/components/blog/TableOfContents';
 import { ArrowLeft, Calendar, Clock, User, Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -32,22 +30,20 @@ const BlogLayout = ({
   tocItems,
   children,
 }: BlogLayoutProps) => {
-  useLenis();
   const [showMobileToc, setShowMobileToc] = useState(false);
 
   return (
     <div className="relative min-h-screen bg-background">
-      <Navigation />
       
-      <article className="pt-24 pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <article className="site-container site-page">
+        <div className="blog-reading-layout">
           {/* Back button */}
           <Link 
             to="/blogs" 
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-6 sm:mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Blogs
+            All writing
           </Link>
 
           {/* Mobile TOC Toggle */}
@@ -69,7 +65,7 @@ const BlogLayout = ({
           <div className="flex gap-8 lg:gap-12">
             {/* Sidebar - Desktop only */}
             <aside className="hidden lg:block w-64 flex-shrink-0">
-              <div className="sticky top-28">
+              <div className="site-panel sticky top-24 p-4">
                 <TableOfContents items={tocItems} />
               </div>
             </aside>

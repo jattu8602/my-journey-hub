@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useLenis } from '@/hooks/useLenis';
 import { 
   Sun, 
   Moon, 
@@ -29,7 +28,6 @@ interface Article {
 }
 
 export default function Design() {
-  useLenis();
   const [isMidnightMode, setIsMidnightMode] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -153,7 +151,13 @@ export default function Design() {
   ];
 
   return (
-    <div className={`min-h-screen w-full transition-colors duration-500 font-body p-4 md:p-8 flex flex-col items-center ${
+    <main className="site-container site-page gazette-page">
+      <header className="site-page-header">
+        <p className="site-eyebrow">Design experiment</p>
+        <h1>Gazette</h1>
+        <p className="mt-3 text-lg">A responsive newspaper edition with day and night print styles.</p>
+      </header>
+    <div className={`w-full overflow-hidden rounded-xl transition-colors duration-500 font-body p-3 md:p-6 flex flex-col items-center ${
       isMidnightMode 
         ? 'paper-texture-dark text-[#e0dbd3] dark' 
         : 'paper-texture text-[#1a1a1a]'
@@ -195,7 +199,7 @@ export default function Design() {
           {/* Theme switcher stamp (Wow factor interactive element) */}
           <button
             onClick={handleToggleTheme}
-            className={`absolute right-0 top-1/2 -translate-y-1/2 flex flex-col items-center justify-center w-20 h-20 rounded-full border-2 border-dashed transition-all duration-300 hover:scale-105 ${
+            className={`order-last mt-4 sm:order-none sm:mt-0 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-dashed transition-all duration-300 hover:scale-105 ${
               isMidnightMode 
                 ? 'border-[#ff7f41] text-[#ff7f41] hover:bg-[#ff7f41]/10' 
                 : 'border-[#8b1e3f] text-[#8b1e3f] hover:bg-[#8b1e3f]/5'
@@ -215,9 +219,9 @@ export default function Design() {
 
           {/* Masthead title */}
           <Link to="/" className="group block text-center focus:outline-none">
-            <h1 className="font-cinzel text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none group-hover:opacity-85 transition-opacity">
+            <h2 className="font-cinzel text-[clamp(1.6rem,7vw,6rem)] font-black tracking-tight leading-none group-hover:opacity-85 transition-opacity">
               THE JOURNEY
-            </h1>
+            </h2>
             
             {/* Divider Emblem */}
             <div className="flex items-center justify-center gap-4 w-full my-2">
@@ -230,9 +234,9 @@ export default function Design() {
               <div className={`h-[1px] flex-grow max-w-[150px] transition-colors duration-500 ${isMidnightMode ? 'bg-[#383633]' : 'bg-[#1a1a1a]'}`}></div>
             </div>
 
-            <h1 className="font-cinzel text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none group-hover:opacity-85 transition-opacity">
+            <p className="font-cinzel text-[clamp(1.4rem,6vw,4.8rem)] font-black tracking-tight leading-none group-hover:opacity-85 transition-opacity">
               GAZETTE
-            </h1>
+            </p>
           </Link>
           <p className="text-[10px] sm:text-xs font-mono tracking-widest text-center mt-2 opacity-85">
             "THE TRUTH, THE CODE, AND THE ENGINEERING JOURNEY"
@@ -597,5 +601,6 @@ export default function Design() {
       )}
 
     </div>
+    </main>
   );
 }

@@ -1,0 +1,96 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - Software Engineering | Full Stack and Backend}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{11.75}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} Software Engineering / Full Stack}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+Full-stack developer who builds web and Android products, REST APIs and background workflows. Worked on SSB CalmChase for 15,000+ users and founded Outlawed, a CLAT preparation platform serving 2,000+ active users.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Languages & Java, TypeScript, JavaScript, Python, SQL, Dart \\
+Frontend and mobile & Next.js, React, Flutter, React Native, Tailwind CSS, IndexedDB \\
+Backend and data & Node.js, NestJS, Express, FastAPI, REST APIs, PostgreSQL, MongoDB, Prisma, Redis, BullMQ \\
+Delivery and testing & Docker, Docker Compose, Git, Linux, Playwright, Socket.IO, Pusher, Postman
+\end{tabularx}
+\section*{Experience}
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Built client-facing React and TypeScript interfaces and internal workflows in a NestJS monorepo with PostgreSQL, AWS Cognito and Docker.
+\item Integrated frontend screens with backend APIs and launched an Android wrapper for a web application on Google Play.
+\end{itemize}
+\gap
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Built web and Android learning modules and mock-interview workflows serving 15,000+ users.
+\item Implemented Socket.IO live presence and group communication, IndexedDB/Redis caching, JWT token versioning and page-level administrator permissions.
+\end{itemize}
+\section*{Selected Projects}
+\project{\href{https://github.com/jattu8602/OUTLAWED}{Outlawed}}{Next.js, Prisma, MongoDB, NextAuth}
+\begin{itemize}
+\item Built timed mocks, question-bank workflows, subscriptions and sectional scoring for 2,000+ active users.
+\item Integrated Gemini-assisted question generation with a passage review flow and scheduled leaderboard updates.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/timetable}{Samayak Timetable Admin}}{Anugat AI engineering assignment}
+\begin{itemize}
+\item Built timetable publication controls across the schema and UI, added bulk table exports and improved OCR parsing and course-type normalization.
+\item Worked with Prisma/PostgreSQL and a Redis/BullMQ import workflow that exposes processing status to administrators.
+\end{itemize}
+\gap
+\project{\href{https://github.com/Anchal0610/Wipro_COE_Capstone_project}{SkillBridge | Wipro CoE Capstone}}{Java, Spring, React, Docker, Playwright}
+\begin{itemize}
+\item Contributed Google authentication, Pusher presence and demo catalog seeding, and updated automated notification checks.
+\item Adjusted Maven heap and dependency download concurrency in container builds to address VPS memory pressure and download failures.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/daksh}{DakshEdu}}{Next.js, PostgreSQL, Prisma}
+\begin{itemize}
+\item Built follow and search APIs, mentor recommendations and student QR workflows for a role-based education PWA.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/passifloraproperties}{Passiflora Properties}}{Next.js, TypeScript, Prisma, MongoDB}
+\begin{itemize}
+\item Implemented property-detail navigation and a project media gallery; updated mobile navigation and action buttons.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://github.com/jattu8602/ai_trans_app}{ScribeAI}:} Built asynchronous upload, transcription and Gemini summary endpoints for browser-captured audio.\par
+\textbf{\href{https://github.com/jattu8602/samadhan_tracker}{Samadhan Tracker}:} Refactored task loading and GitHub progress checks in a Clerk-backed learning dashboard.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item Top 5 among 2,000+ teams, Kriyeta 4.0 (GoGreen); second prize, LNCT Website Development Competition.
+\item Solved 100+ LeetCode problems. Java and DSA coursework through Infosys Springboard and Scaler.
+\end{itemize}
+\end{document}

@@ -1,19 +1,13 @@
-import { useState, useEffect } from "react"
-import { useLenis } from "@/hooks/useLenis"
-import { useScrollProgress } from "@/hooks/useScrollProgress"
-import { Dock } from "@/components/Dock"
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  ExternalLink, Github, Linkedin, Mail, MapPin, Calendar,
-  ArrowUpRight, Sparkles, X, ChevronDown,
-} from "lucide-react"
-import {
-  SiReact, SiTypescript, SiNextdotjs, SiTailwindcss, SiGsap,
-  SiNodedotjs, SiPython, SiEspressif, SiDocker, SiGit, SiShadcnui,
-} from "react-icons/si"
-import { FaAws } from "react-icons/fa"
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { SiReact, SiTypescript, SiNextdotjs, SiTailwindcss, SiGsap, SiNodedotjs, SiPython, SiEspressif, SiDocker, SiGit, SiShadcnui } from 'react-icons/si';
+import { FaAws } from 'react-icons/fa';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import gsap from 'gsap';
+import WorkIndex from '@/components/WorkIndex';
+import workbench from '@/assets/workbench.webp';
+import portrait from '@/assets/nitesh-portrait.webp';
 
 // Certificate Images
 import kriyetaParticipate from "@/assets/certificates/kriyeta-4-0-participation.jpeg"
@@ -67,35 +61,41 @@ const projects = [
   },
   {
     title: "PresentSir.in @ Idea Lab",
+    projectPath: "/code/presentsir/attendance_app",
     description: "Smart ESP32-based attendance system combining custom microcontroller firmware with a cloud dashboard for real-time biometric processing.",
     tech: ["ESP32", "IoT", "Next.js", "Firebase"],
     links: { live: "https://presentsir.in" },
   },
   {
     title: "Outlawed.in",
+    projectPath: "/code/jattu8602/outlawed",
     description: "CLAT test prep platform with timed mock exams, instant score analytics, subscription tiers, and real-time performance tracking for 1,000+ aspirants.",
     tech: ["Next.js", "Analytics", "Payments", "Timed Tests"],
     links: { live: "https://outlawed.in" },
   },
   {
     title: "Farmcs.in @ Idea Lab",
+    projectPath: "/code/jattu8602/farmcs_starter",
     description: "Agri-tech startup combining AI, IoT sensors, and drone data feeds for crop monitoring. Conducted technical workshops for 500+ student engineers.",
     tech: ["Next.js", "MongoDB", "ESP32", "Drones"],
     links: { live: "https://farmcs.in" },
   },
   {
     title: "GoGreen (Kriyeta - Top 5)",
+    projectPath: "/code/jattu8602/gogreen",
     description: "AI-powered travel & city sustainability mobile app. Secured Top 5 out of 2,000+ teams at Kriyeta Hackathon with TomTom & Google Maps APIs.",
     tech: ["React Native", "Google Maps", "TomTom", "Clerk"],
   },
   {
     title: "Dakshedu.in",
+    projectPath: "/code/jattu8602/daksh",
     description: "Instagram-style educational social platform with high-speed media rendering, user profiles, feeds, and a scalable API-first backend.",
     tech: ["Next.js", "API Routes", "Media Delivery", "Social Graph"],
     links: { live: "https://dakshedu.in" },
   },
   {
     title: "CalmChase @ Passiflora Resorts",
+    projectPath: "/code/jattu8602/passifloraproperties",
     description: "Building 3+ production websites including real estate platform, WordPress news site, and EV mobility site as Frontend Developer Intern.",
     tech: ["WordPress", "Next.js", "Client Work", "Vercel"],
     links: { live: "https://passifloraproperties.com" },
@@ -170,397 +170,209 @@ const certCategories = [
   { key: "skills", label: "Courses" },
 ]
 
-// ─── PAGE ───────────────────────────────────────────────────────────
-
 export default function Index() {
-  useLenis()
-  const scrollProgress = useScrollProgress()
-  const [certFilter, setCertFilter] = useState("all")
-  const [selectedCert, setSelectedCert] = useState<Cert | null>(null)
-
-  useEffect(() => {
-    const stored = localStorage.getItem("theme")
-    if (stored === "dark") {
-      document.documentElement.classList.add("dark")
-    } else {
-      document.documentElement.classList.remove("dark")
-    }
-    const hash = window.location.hash
-    if (hash) {
-      setTimeout(() => {
-        document.getElementById(hash.replace("#", ""))?.scrollIntoView({ behavior: "smooth" })
-      }, 100)
-    }
-  }, [])
-
-  const filteredCerts = certFilter === "all" ? certificates : certificates.filter(c => c.category === certFilter)
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
-  }
+  const [certFilter, setCertFilter] = useState('all');
+  const [selectedCert, setSelectedCert] = useState<Cert | null>(null);
+  const [showAllCerts, setShowAllCerts] = useState(false);
+  const homeRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const motion = gsap.matchMedia();
+    const home = homeRef.current;
+    if (!home) return;
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.timeline()
+        .fromTo(home.querySelector('.cover-image'), { scale: 1.09 }, {
+          scale: 1, duration: 1.65, ease: 'power3.out', clearProps: 'transform',
+        })
+        .fromTo(home.querySelectorAll('[data-intro]'), { yPercent: 103 }, {
+          yPercent: 0, duration: 0.94, stagger: 0.10, ease: 'power4.out', clearProps: 'transform',
+        }, 0)
+        .fromTo(home.querySelectorAll('.cover-action'), { y: 12, opacity: 0.45 }, {
+          y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out', clearProps: 'opacity,transform',
+        }, 0.4);
+      for (const section of home.querySelectorAll('.home-section-heading')) {
+        gsap.fromTo(section, { y: 23, opacity: 0.67 }, {
+          y: 0, opacity: 1, duration: 0.65, ease: 'power3.out',
+          scrollTrigger: { trigger: section, start: 'top 91%', once: true },
+          clearProps: 'opacity,transform',
+        });
+      }
+    });
+    return () => motion.revert();
+  }, []);
+  const filtered = certificates.filter(cert => certFilter === 'all' || cert.category === certFilter);
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans antialiased">
+    <main id="home" ref={homeRef}>
+      <section id="hero" className="portfolio-cover">
+        <img src={workbench} className="cover-image" width="1500" height="1000" alt="" fetchPriority="high" />
+        <div className="site-container cover-inner">
+          <div className="cover-top">
+            <span>Nitesh Chourasiya</span>
+            <span><MapPin size={15} aria-hidden /> Bhopal, India</span>
+          </div>
+          <div className="cover-body">
+            <h1>
+              <span className="cover-line"><span data-intro>Software</span></span>
+              <span className="cover-line"><span data-intro>in practice<span className="cover-dot">.</span></span></span>
+            </h1>
+            <p>Applied AI, full-stack software, and connected devices.</p>
+          </div>
+          <div className="cover-footer">
+            <Link className="cover-action" to="/#projects"><ArrowDown size={19} aria-hidden /> Explore my work</Link>
+            <Link className="cover-action" to="/resumes">View resumes <ArrowUpRight size={17} aria-hidden /></Link>
+          </div>
+        </div>
+      </section>
 
-      {/* Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-0.5 z-50 bg-zinc-200 dark:bg-zinc-800">
-        <div className="h-full bg-accent transition-all duration-150" style={{ width: `${scrollProgress * 100}%` }} />
-      </div>
+      <div className="site-container">
+        <div className="home-facts">
+          <div><strong>100K+</strong><span>NotesMates page views</span></div>
+          <div><strong>2,000+</strong><span>NotesMates students</span></div>
+          <div><strong>Top 5</strong><span>Kriyeta national hackathon</span></div>
+          <div><MapPin size={21} aria-hidden /><span>Bhopal, India</span></div>
+        </div>
 
-      {/* ══════ HERO ══════ */}
-      <section id="hero" className="scroll-mt-24 min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-16 relative">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="mb-8 relative inline-block">
-            <Avatar className="w-28 h-28 sm:w-36 sm:h-36 mx-auto ring-4 ring-accent/20 ring-offset-4 ring-offset-background shadow-xl">
-              <AvatarImage src="https://github.com/jattu8602.png" alt="Nitesh Chourasiya" className="object-cover" />
-              <AvatarFallback className="text-3xl font-display bg-accent/10 text-accent">NC</AvatarFallback>
-            </Avatar>
-            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-card border border-border px-3 py-1 rounded-full shadow-md text-[10px] font-mono flex items-center gap-1.5 whitespace-nowrap">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-foreground font-semibold">Open for Roles</span>
+        <section className="home-section" id="projects">
+          <div className="home-section-heading">
+            <div><p className="site-eyebrow">Portfolio</p><h2>Selected work</h2></div>
+            <Link to="/work" className="site-inline-link">View all selected work <ArrowUpRight size={17} aria-hidden /></Link>
+          </div>
+          <WorkIndex compact />
+          <details className="home-more">
+            <summary>More projects <span>{projects.length} projects</span></summary>
+            <div className="home-more-grid">
+              {projects.map(project => (
+                <article key={project.title}>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <ul className="site-tags">{project.tech.map(item => <li key={item}>{item}</li>)}</ul>
+                  <div className="site-button-row">
+                    {project.projectPath && <Link className="site-inline-link" to={project.projectPath}>Project details <ArrowUpRight size={14} aria-hidden /></Link>}
+                    {project.links?.live && <a className="site-inline-link" href={project.links.live}>Website <ArrowUpRight size={14} aria-hidden /></a>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </details>
+        </section>
+
+        <section className="home-section" id="about">
+          <div className="home-section-heading"><div><p className="site-eyebrow">Background</p><h2>About me</h2></div></div>
+          <div className="home-about-grid">
+            <div className="home-about-card">
+              <img src={portrait} width="92" height="92" loading="lazy" alt="Nitesh Chourasiya" />
+              <div>
+                <p>I’m a Computer Science Engineering student at LNCT Bhopal, specializing in AI and Data Science. I’ve built tools for students, shipped products for clients, and worked with two college Idea Lab teams on connected devices.</p>
+                <p>My work spans Next.js products, Python and applied ML workflows, and the software that connects mobile apps to ESP32 devices.</p>
+              </div>
+            </div>
+            <div className="home-education" id="education">
+              <h3>Education</h3>
+              {education.map(entry => <div key={entry.degree}><strong>{entry.school}</strong><span>{entry.degree}</span></div>)}
             </div>
           </div>
-
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3 text-foreground">
-            Nitesh Chourasiya
-          </h1>
-          <p className="text-base sm:text-lg text-muted-foreground mb-4 leading-relaxed max-w-xl mx-auto font-medium">
-            AI & Full Stack Engineer · IoT & Hardware Developer · B.Tech CSE (AI & DS) @ LNCT Bhopal
-          </p>
-          <div className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground mb-8">
-            <MapPin className="w-4 h-4" />
-            <span>Bhopal, Madhya Pradesh, India</span>
+          <div className="home-stack" id="skills">
+            <h3>Tools I use</h3>
+            <ul className="site-tags">
+              {skills.map(({ name, icon: Icon }) => <li key={name}><Icon aria-hidden /> {name}</li>)}
+            </ul>
           </div>
+        </section>
 
-          {/* Stats Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl mx-auto mb-10 p-4 rounded-xl border border-border bg-card/60 backdrop-blur-sm">
-            {[
-              { value: "100K+", label: "Platform Views" },
-              { value: "Top 5", label: "Hackathon / 2000+" },
-              { value: "15+", label: "Live Repos & Apps" },
-              { value: "AWS", label: "Certified Practitioner" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col items-center p-1">
-                <span className="font-display font-black text-xl sm:text-2xl text-accent">{stat.value}</span>
-                <span className="text-[10px] font-mono uppercase text-muted-foreground mt-0.5">{stat.label}</span>
-              </div>
+        <section className="home-section" id="journey">
+          <div className="home-section-heading"><div><p className="site-eyebrow">Experience &amp; learning</p><h2>My journey</h2></div></div>
+          <ol className="home-timeline">
+            {[...journey].reverse().slice(0, 5).map(entry => (
+              <li key={entry.title + entry.company}>
+                <span>{entry.year}</span>
+                <div><h3>{entry.title}</h3><strong>{entry.company}</strong><p>{entry.description}</p></div>
+                <ul className="site-tags">{entry.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+          <details className="home-more">
+            <summary>Earlier milestones</summary>
+            <ol className="home-timeline">
+              {[...journey].reverse().slice(5).map(entry => (
+                <li key={entry.title + entry.company}>
+                  <span>{entry.year}</span>
+                  <div><h3>{entry.title}</h3><strong>{entry.company}</strong><p>{entry.description}</p></div>
+                  <ul className="site-tags">{entry.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </section>
+
+        <section className="home-section" id="honors">
+          <span id="hackathons" />
+          <div className="home-section-heading"><div><p className="site-eyebrow">Competitions</p><h2>Honors &amp; hackathons</h2></div></div>
+          <div className="home-honors">
+            {honors.map(honor => (
+              <article key={honor.title}><p className="site-eyebrow">{honor.event}</p><h3>{honor.title}</h3><p>{honor.description}</p></article>
             ))}
           </div>
+        </section>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="lg" onClick={() => scrollTo("projects")} className="gap-2 font-mono text-sm shadow-lg hover:scale-105 transition-transform">
-              <span>View Projects</span>
-              <ChevronDown className="w-4 h-4" />
-            </Button>
-            <Button size="lg" variant="outline" onClick={() => scrollTo("journey")} className="gap-2 font-mono text-sm hover:scale-105 transition-transform">
-              <Calendar className="w-4 h-4" />
-              <span>My Journey</span>
-            </Button>
+        <section className="home-section" id="certifications">
+          <div className="home-section-heading">
+            <div><p className="site-eyebrow">Training &amp; events</p><h2>Credentials</h2></div>
+            <div className="site-button-row">
+              {certCategories.map(cat => (
+                <button type="button" key={cat.key} aria-pressed={certFilter === cat.key}
+                  className="site-filter-chip" onClick={() => { setCertFilter(cat.key); setShowAllCerts(false); }}>{cat.label}</button>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+          <div className="home-credentials">
+            {filtered.slice(0, showAllCerts ? filtered.length : 6).map(cert => (
+              <button type="button" key={cert.id} className="home-credential" onClick={() => setSelectedCert(cert)}>
+                <img src={cert.image} loading="lazy" alt="" />
+                <span>{cert.title}<ArrowUpRight size={16} aria-hidden /></span>
+              </button>
+            ))}
+          </div>
+          {filtered.length > 6 && (
+            <button type="button" className="site-button site-button-secondary mt-5" onClick={() => setShowAllCerts(!showAllCerts)}>
+              {showAllCerts ? 'Show fewer credentials' : `Show all ${filtered.length} credentials`}
+            </button>
+          )}
+        </section>
 
-      {/* ══════ ABOUT ══════ */}
-      <section id="about" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-16">
-        <h2 className="text-xl font-bold tracking-tight text-foreground mb-4">About Me</h2>
-        <div className="text-muted-foreground text-sm sm:text-base leading-relaxed space-y-4">
-          <p>
-            I'm a <strong className="text-foreground">Computer Science Engineering</strong> student at{" "}
-            <strong className="text-foreground">LNCT Bhopal</strong> specializing in{" "}
-            <strong className="text-foreground">Artificial Intelligence & Data Science</strong>.
-            My journey in technology is driven by curiosity — from low-level C/C++ to building intelligent ML models
-            and full-stack web applications.
-          </p>
-          <p>
-            I specialize in the <strong className="text-foreground">Next.js + TypeScript ecosystem</strong>, have
-            hands-on experience with <strong className="text-foreground">ESP32 IoT hardware</strong>, and have
-            successfully launched products reaching <strong className="text-foreground">100,000+ daily users</strong>.
-            As a Frontend Developer Intern at <strong className="text-foreground">CalmChase @ Passiflora Resorts</strong>,
-            I build production websites and WordPress solutions.
-          </p>
-          <p>
-            Beyond coding, I'm an active <strong className="text-foreground">hackathon competitor</strong> — placing
-            Top 5 out of 2,000+ teams at Kriyeta, winning 2nd Prize at the LNCT Website Competition, and earning
-            Best AI/ML Solution at Testverse.
-          </p>
-          <p>
-            With <strong className="text-foreground">15+ projects</strong> delivered across web development, IoT,
-            and AI, I bring a disciplined, problem-solving mindset to every challenge.
-          </p>
-        </div>
-      </section>
-
-      {/* ══════ JOURNEY ══════ */}
-      <section id="journey" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-20">
-        <h2 className="text-xl font-bold tracking-tight text-foreground mb-6">Journey</h2>
-        <div className="space-y-6">
-          {journey.map((exp, idx) => (
-            <div key={idx} className="flex gap-4 items-start group">
-              <div className="flex flex-col items-center shrink-0">
-                <div className="w-3 h-3 rounded-full bg-accent/80 ring-2 ring-accent/20 mt-1.5" />
-                {idx < journey.length - 1 && <div className="w-px flex-1 bg-border mt-1" />}
-              </div>
-              <div className="flex-1 min-w-0 pb-6">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                  <h3 className="font-bold text-sm sm:text-base text-foreground group-hover:text-accent transition-colors">
-                    {exp.title}
-                  </h3>
-                  <span className="text-xs text-muted-foreground font-medium shrink-0">
-                    {exp.year}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-muted-foreground font-semibold mt-0.5">
-                  {exp.company}
-                </p>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-2 leading-relaxed">
-                  {exp.description}
-                </p>
-                {exp.skills && exp.skills.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {exp.skills.map((skill) => (
-                      <span key={skill} className="inline-flex items-center rounded bg-secondary px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════ EDUCATION ══════ */}
-      <section id="education" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-20">
-        <h2 className="text-xl font-bold tracking-tight text-foreground mb-6">Education</h2>
-        <div className="space-y-4">
-          {education.map((edu) => (
-            <div key={edu.school} className="flex gap-4 items-start group p-4 rounded-xl border border-border bg-card hover:border-accent/30 transition-colors">
-              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0 text-accent font-bold text-sm">
-                {edu.school.split(" ").map(w => w[0]).slice(0, 2).join("")}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                  <h3 className="font-bold text-sm text-foreground">{edu.school}</h3>
-                  <span className="text-xs text-muted-foreground font-medium shrink-0">{edu.period}</span>
-                </div>
-                <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-0.5">{edu.degree}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════ SKILLS ══════ */}
-      <section id="skills" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-20">
-        <h2 className="text-xl font-bold tracking-tight text-foreground mb-4">Skills</h2>
-        <div className="flex flex-wrap gap-2">
-          {skills.map(({ name, icon: Icon, color }) => (
-            <span key={name} className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground ring-1 ring-border transition-all hover:scale-105 cursor-default select-none shadow-sm">
-              <Icon style={{ color }} className="w-3.5 h-3.5" />
-              {name}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════ PROJECTS ══════ */}
-      <section id="projects" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-24">
-        <div className="flex flex-col items-center text-center mb-10">
-          <span className="inline-flex items-center rounded-md bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent mb-3 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-            My Projects
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-foreground mb-3">
-            Check out my latest work
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed">
-            I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project) => (
-            <article key={project.title} className="group flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-all duration-300 h-full">
-              <div className="relative h-36 bg-gradient-to-br from-accent/5 to-accent/10 border-b border-border overflow-hidden shrink-0 flex items-center justify-center">
-                <span className="font-display text-2xl font-black text-accent/30 tracking-tight">
-                  {project.title.split(" ")[0]}
-                </span>
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-bold text-base text-foreground mb-1 group-hover:text-accent transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
-                    {project.description}
-                  </p>
-                </div>
-                <div>
-                  <div className="flex flex-wrap gap-1 mb-4">
-                    {project.tech.map((t) => (
-                      <span key={t} className="inline-flex items-center rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground border border-border/40">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                    {project.links?.live && (
-                      <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-md bg-foreground text-background px-3 py-1.5 hover:opacity-90 transition-opacity shadow-sm cursor-pointer">
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        Website
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
+        <section className="home-section" id="labs">
+          <div className="home-section-heading"><div><p className="site-eyebrow">Lab</p><h2>Design experiments</h2></div></div>
+          <div className="home-honors">
+            <article>
+              <h3><Link to="/design" className="site-inline-link">The Journey Gazette <ArrowUpRight size={16} aria-hidden /></Link></h3>
+              <p>A responsive newspaper with day and night print editions.</p>
             </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════ HONORS ══════ */}
-      <section id="honors" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-24">
-        <div className="flex flex-col items-center text-center mb-10">
-          <span className="inline-flex items-center rounded-md bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent mb-3 shadow-sm">
-            Honors
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-foreground mb-3">
-            Competition Wins
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed">
-            Hackathon victories, cash prizes, and national-level recognition.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {honors.map((h) => (
-            <div key={h.title} className="flex gap-4 items-start group p-4 rounded-xl border border-border bg-card hover:border-accent/30 transition-colors">
-              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0 text-accent font-bold text-sm">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                  <h3 className="font-bold text-sm text-foreground">{h.title}</h3>
-                  <span className="text-xs text-accent font-semibold shrink-0">{h.rank}</span>
-                </div>
-                <p className="text-xs text-muted-foreground mt-0.5">{h.event}</p>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-2 leading-relaxed">{h.description}</p>
-                <div className="flex flex-wrap gap-1.5 mt-3">
-                  {h.tags.map((tag) => (
-                    <span key={tag} className="inline-flex items-center rounded bg-secondary px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════ CERTIFICATIONS ══════ */}
-      <section id="certifications" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-24">
-        <div className="flex flex-col items-center text-center mb-10">
-          <span className="inline-flex items-center rounded-md bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent mb-3 shadow-sm">
-            Certifications
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-foreground mb-3">
-            Credentials & Awards
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed">
-            Professional certifications, hackathon achievements, and course completions.
-          </p>
-        </div>
-
-        {/* Filter Tabs */}
-        <div className="flex items-center justify-center gap-2 mb-8">
-          {certCategories.map((cat) => (
-            <button key={cat.key} onClick={() => setCertFilter(cat.key)} className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-              certFilter === cat.key
-                ? "bg-foreground text-background shadow-md"
-                : "bg-secondary text-muted-foreground hover:bg-secondary/80"
-            }`}>
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Certs Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {filteredCerts.map((cert) => (
-            <div key={cert.id} onClick={() => setSelectedCert(cert)} className="group cursor-pointer rounded-xl border border-border bg-card overflow-hidden hover:shadow-md hover:border-accent/30 transition-all">
-              <div className="aspect-[1.6/1] bg-secondary/50 overflow-hidden">
-                <img src={cert.image} alt={cert.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
-              </div>
-              <div className="p-3">
-                <h3 className="font-semibold text-xs text-foreground leading-snug line-clamp-2">{cert.title}</h3>
-                <p className="text-[10px] text-muted-foreground mt-1 line-clamp-1">{cert.description}</p>
-                <div className="flex flex-wrap gap-1 mt-2">
-                  {cert.tags.map((tag) => (
-                    <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded bg-secondary text-muted-foreground font-medium">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════ CONTACT ══════ */}
-      <section id="contact" className="scroll-mt-20 max-w-2xl mx-auto px-6 mt-24 mb-36">
-        <div className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center rounded-md bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent mb-3 shadow-sm">
-            Contact
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-foreground mb-3">
-            Get in Touch
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed mb-6">
-            Want to chat? Reach out via email or connect on GitHub or LinkedIn.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
-            <a href="https://github.com/jattu8602" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-              <Github className="w-4 h-4" /> @jattu8602
-            </a>
-            <span className="text-border hidden sm:inline">|</span>
-            <a href="https://www.linkedin.com/in/nitesh-chourasiya-a66715292/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-              <Linkedin className="w-4 h-4" /> Nitesh Chourasiya
-            </a>
-            <span className="text-border hidden sm:inline">|</span>
-            <a href="https://niteshjatin.me" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-              <ExternalLink className="w-4 h-4" /> niteshjatin.me
-            </a>
+            <article>
+              <h3><Link to="/dragon" className="site-inline-link">Dragon study <ArrowUpRight size={16} aria-hidden /></Link></h3>
+              <p>A WebGL study in skeletal animation, lighting, and particles.</p>
+            </article>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ══════ DOCK ══════ */}
-      <Dock />
-
-      {/* ══════ CERT MODAL ══════ */}
-      {selectedCert && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in" onClick={() => setSelectedCert(null)}>
-          <div className="relative w-full max-w-3xl max-h-[85vh] bg-card border border-border rounded-xl p-6 shadow-2xl overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setSelectedCert(null)} className="absolute top-4 right-4 p-2 rounded-full bg-secondary hover:bg-accent hover:text-white transition-colors">
-              <X className="w-4 h-4" />
-            </button>
-            <div className="mb-4 pr-8">
-              <h3 className="font-bold text-lg text-foreground">{selectedCert.title}</h3>
-              <div className="flex flex-wrap gap-1 mt-2">
-                {selectedCert.tags.map((tag) => (
-                  <span key={tag} className="text-[10px] px-2 py-0.5 rounded bg-secondary text-muted-foreground font-medium">{tag}</span>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-lg overflow-hidden border border-border bg-black/5 p-1">
-              <img src={selectedCert.image} alt={selectedCert.title} className="w-full h-auto max-h-[55vh] object-contain mx-auto" />
-            </div>
-            <p className="text-xs text-muted-foreground mt-4 text-center">{selectedCert.description}</p>
+        <section className="home-contact" id="contact">
+          <div><p className="site-eyebrow">Contact</p><h2>Let’s talk.</h2><p className="contact-description">Open to roles in Applied AI, software engineering, and connected products.</p></div>
+          <div className="site-button-row">
+            <a className="site-button site-button-primary" href="mailto:chaurasiyanitesh68@gmail.com"><Mail size={17} aria-hidden /> Email me</a>
+            <a className="site-button site-button-secondary" href="https://www.linkedin.com/in/nitesh-chourasiya-a66715292/"><Linkedin size={16} aria-hidden /> LinkedIn</a>
+            <a className="site-button site-button-secondary" href="https://github.com/jattu8602"><Github size={16} aria-hidden /> GitHub</a>
           </div>
-        </div>
-      )}
+        </section>
+      </div>
 
-    </div>
-  )
+      <Dialog open={Boolean(selectedCert)} onOpenChange={open => { if (!open) setSelectedCert(null); }}>
+        {selectedCert && (
+          <DialogContent data-lenis-prevent className="max-h-[85vh] max-w-3xl overflow-y-auto">
+            <DialogTitle>{selectedCert.title}</DialogTitle>
+            <DialogDescription>{selectedCert.description}</DialogDescription>
+            <img className="max-h-[62vh] w-full object-contain" src={selectedCert.image} alt={selectedCert.title} />
+          </DialogContent>
+        )}
+      </Dialog>
+    </main>
+  );
 }

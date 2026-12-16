@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - Cloud, DevOps and AI Deployment}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{11.75}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} Cloud / DevOps / AI Deployment}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+Software developer with hands-on experience packaging web, Java and Python services, tuning container builds and deploying application workflows. Built local LLM serving and asynchronous job workflows alongside production web and mobile releases.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Build and deploy & Docker, Docker Compose, Linux, Git, Maven, npm, Render, Vercel, Dokploy \\
+Validation & Playwright, smoke tests, service health checks, request correlation IDs, GitHub Actions coursework \\
+Services and data & Spring Boot project work, FastAPI, Flask, PostgreSQL, Redis, BullMQ, REST APIs \\
+Cloud integrations & AWS Cognito, Firebase, Google Play, PM2, ChromaDB; Google Cloud Skills Boost labs
+\end{tabularx}
+\section*{Experience}
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Built API-driven workflows in a Docker-based NestJS monorepo using PostgreSQL and AWS Cognito; packaged and released an Android wrapper on Google Play.
+\end{itemize}
+\gap
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Used Redis and IndexedDB caching for repeatedly accessed learning data and built real-time communication through Socket.IO.
+\end{itemize}
+\section*{Selected Projects}
+\project{\href{https://github.com/Anchal0610/Wipro_COE_Capstone_project}{SkillBridge | Wipro CoE Capstone}}{Docker, Maven, Spring, Playwright}
+\begin{itemize}
+\item Capped Java build heap in Dockerfiles to address VPS memory pressure and tuned dependency-download concurrency to avoid rate-limit failures.
+\item Improved frontend container builds, smoke tests and health checks, and updated Playwright notification tests for Pusher.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/timetable}{Samayak Timetable Admin}}{Anugat AI engineering assignment}
+\begin{itemize}
+\item Worked with Docker Compose for PostgreSQL and Redis, BullMQ background imports and correlation IDs for request tracing.
+\item Documented a local workflow that starts the data services in containers while running the Next.js application natively.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/ai_hosting}{Local LLM Retrieval Prototype}}{GPT-2, FastAPI, ChromaDB, Docker Compose}
+\begin{itemize}
+\item Containerized a local model-serving and retrieval prototype and added startup scripts for the API and retrieval services.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/mlproject}{Student Math Score Predictor}}{Flask, Docker, deployment documentation}
+\begin{itemize}
+\item Packaged the Flask scoring interface and serialized model artifacts in Docker. Wrote deployment notes for AWS Elastic Beanstalk and Azure.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/ai_trans_app}{ScribeAI}}{Asynchronous processing and third-party APIs}
+\begin{itemize}
+\item Implemented asynchronous audio-chunk uploads, timeout handling and error responses around Deepgram transcription and Gemini summaries.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://github.com/Anchal0610/Smart_bridge_project}{ArogyaMitra}:} Added modular local startup scripts and platform-specific launch options for frontend and backend services.\par
+\textbf{\href{https://github.com/jattu8602/OUTLAWED}{Outlawed}:} Used client and server caching for high-use data and scheduled leaderboard generation.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item LinkedIn Learning coursework: Learning Docker and Practical GitHub Actions.
+\item AWS free-course training and Google Cloud Skills Boost labs.
+\end{itemize}
+\end{document}

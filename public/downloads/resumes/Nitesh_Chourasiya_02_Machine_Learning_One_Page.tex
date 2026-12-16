@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - Machine Learning and Deep Learning}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{12.25}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} Machine Learning / Deep Learning}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+AI and Data Science undergraduate with hands-on work in tabular regression, local language-model inference and multilingual speech processing. Built training-to-inference workflows with Python, scikit-learn, Flask and FastAPI.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Modeling & pandas, NumPy, scikit-learn, XGBoost, regression, GridSearchCV, R-squared, Jupyter \\
+Data pipelines & Train/test splitting, categorical encoding, numeric scaling, SQL, PostgreSQL, MongoDB \\
+Inference & Flask, FastAPI, GPT-2, ChromaDB, sentence-transformer embeddings, model serialization \\
+AI and delivery & Gemini, Deepgram, Mistral OCR, Docker, Git, TypeScript, REST APIs
+\end{tabularx}
+\section*{Selected Projects}
+\project{\href{https://github.com/jattu8602/mlproject}{Student Math Score Predictor}}{pandas, scikit-learn, XGBoost, Flask, Docker}
+\begin{itemize}
+\item Prepared a 1,000-row student performance dataset for math-score prediction. Kept exploratory analysis, train/test splitting and the categorical and numeric preprocessing pipeline in distinct project stages.
+\item Compared regression approaches including linear regression, random forest and XGBoost. Used GridSearchCV for tuning and recorded R-squared in the evaluation workflow.
+\item Serialized the fitted model and preprocessor separately, then loaded both for form-based Flask inference so user inputs go through the same transformations as training data.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/ai_hosting}{Local Language Model and Retrieval}}{GPT-2, ChromaDB, FastAPI, Docker Compose}
+\begin{itemize}
+\item Served GPT-2 behind FastAPI and persisted sentence-transformer embeddings in ChromaDB. Retrieved relevant text into generation prompts and moved knowledge writes off the answer path.
+\item Packaged the service and its retrieval components with Docker Compose and startup scripts.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/ai_trans_app}{ScribeAI}}{Deepgram, Gemini, Web Audio, PostgreSQL}
+\begin{itemize}
+\item Mixed browser microphone and system audio and uploaded chunks asynchronously. Supported Hindi, English and mixed-language transcription and generated summaries from session transcripts.
+\item Stored session outputs in PostgreSQL and handled transcription request timeouts and external API failures.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/timetable}{Samayak Timetable Admin}}{Anugat AI engineering assignment}
+\begin{itemize}
+\item Improved Mistral-assisted timetable OCR, parsing and course-type normalization before storing academic records.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/OUTLAWED}{Outlawed / TestVerse}}{Gemini, MongoDB, Next.js}
+\begin{itemize}
+\item Integrated passage-based question and explanation generation, added per-passage review and retries, and built sectional scoring APIs for CLAT practice.
+\end{itemize}
+\section*{Experience}
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Built React and TypeScript interfaces in a NestJS monorepo connected to PostgreSQL and AWS Cognito. Shipped an Android wrapper to Google Play.
+\end{itemize}
+\gap
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Developed web and Android practice features for 15,000+ users and used IndexedDB and Redis caching for frequently requested data.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://github.com/Anchal0610/Smart_bridge_project}{ArogyaMitra}:} Built the AI Coach interface and FastAPI services for workout, nutrition and health data.\par
+\textbf{\href{https://github.com/presentsir/attendance_app}{PresentSir}:} Built a Flutter assistant prototype that answers questions using class attendance statistics.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item Best AI/ML Solution, Team Testverse, Hack-to-Hire Ideathon (2025); second prize at LNCT for a Gemini-enabled web app.
+\item Cisco Networking Academy coursework: Introduction to Modern AI and Apply AI: Analyze Customer Reviews.
+\end{itemize}
+\end{document}
