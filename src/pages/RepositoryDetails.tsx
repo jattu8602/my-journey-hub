@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, File, Folder, Github } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { WorkArtwork } from '@/components/WorkIndex';
+import { selectedWork } from '@/data/selected-work';
 import { Button } from '@/components/ui/button';
 import {
   getProjectNote, getRepository, githubPath, projectResumes, repositoryKinds, repositoryTitle, resumeFile, treePath,
@@ -127,6 +129,7 @@ function RepositoryPage({ repo }: { repo: Repository }) {
   const [attempt, setAttempt] = useState(0);
   const note = getProjectNote(repo);
   const linked = projectResumes(repo);
+  const selected = selectedWork.find(project => project.path === `/code/${repo.fullName.toLowerCase()}`);
   const branch = tree?.branch ?? repo.branch;
   const readme = tree?.paths.find(path => /^readme(\.[^/]+)?$/i.test(path));
   const components = tree ? signals.map(([label, pattern]) => ({
@@ -162,6 +165,8 @@ function RepositoryPage({ repo }: { repo: Repository }) {
           <Button asChild variant="outline"><a href={branchUrl(repo, branch)}>GitHub source tree <ExternalLink className="ml-2" size={14} aria-hidden /></a></Button>
         </div>
       </header>
+
+      {selected && <div className="work-detail-art"><WorkArtwork project={selected} /></div>}
 
       <div className="mt-7 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,0.52fr)] lg:items-start">
         <div className="min-w-0 space-y-5">

@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
+import { scrollToPageTarget, useLenis } from '@/hooks/useLenis';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
 const ScrollToTop = () => {
+  useLenis();
   const { pathname, hash } = useLocation();
   const navType = useNavigationType();
 
@@ -14,7 +16,7 @@ const ScrollToTop = () => {
     if (hash) {
       const element = document.getElementById(hash.slice(1));
       if (element) {
-        element.scrollIntoView({ block: 'start' });
+        scrollToPageTarget(element, navType === 'PUSH');
         return;
       }
     }
@@ -22,7 +24,7 @@ const ScrollToTop = () => {
     // Only force scroll to top for PUSH (new page) or REPLACE events
     // For POP (back/forward button), let native browser restoration handle it
     if (navType !== 'POP') {
-      window.scrollTo(0, 0);
+      scrollToPageTarget();
     }
   }, [pathname, hash, navType]);
 

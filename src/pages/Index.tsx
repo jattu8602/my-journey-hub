@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUpRight, Blocks, Braces, Database, FileText, Github, Linkedin, Mail, MapPin, Workflow } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { SiReact, SiTypescript, SiNextdotjs, SiTailwindcss, SiGsap, SiNodedotjs, SiPython, SiEspressif, SiDocker, SiGit, SiShadcnui } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import gsap from 'gsap';
+import WorkIndex from '@/components/WorkIndex';
+import workbench from '@/assets/workbench.webp';
 import portrait from '@/assets/nitesh-portrait.webp';
 
 // Certificate Images
@@ -167,70 +170,59 @@ const certCategories = [
   { key: "skills", label: "Courses" },
 ]
 
-const caseStudies = [
-  {
-    title: 'Outlawed', type: 'EdTech · Full stack', path: '/code/jattu8602/outlawed', tone: 'ink',
-    summary: 'A CLAT prep platform with timed mock tests, sectional feedback, subscriptions, and an AI-assisted question workflow.',
-    stack: ['Next.js', 'MongoDB', 'Razorpay'], steps: ['Mock tests', 'Scoring', 'Feedback'],
-  },
-  {
-    title: 'Student Math Score Predictor', type: 'Machine learning', path: '/code/jattu8602/mlproject', tone: 'lilac',
-    summary: 'A tabular ML project that compares seven models and serves predictions through Flask with the fitted preprocessing pipeline.',
-    stack: ['Python', 'scikit-learn', 'Flask'], steps: ['Preprocess', 'Train', 'Predict'],
-  },
-  {
-    title: 'PresentSir', type: 'Connected devices', path: '/code/presentsir/attendance_app', tone: 'mint',
-    summary: 'An Idea Lab attendance project combining ESP32 input with a Flutter client and a Firebase-backed workflow.',
-    stack: ['ESP32', 'Flutter', 'Firebase'], steps: ['Device', 'Firebase', 'App'],
-  },
-];
-
-function SamayakGraphic() {
-  return (
-    <Link to="/code/jattu8602/timetable" className="hero-feature" aria-label="Explore Samayak architecture">
-      <div className="feature-top">
-        <span><Workflow size={16} aria-hidden /> Engineering assignment</span>
-        <ArrowUpRight size={20} aria-hidden />
-      </div>
-      <h2>Samayak</h2>
-      <p>From timetable PDFs to a publishable schedule.</p>
-      <ol className="feature-flow">
-        {[
-          { label: 'PDF intake', detail: 'Upload timetable', Icon: FileText },
-          { label: 'OCR & parsing', detail: 'Mistral', Icon: Braces },
-          { label: 'Review & save', detail: 'Prisma · PostgreSQL', Icon: Database },
-        ].map(({ label, detail, Icon }) => (
-          <li key={label}>
-            <Icon size={18} aria-hidden />
-            <div><strong>{label}</strong><small>{detail}</small></div>
-          </li>
-        ))}
-      </ol>
-      <div className="feature-bottom"><span>Redis · BullMQ · Role-based access</span><ArrowRight size={17} aria-hidden /></div>
-    </Link>
-  );
-}
-
 export default function Index() {
   const [certFilter, setCertFilter] = useState('all');
   const [selectedCert, setSelectedCert] = useState<Cert | null>(null);
   const [showAllCerts, setShowAllCerts] = useState(false);
+  const homeRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const motion = gsap.matchMedia();
+    const home = homeRef.current;
+    if (!home) return;
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.timeline()
+        .fromTo(home.querySelector('.cover-image'), { scale: 1.09 }, {
+          scale: 1, duration: 1.65, ease: 'power3.out', clearProps: 'transform',
+        })
+        .fromTo(home.querySelectorAll('[data-intro]'), { yPercent: 103 }, {
+          yPercent: 0, duration: 0.94, stagger: 0.10, ease: 'power4.out', clearProps: 'transform',
+        }, 0)
+        .fromTo(home.querySelectorAll('.cover-action'), { y: 12, opacity: 0.45 }, {
+          y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out', clearProps: 'opacity,transform',
+        }, 0.4);
+      for (const section of home.querySelectorAll('.home-section-heading')) {
+        gsap.fromTo(section, { y: 23, opacity: 0.67 }, {
+          y: 0, opacity: 1, duration: 0.65, ease: 'power3.out',
+          scrollTrigger: { trigger: section, start: 'top 91%', once: true },
+          clearProps: 'opacity,transform',
+        });
+      }
+    });
+    return () => motion.revert();
+  }, []);
   const filtered = certificates.filter(cert => certFilter === 'all' || cert.category === certFilter);
 
   return (
-    <main id="home">
-      <section className="site-container home-hero" id="hero">
-        <div className="hero-copy">
-          <div className="site-eyebrow hero-availability"><span aria-hidden /> Open to roles</div>
-          <h1>Nitesh<br />Chourasiya<span>.</span></h1>
-          <p className="hero-specialty">Applied AI, software &amp; connected devices</p>
-          <p className="hero-description">I build software people use, from a CLAT prep platform and document workflows to ESP32-powered college projects.</p>
-          <div className="site-button-row">
-            <Link to="/#projects" className="site-button site-button-primary">Explore my work <ArrowDown size={17} aria-hidden /></Link>
-            <Link to="/resumes" className="site-button site-button-secondary">View resumes <ArrowUpRight size={16} aria-hidden /></Link>
+    <main id="home" ref={homeRef}>
+      <section id="hero" className="portfolio-cover">
+        <img src={workbench} className="cover-image" width="1500" height="1000" alt="" fetchPriority="high" />
+        <div className="site-container cover-inner">
+          <div className="cover-top">
+            <span>Nitesh Chourasiya</span>
+            <span><MapPin size={15} aria-hidden /> Bhopal, India</span>
+          </div>
+          <div className="cover-body">
+            <h1>
+              <span className="cover-line"><span data-intro>Software</span></span>
+              <span className="cover-line"><span data-intro>in practice<span className="cover-dot">.</span></span></span>
+            </h1>
+            <p>Applied AI, full-stack software, and connected devices.</p>
+          </div>
+          <div className="cover-footer">
+            <Link className="cover-action" to="/#projects"><ArrowDown size={19} aria-hidden /> Explore my work</Link>
+            <Link className="cover-action" to="/resumes">View resumes <ArrowUpRight size={17} aria-hidden /></Link>
           </div>
         </div>
-        <SamayakGraphic />
       </section>
 
       <div className="site-container">
@@ -244,28 +236,9 @@ export default function Index() {
         <section className="home-section" id="projects">
           <div className="home-section-heading">
             <div><p className="site-eyebrow">Portfolio</p><h2>Selected work</h2></div>
-            <Link to="/code" className="site-inline-link">Browse the project library <ArrowUpRight size={17} aria-hidden /></Link>
+            <Link to="/work" className="site-inline-link">View all selected work <ArrowUpRight size={17} aria-hidden /></Link>
           </div>
-          <div className="home-case-grid">
-            {caseStudies.map(project => (
-              <Link to={project.path} className="home-case" key={project.title}>
-                <div className={`home-case-visual case-${project.tone}`}>
-                  <Blocks size={26} aria-hidden />
-                  <div className="home-case-flow">
-                    {project.steps.map((step, index) => (
-                      <span key={step}>{index > 0 && <ArrowRight size={13} aria-hidden />}{step}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="home-case-body">
-                  <p className="site-eyebrow">{project.type}</p>
-                  <h3>{project.title} <ArrowUpRight className="shrink-0" size={19} aria-hidden /></h3>
-                  <p>{project.summary}</p>
-                  <ul className="site-tags">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <WorkIndex compact />
           <details className="home-more">
             <summary>More projects <span>{projects.length} projects</span></summary>
             <div className="home-more-grid">
@@ -393,7 +366,7 @@ export default function Index() {
 
       <Dialog open={Boolean(selectedCert)} onOpenChange={open => { if (!open) setSelectedCert(null); }}>
         {selectedCert && (
-          <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto">
+          <DialogContent data-lenis-prevent className="max-h-[85vh] max-w-3xl overflow-y-auto">
             <DialogTitle>{selectedCert.title}</DialogTitle>
             <DialogDescription>{selectedCert.description}</DialogDescription>
             <img className="max-h-[62vh] w-full object-contain" src={selectedCert.image} alt={selectedCert.title} />

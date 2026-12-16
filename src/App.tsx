@@ -25,6 +25,7 @@ const AIAdjacentConcepts = lazy(() => import("./pages/blog/AIAdjacentConcepts"))
 const AdvancedJavaScript = lazy(() => import("./pages/blog/AdvancedJavaScript"));
 const BuilderMindset = lazy(() => import("./pages/blog/BuilderMindset"));
 
+const Work = lazy(() => import("./pages/Work"));
 const Code = lazy(() => import("./pages/Code"));
 const RepositoryDetails = lazy(() => import("./pages/RepositoryDetails"));
 const Resumes = lazy(() => import("./pages/Resumes"));
@@ -57,6 +58,7 @@ const App = () => (
               <Route path="/blog/ai-adjacent-concepts" element={<AIAdjacentConcepts />} />
               <Route path="/blog/advanced-javascript" element={<AdvancedJavaScript />} />
               <Route path="/blog/builder-mindset" element={<BuilderMindset />} />
+              <Route path="/work" element={<Work />} />
               <Route path="/code" element={<Code />} />
               <Route path="/code/:owner/:repository" element={<RepositoryDetails />} />
               <Route path="/resumes" element={<Resumes />} />

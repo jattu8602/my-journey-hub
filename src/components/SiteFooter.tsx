@@ -10,6 +10,7 @@ export default function SiteFooter() {
           <span>Nitesh Chourasiya</span>
         </Link>
         <nav aria-label="Footer" className="site-footer-links">
+          <Link to="/work">Selected work</Link>
           <Link to="/code">Repositories</Link>
           <Link to="/resumes">Resumes</Link>
           <Link to="/design">Gazette</Link>

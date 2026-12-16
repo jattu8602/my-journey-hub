@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 
 const navItems = [
-  { label: 'Work', href: '/#projects' },
+  { label: 'Work', href: '/work' },
   { label: 'Repositories', href: '/code' },
   { label: 'Writing', href: '/blogs' },
   { label: 'About', href: '/#about' },
@@ -63,7 +63,7 @@ export function Navigation() {
           </button>
         </div>
       </div>
-      <nav className="site-container site-nav-mobile" id="mobile-navigation" hidden={!menuOpen} aria-label="Mobile navigation">
+      <nav data-lenis-prevent className="site-container site-nav-mobile" id="mobile-navigation" hidden={!menuOpen} aria-label="Mobile navigation">
         {renderLinks()}
         <Link className="site-nav-link" to="/#contact" onClick={() => setMenuOpen(false)}>Contact</Link>
       </nav>

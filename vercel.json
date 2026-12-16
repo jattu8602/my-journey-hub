@@ -35,6 +35,10 @@
     {
       "source": "/certification",
       "destination": "/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/index.html"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { scrollToPageTarget } from '@/hooks/useLenis';
 import { ArrowUpRight, Code2, Download, FileText } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { getRepository, repositoryPath, repositoryTitle, resumeFile, resumes } from '@/data/portfolio';
@@ -6,7 +7,8 @@ import { getRepository, repositoryPath, repositoryTitle, resumeFile, resumes } f
 export default function Resumes() {
   const { hash } = useLocation();
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) scrollToPageTarget(target);
   }, [hash]);
   return (
     <main className="site-container site-page">
