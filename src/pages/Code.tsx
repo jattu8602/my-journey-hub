@@ -1,6 +1,5 @@
 import { useSearchParams, Link } from 'react-router-dom';
-import { ArrowUpRight, Github, Search } from 'lucide-react';
-import { Navigation } from '@/components/Navigation';
+import { ArrowUpRight, Github, Search, FolderGit2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   getProjectNote, githubPath, projectResumes, repositories, repositoryKinds,
@@ -47,14 +46,13 @@ export default function Code() {
     setParams(next);
     document.getElementById('repository-results')?.scrollIntoView({ block: 'start' });
   };
-  const filterClass = 'h-11 min-w-0 rounded-lg border border-border bg-background px-3 text-sm';
+  const filterClass = 'h-11 min-w-0 rounded-md border border-border bg-card px-3 text-sm';
 
   return (
-    <>
-      <Navigation />
-      <main className="mx-auto min-h-screen max-w-6xl px-5 pb-20 pt-24 sm:px-8 sm:pt-32">
-        <header>
-          <h1 className="section-heading">Project library<span className="accent-dot" /></h1>
+    <main className="site-container site-page">
+        <header className="site-page-header">
+          <p className="site-eyebrow">GitHub index</p>
+          <h1>Project library</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Browse my public GitHub work, from shipped products and college projects to coursework, experiments and forks.
           </p>
@@ -67,7 +65,7 @@ export default function Code() {
           </div>
         </header>
 
-        <div className="mt-9 grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="repo-filters site-panel">
           <label className="flex items-center gap-2 rounded-lg border border-border bg-background px-3">
             <Search size={16} className="shrink-0 text-muted-foreground" aria-hidden />
             <span className="sr-only">Search repositories</span>
@@ -93,31 +91,27 @@ export default function Code() {
           {pageCount > 1 && ` · Page ${page} of ${pageCount}`}
         </p>
         {results.length === 0 && <Button variant="outline" onClick={() => setParams({})}>Clear filters</Button>}
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="repo-list">
           {results.slice((page - 1) * pageSize, page * pageSize).map(repo => {
             const matches = projectResumes(repo).length;
             return (
-              <li key={repo.fullName} className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-5">
-                <div className="mb-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+              <li key={repo.fullName} className="repo-list-item">
+                <FolderGit2 aria-hidden size={20} className="repo-list-icon" />
+                <div className="min-w-0">
+                  <h2>
+                    <Link to={repositoryPath(repo)}>{repositoryTitle(repo)} <ArrowUpRight size={14} aria-hidden /></Link>
+                  </h2>
+                  <p>{getProjectNote(repo)?.purpose ?? repo.description ?? repo.fullName}</p>
+                </div>
+                <div className="repo-list-meta">
                   <span>{repositoryKinds[repo.kind]}</span>
                   {repo.language && <span>{repo.language}</span>}
                   {repo.archived && <span>Archived</span>}
+                  {matches > 0 && <span>{matches} {matches === 1 ? 'resume' : 'resumes'}</span>}
                 </div>
-                <h2 className="break-words text-lg font-semibold">
-                  <Link to={repositoryPath(repo)} className="hover:underline">{repositoryTitle(repo)}</Link>
-                </h2>
-                <p className="mb-4 mt-2 flex-1 break-words text-sm leading-relaxed text-muted-foreground">
-                  {getProjectNote(repo)?.purpose ?? (repo.description || 'Explore the available source files and repository documentation.')}
-                </p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 text-sm">
-                  <Link className="inline-flex items-center gap-1 font-medium text-accent hover:underline" to={repositoryPath(repo)}>
-                    Project details <ArrowUpRight size={14} aria-hidden />
-                  </Link>
-                  <a className="inline-flex items-center gap-1 text-muted-foreground hover:underline" href={githubPath(repo)}>
-                    <Github size={14} aria-hidden /> GitHub
-                  </a>
-                  {matches > 0 && <span className="text-xs text-muted-foreground">{matches} {matches === 1 ? 'resume' : 'resumes'}</span>}
-                </div>
+                <a className="repo-source-link" href={githubPath(repo)} aria-label={`Open ${repositoryTitle(repo)} on GitHub`}>
+                  <Github size={17} aria-hidden />
+                </a>
               </li>
             );
           })}
@@ -129,7 +123,6 @@ export default function Code() {
             <Button variant="outline" disabled={page === pageCount} onClick={() => goToPage(page + 1)}>Next</Button>
           </nav>
         )}
-      </main>
-    </>
+    </main>
   );
 }

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, File, Folder, Github } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { Navigation } from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import {
   getProjectNote, getRepository, githubPath, projectResumes, repositoryKinds, repositoryTitle, resumeFile, treePath,
@@ -147,13 +146,13 @@ function RepositoryPage({ repo }: { repo: Repository }) {
   }, [repo, attempt]);
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-5 pb-20 pt-24 sm:px-8 sm:pt-32">
+    <main className="site-container site-page">
       <Link to="/code" className="inline-flex items-center gap-2 text-sm text-accent hover:underline">
         <ArrowLeft size={16} aria-hidden /> Project library
       </Link>
-      <header className="mt-7 border-b border-border pb-8">
-        <p className="mb-2 break-words text-sm text-muted-foreground">{repo.fullName} · {repositoryKinds[repo.kind]}{repo.language && ` · ${repo.language}`}{repo.archived && ' · Archived'}</p>
-        <h1 className="section-heading break-words">{repositoryTitle(repo)}<span className="accent-dot" /></h1>
+      <header className="repo-detail-header site-page-header">
+        <p className="site-eyebrow break-words">{repo.fullName} · {repositoryKinds[repo.kind]}{repo.language && ` · ${repo.language}`}{repo.archived && ' · Archived'}</p>
+        <h1 className="break-words">{repositoryTitle(repo)}</h1>
         <p className="mt-4 max-w-3xl break-words text-lg leading-relaxed text-muted-foreground">
           {note?.purpose ?? (repo.description || 'Explore the available source files and repository documentation.')}
         </p>
@@ -166,15 +165,15 @@ function RepositoryPage({ repo }: { repo: Repository }) {
 
       <div className="mt-7 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,0.52fr)] lg:items-start">
         <div className="min-w-0 space-y-5">
-          <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <section className="site-panel p-5 sm:p-6">
             <h2 className="text-xl font-semibold">Architecture</h2>
             {note && (
               <>
-                <ol className="mt-4 flex flex-wrap items-center gap-2 text-sm" aria-label="System flow">
+                <ol className="repo-architecture-flow" aria-label="System flow">
                   {note.flow.map((step, index) => (
                     <li className="inline-flex items-center gap-2" key={step}>
                       {index > 0 && <ArrowRight size={14} className="text-muted-foreground" aria-hidden />}
-                      <span className="rounded-md border border-border bg-muted/40 px-2.5 py-1">{step}</span>
+                      <span className="rounded-md bg-secondary px-3 py-2 font-medium">{step}</span>
                     </li>
                   ))}
                 </ol>
@@ -203,7 +202,7 @@ function RepositoryPage({ repo }: { repo: Repository }) {
             )}
           </section>
 
-          <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <section className="site-panel p-5 sm:p-6">
             <h2 className="text-xl font-semibold">Files and folders</h2>
             {failed && (
               <p className="mt-3 text-sm text-muted-foreground" role="alert">
@@ -216,7 +215,7 @@ function RepositoryPage({ repo }: { repo: Repository }) {
           </section>
         </div>
 
-        <aside className="rounded-xl border border-border bg-card p-5 sm:p-6">
+        <aside className="site-panel p-5 sm:p-6">
           <h2 className="text-xl font-semibold">Featured on</h2>
           {linked.length ? (
             <ul className="mt-3 divide-y divide-border">
@@ -242,9 +241,8 @@ export default function RepositoryDetails() {
   const repo = getRepository(`${owner}/${repository}`);
   return (
     <>
-      <Navigation />
       {repo ? <RepositoryPage key={repo.fullName} repo={repo} /> : (
-        <main className="mx-auto max-w-5xl px-5 pb-20 pt-28">
+        <main className="site-container site-page">
           <h1 className="section-heading">Repository unavailable</h1>
           <Link to="/code" className="mt-4 inline-block text-accent hover:underline">Back to the project library</Link>
         </main>

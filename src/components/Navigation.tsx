@@ -1,122 +1,72 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import gsap from 'gsap';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 
 const navItems = [
-  { label: 'Home', href: '/#home' },
-  { label: 'Ventures', href: '/#projects' },
+  { label: 'Work', href: '/#projects' },
   { label: 'Repositories', href: '/code' },
+  { label: 'Writing', href: '/blogs' },
+  { label: 'About', href: '/#about' },
   { label: 'Resumes', href: '/resumes' },
-  { label: 'Hackathons', href: '/#hackathons' },
-  { label: 'Labs', href: '/#labs' },
-  { label: 'Credentials', href: '/#certifications' },
-  { label: 'Journey', href: '/#journey' },
-  { label: 'Gazette', href: '/design' },
-  { label: 'Blogs', href: '/blogs' },
 ];
 
-export const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const menuItemsRef = useRef<HTMLDivElement>(null);
-  const hamburgerRef = useRef<HTMLButtonElement>(null);
+export function Navigation() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark');
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (menuRef.current && menuItemsRef.current) {
-      const ctx = gsap.context(() => {
-        if (isOpen) {
-          gsap.set(menuRef.current, { display: 'flex' });
-          gsap.fromTo(
-            menuRef.current,
-            { clipPath: 'circle(0% at calc(100% - 40px) 40px)' },
-            { clipPath: 'circle(150% at calc(100% - 40px) 40px)', duration: 0.8, ease: 'power3.inOut' }
-          );
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
 
-          const items = menuItemsRef.current?.querySelectorAll('.menu-item');
-          gsap.fromTo(
-            items,
-            { y: 60, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, delay: 0.3, ease: 'power3.out' }
-          );
-        } else {
-          gsap.to(menuRef.current, {
-            clipPath: 'circle(0% at calc(100% - 40px) 40px)',
-            duration: 0.6,
-            ease: 'power3.inOut',
-            onComplete: () => {
-              gsap.set(menuRef.current, { display: 'none' });
-            },
-          });
-        }
-      });
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
-      return () => ctx.revert();
-    }
-  }, [isOpen]);
-
-  const handleNavClick = (href: string) => {
-    setIsOpen(false);
-    if (href.startsWith('/#')) {
-      const elementId = href.replace('/#', '');
-      const elem = document.getElementById(elementId);
-      if (elem) {
-        elem.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
+  const renderLinks = () => navItems.map(({ label, href }) => {
+    const isAnchor = href.startsWith('/#');
+    const active = isAnchor ? pathname === '/' && hash === href.slice(1)
+      : pathname === href || pathname.startsWith(href + '/') || (href === '/blogs' && pathname.startsWith('/blog/'));
+    return (
+      <Link key={href} className="site-nav-link" to={href}
+        aria-current={active ? (isAnchor ? 'location' : 'page') : undefined}
+        onClick={() => setMenuOpen(false)}>{label}</Link>
+    );
+  });
 
   return (
-    <>
-      {/* Desktop Navigation */}
-      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden lg:block">
-        <div className="nav-pill flex items-center gap-1.5 backdrop-blur-md bg-primary/90 border border-border/40 shadow-2xl">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              to={item.href}
-              onClick={() => handleNavClick(item.href)}
-              className="nav-link text-xs font-mono tracking-wider hover:text-accent font-medium px-3.5 py-1.5 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </nav>
-
-      {/* Mobile Hamburger */}
-      <button
-        ref={hamburgerRef}
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-6 right-6 z-[60] lg:hidden w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-xl border border-accent/20"
-        aria-label="Toggle menu"
-        aria-expanded={isOpen}
-      >
-        <div className="flex flex-col gap-1.5 items-center justify-center">
-          <span className={`block w-5 h-0.5 bg-primary-foreground transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`block w-5 h-0.5 bg-primary-foreground transition-all duration-300 ${isOpen ? 'opacity-0' : ''}`} />
-          <span className={`block w-5 h-0.5 bg-primary-foreground transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-        </div>
-      </button>
-
-      {/* Mobile Full Screen Menu */}
-      <div
-        ref={menuRef}
-        className="fixed inset-0 z-50 hidden bg-primary flex-col items-center overflow-y-auto py-20"
-        style={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
-      >
-        <div ref={menuItemsRef} className="my-auto flex flex-col items-center gap-4">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              to={item.href}
-              className="menu-item text-3xl font-display font-bold text-primary-foreground hover:text-accent transition-colors duration-300"
-              onClick={() => handleNavClick(item.href)}
-            >
-              {item.label}
-            </Link>
-          ))}
+    <header className="site-header">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="site-container site-header-inner">
+        <NavLink className="site-brand" to="/" onClick={() => setMenuOpen(false)} aria-label="Nitesh Chourasiya, home">
+          <span className="site-mark" aria-hidden="true">N<span>.</span></span>
+          <span>Nitesh Chourasiya</span>
+        </NavLink>
+        <nav className="site-nav-desktop" aria-label="Main navigation">{renderLinks()}</nav>
+        <div className="site-header-actions">
+          <button type="button" className="site-icon-button" onClick={() => setDark(!dark)}
+            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
+            {dark ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
+          </button>
+          <Link to="/#contact" className="site-contact-link" onClick={() => setMenuOpen(false)}>
+            Contact <ArrowUpRight size={15} aria-hidden />
+          </Link>
+          <button type="button" className="site-icon-button site-menu-toggle" onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label="Toggle menu">
+            {menuOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          </button>
         </div>
       </div>
-    </>
+      <nav className="site-container site-nav-mobile" id="mobile-navigation" hidden={!menuOpen} aria-label="Mobile navigation">
+        {renderLinks()}
+        <Link className="site-nav-link" to="/#contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+      </nav>
+    </header>
   );
-};
+}
