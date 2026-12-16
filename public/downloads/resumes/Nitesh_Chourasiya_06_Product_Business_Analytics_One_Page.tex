@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - Product and Business Analytics}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{12.05}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} Product / Business Analytics}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+AI and Data Science undergraduate with project experience in ecommerce search funnels, learning metrics, operational reporting and tabular regression. Builds usable data workflows and turns findings into clear follow-up measures.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Analytics & SQL, pandas, Jupyter, funnel analysis, weighted shares, cohort selection, exploratory analysis \\
+Metrics & Impression and purchase share, sectional scores, room utilization, route-level emissions estimates \\
+Data systems & PostgreSQL, MongoDB, Prisma, data imports and exports, REST APIs, Python, JavaScript \\
+Reporting & Dashboards, case-study reports, metric definitions, test proposals, stakeholder recommendations
+\end{tabularx}
+\section*{Experience}
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Built API-driven internal and client-facing interfaces backed by PostgreSQL in a NestJS monorepo; collaborated on workflows that surface application data.
+\end{itemize}
+\gap
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Built learning workflows for a platform serving 15,000+ users and used client-side and Redis caching to improve access to frequently fetched data.
+\end{itemize}
+\section*{Selected Projects}
+\project{ReignDrop Amazon Search Funnel}{Search Query Performance case study}
+\begin{itemize}
+\item Mapped 567 distinct search queries and selected 20 product-relevant terms for detailed analysis across 13 weeks.
+\item Calculated 3.06\% weighted impression share and 12.62\% purchase share for the shortlist and used the gap to propose a capped visibility test.
+\item Specified evaluation measures for the next run: search visibility, total purchases and whether incremental orders would justify ad spend. Separated the existing purchase-share signal from the incremental impact the test would need to measure.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/timetable}{Samayak Timetable Admin}}{Anugat AI engineering assignment}
+\begin{itemize}
+\item Improved timetable parsing and course-type normalization for an academic dashboard tracking room utilization and schedule coverage.
+\item Added bulk exports so administrators could inspect table data and review schedule records outside the dashboard.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/OUTLAWED}{Outlawed}}{Assessment analytics, MongoDB, Next.js}
+\begin{itemize}
+\item Built sectional scoring and reporting APIs for timed mocks on a platform serving 2,000+ active users, and scheduled leaderboard generation.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/mlproject}{Student Math Score Predictor}}{pandas, Jupyter, scikit-learn}
+\begin{itemize}
+\item Explored a 1,000-row dataset, encoded categorical variables and scaled numeric inputs. Compared regressors with R-squared and served predictions through Flask.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/gogreen}{GoGreen}}{Mobility and emissions analysis}
+\begin{itemize}
+\item Researched India-specific travel-mode emissions and documented assumptions behind route-level estimates and comparisons.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://notesmates.in}{NotesMates}:} Co-built student content delivery, subscriptions and payments. Portfolio records 2,000+ active students and 100K+ page views.\par
+\textbf{\href{https://github.com/jattu8602/daksh}{DakshEdu}:} Built search, follow and mentor discovery APIs and student QR flows for a role-based education PWA.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item Cisco Networking Academy: Apply AI: Analyze Customer Reviews. Infosys Springboard: Database Management Systems Parts 1 and 2.
+\item Top 5 among 2,000+ teams, Kriyeta 4.0 (GoGreen).
+\end{itemize}
+\end{document}

@@ -1,7 +1,6 @@
 import { useRef, useEffect, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useGLTF, useAnimations, Environment, Sparkles } from '@react-three/drei';
-import { Navigation } from '@/components/Navigation';
+import { useGLTF, useAnimations, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import dragonGlb from '@/assets/chinese_dragon_with_skeletal_animation.glb';
 
@@ -83,26 +82,24 @@ const Lights = () => {
     )
 }
 
-const DragonPage = () => {
-    return (
-        <div className="relative w-full h-screen bg-black overflow-hidden">
-             <Navigation />
-             <div className="absolute inset-0 z-0">
-                <Canvas shadows camera={{ position: [0, 0, 12], fov: 50 }}>
-                    <Suspense fallback={null}>
-                        <Lights />
-                        <DragonModel />
-
-                        {/* Environment for shiny reflections if material supports it */}
-                        <Environment preset="night" />
-
-                        {/* Particles for magical effect */}
-                        <Sparkles count={150} scale={20} size={5} speed={0.4} opacity={0.6} color="#ffd700" />
-                    </Suspense>
-                </Canvas>
-             </div>
-        </div>
-    );
-};
-
-export default DragonPage;
+export default function DragonPage() {
+  return (
+    <main className="site-container site-page">
+      <header className="site-page-header">
+        <p className="site-eyebrow">WebGL experiment</p>
+        <h1>Dragon study</h1>
+        <p className="mt-3 text-lg">A skeletal animation with procedural movement, lighting, and particle effects.</p>
+      </header>
+      <div className="relative h-[min(66vh,38rem)] overflow-hidden rounded-xl border border-border bg-[#10132d]">
+        <Canvas camera={{ position: [0, 0, 12], fov: 50 }}
+          fallback={<p className="p-6 text-white">The 3D view needs WebGL support.</p>}>
+          <Suspense fallback={null}>
+            <Lights />
+            <DragonModel />
+            <Sparkles count={85} scale={20} size={4} speed={0.4} opacity={0.6} color="#b6c5ff" />
+          </Suspense>
+        </Canvas>
+      </div>
+    </main>
+  );
+}

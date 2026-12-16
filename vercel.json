@@ -1,0 +1,44 @@
+{
+  "rewrites": [
+    {
+      "source": "/code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/code/:owner/:repository",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/resumes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blogs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/design",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dragon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/experience",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/certification",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/index.html"
+    }
+  ]
+}

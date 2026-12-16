@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "applied-ai",
+    "title": "Applied AI / GenAI",
+    "focus": "LLM integration, document processing, retrieval and model-backed products.",
+    "stem": "Nitesh_Chourasiya_Applied_AI_One_Page",
+    "projects": [
+      "jattu8602/outlawed",
+      "jattu8602/ai_trans_app",
+      "jattu8602/timetable",
+      "jattu8602/mlproject",
+      "jattu8602/ai_hosting",
+      "anchal0610/smart_bridge_project",
+      "presentsir/attendance_app",
+      "jattu8602/gogreen"
+    ],
+    "notesMates": false
+  },
+  {
+    "slug": "machine-learning",
+    "title": "Machine Learning / Deep Learning",
+    "focus": "Data preparation, model comparison, inference and reproducible ML workflows.",
+    "stem": "Nitesh_Chourasiya_02_Machine_Learning_One_Page",
+    "projects": [
+      "jattu8602/mlproject",
+      "jattu8602/ai_hosting",
+      "jattu8602/ai_trans_app",
+      "jattu8602/timetable",
+      "jattu8602/outlawed",
+      "anchal0610/smart_bridge_project",
+      "presentsir/attendance_app"
+    ],
+    "notesMates": false
+  },
+  {
+    "slug": "software-engineering",
+    "title": "Software Engineering",
+    "focus": "Full-stack products, backend workflows and production web engineering.",
+    "stem": "Nitesh_Chourasiya_03_Software_Engineering_One_Page",
+    "projects": [
+      "jattu8602/outlawed",
+      "jattu8602/timetable",
+      "anchal0610/wipro_coe_capstone_project",
+      "jattu8602/daksh",
+      "jattu8602/passifloraproperties",
+      "jattu8602/ai_trans_app",
+      "jattu8602/samadhan_tracker"
+    ],
+    "notesMates": false
+  },
+  {
+    "slug": "solutions-implementation",
+    "title": "Solutions / Implementation",
+    "focus": "Workflow integration, technical delivery and stakeholder-facing implementations.",
+    "stem": "Nitesh_Chourasiya_04_Solutions_Implementation_One_Page",
+    "projects": [
+      "jattu8602/timetable",
+      "presentsir/attendance_app",
+      "jattu8602/outlawed",
+      "jattu8602/ai_trans_app",
+      "jattu8602/passifloraproperties"
+    ],
+    "notesMates": true
+  },
+  {
+    "slug": "product-operations",
+    "title": "Product Operations",
+    "focus": "Product adoption, release delivery, monetization and operational workflows.",
+    "stem": "Nitesh_Chourasiya_05_Product_Operations_One_Page",
+    "projects": [
+      "jattu8602/outlawed",
+      "jattu8602/timetable",
+      "jattu8602/samadhan_tracker",
+      "jattu8602/gogreen",
+      "jattu8602/farmcs_starter"
+    ],
+    "notesMates": true
+  },
+  {
+    "slug": "product-analytics",
+    "title": "Product & Business Analytics",
+    "focus": "Product reporting, funnel analysis and business decisions grounded in data.",
+    "stem": "Nitesh_Chourasiya_06_Product_Business_Analytics_One_Page",
+    "projects": [
+      "jattu8602/timetable",
+      "jattu8602/outlawed",
+      "jattu8602/mlproject",
+      "jattu8602/gogreen",
+      "jattu8602/daksh"
+    ],
+    "notesMates": true
+  },
+  {
+    "slug": "ai-iot",
+    "title": "AI & IoT",
+    "focus": "Connected devices, mobile integration, computer-assisted workflows and AI products.",
+    "stem": "Nitesh_Chourasiya_07_AI_IoT_One_Page",
+    "projects": [
+      "presentsir/attendance_app",
+      "jattu8602/farmcs_starter",
+      "jattu8602/ble-oled-app",
+      "jattu8602/gogreen",
+      "jattu8602/ai_trans_app",
+      "jattu8602/timetable"
+    ],
+    "notesMates": false
+  },
+  {
+    "slug": "cloud-devops",
+    "title": "Cloud / DevOps & AI Deployment",
+    "focus": "Containers, delivery pipelines, background jobs and application deployment.",
+    "stem": "Nitesh_Chourasiya_08_Cloud_DevOps_One_Page",
+    "projects": [
+      "anchal0610/wipro_coe_capstone_project",
+      "jattu8602/timetable",
+      "jattu8602/ai_hosting",
+      "jattu8602/mlproject",
+      "jattu8602/ai_trans_app",
+      "anchal0610/smart_bridge_project",
+      "jattu8602/outlawed"
+    ],
+    "notesMates": false
+  },
+  {
+    "slug": "identity-access",
+    "title": "Identity & Access Management",
+    "focus": "Authentication, permissions, account lifecycle and access design.",
+    "stem": "Nitesh_Chourasiya_09_Identity_Access_Management_One_Page",
+    "projects": [
+      "jattu8602/timetable",
+      "jattu8602/outlawed",
+      "presentsir/attendance_app",
+      "jattu8602/samadhan_tracker",
+      "jattu8602/passifloraproperties"
+    ],
+    "notesMates": false
+  }
+]

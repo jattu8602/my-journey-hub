@@ -5,41 +5,33 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const useLenis = () => {
+let activeLenis: Lenis | undefined;
+
+export function scrollToPageTarget(target?: HTMLElement, smooth = false) {
+  if (activeLenis) {
+    activeLenis.scrollTo(target ?? 0, { offset: target ? -86 : 0, immediate: !smooth, force: true });
+  } else if (target) {
+    target.scrollIntoView({ block: 'start' });
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+export function useLenis() {
   useEffect(() => {
-    try {
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        gestureOrientation: 'vertical',
-        smoothWheel: true,
-      });
-
-      // Connect Lenis to GSAP's ScrollTrigger
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
+      activeLenis = lenis;
       lenis.on('scroll', ScrollTrigger.update);
-
-      const updateTicker = (time: number) => {
-        try {
-          lenis.raf(time * 1000);
-        } catch (e) {
-          // ignore
-        }
-      };
-
-      gsap.ticker.add(updateTicker);
-      gsap.ticker.lagSmoothing(0);
-
+      const tick = (seconds: number) => lenis.raf(seconds * 1000);
+      gsap.ticker.add(tick);
       return () => {
-        try {
-          gsap.ticker.remove(updateTicker);
-          lenis.destroy();
-        } catch (e) {
-          // ignore
-        }
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        if (activeLenis === lenis) activeLenis = undefined;
       };
-    } catch (err) {
-      console.warn('Lenis scroll initialization skipped:', err);
-    }
+    });
+    return () => motion.revert();
   }, []);
-};
+}

@@ -1,7 +1,5 @@
-import { Navigation } from '@/components/Navigation';
-import { useLenis } from '@/hooks/useLenis';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Clock } from 'lucide-react';
+import { ArrowUpRight, Clock } from 'lucide-react';
 
 interface BlogPost {
   id: string;
@@ -127,102 +125,28 @@ const blogPosts: BlogPost[] = [
   },
 ];
 
-const Blogs = () => {
-  useLenis();
-
+export default function Blogs() {
   return (
-    <div className="relative min-h-screen bg-background">
-      <Navigation />
-
-      <section className="min-h-screen px-6 pt-32 pb-20">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <h1 className="section-heading mb-6">Blogs<span className="accent-dot" /></h1>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Thoughts, tutorials, and insights on development and design.
-            </p>
-          </div>
-
-          {/* Blog posts grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((post) => (
-              <Link
-                key={post.id}
-                to={`/blog/${post.slug}`}
-                state={{ from: 'blogs' }}
-                className="group"
-              >
-                <article className="h-full rounded-xl border border-border/50 bg-card/50 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5">
-                  {/* Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    {/* Meta */}
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {post.date}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {post.readTime}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-xl font-display font-bold text-foreground mb-3 group-hover:text-accent transition-colors">
-                      {post.title}
-                    </h3>
-
-                    {/* Excerpt */}
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-2">
-                      {post.excerpt}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-1 text-xs bg-secondary/50 text-secondary-foreground rounded-md"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Read more */}
-                    <div className="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-3 transition-all">
-                      Read article
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </article>
-              </Link>
-            ))}
-          </div>
-
-          {/* More coming soon */}
-          {blogPosts.length < 3 && (
-            <div className="text-center mt-16 p-8 rounded-xl border border-dashed border-border/50">
-              <p className="text-muted-foreground">
-                More articles coming soon...
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-    </div>
+    <main className="site-container site-page">
+      <header className="site-page-header">
+        <p className="site-eyebrow">Articles &amp; tutorials</p>
+        <h1>Writing</h1>
+        <p className="mt-3 text-lg">Technical notes on building applications, machine learning, and software systems.</p>
+      </header>
+      <ul className="writing-grid">
+        {blogPosts.map(post => (
+          <li key={post.id}>
+            <Link to={`/blog/${post.slug}`} state={{ from: 'blogs' }} className="writing-card site-panel">
+              <div className="writing-card-content">
+                <span className="site-eyebrow">{post.tags[0]}</span>
+                <h2>{post.title} <ArrowUpRight size={18} aria-hidden /></h2>
+                <p>{post.excerpt}</p>
+                <span className="writing-meta"><Clock size={14} aria-hidden /> {post.readTime} <span aria-hidden>·</span> {post.date}</span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
   );
-};
-
-export default Blogs;
+}

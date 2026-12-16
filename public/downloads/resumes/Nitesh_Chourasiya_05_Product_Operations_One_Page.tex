@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.51in,right=0.51in,top=0.42in,bottom=0.39in]{geometry}
+\usepackage{xcolor,tabularx,enumitem,titlesec,needspace}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182230}
+\definecolor{accent}{HTML}{153E59}
+\definecolor{rulecolor}{HTML}{A6B4BE}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={Nitesh Chourasiya},pdftitle={Nitesh Chourasiya - Product Operations and Startup Delivery}}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\pagestyle{empty}
+\color{ink}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{label=\(\bullet\),leftmargin=1.15em,itemsep=0.12em,topsep=0.12em,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.40em}\textcolor{rulecolor}{\rule{\textwidth}{0.45pt}}]
+\titlespacing*{\section}{0pt}{0.49em}{0.25em}
+\newcommand{\gap}{\vspace{0.25em}}
+\newcommand{\sep}{\enspace\(\vert\)\enspace}
+\newcommand{\role}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\hfill{\small\itshape #2}\par}
+\newcommand{\project}[2]{\Needspace{2.4\baselineskip}\textbf{#1}\enspace{\small\itshape #2}\par}
+
+\begin{document}
+\fontsize{10.15}{12.05}\selectfont
+{\fontsize{24}{26}\selectfont\bfseries Nitesh Chourasiya}\hfill{\large\bfseries\color{accent} Product Operations / Startup Delivery}\par
+\vspace{0.25em}
+{\small Bhopal, MP \sep
+\href{mailto:chaurasiyanitesh68@gmail.com}{chaurasiyanitesh68@gmail.com} \sep
+\href{tel:+918602074069}{+91 86020 74069} \sep
+\href{https://www.niteshjatin.me/}{Portfolio} \sep
+\href{https://github.com/jattu8602}{GitHub} \sep
+\href{https://linkedin.com/in/nitesh-chourasiya-a66715292}{LinkedIn}\par}
+
+\section*{Profile}
+Outlawed founder with hands-on experience delivering education and mobile products. Owns implementation across assessment workflows, product reporting and subscriptions, with additional work in publishing controls, monetization and AI approval workflows.
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{2.95cm}@{\hspace{0.58em}}>{\raggedright\arraybackslash}X@{}}
+Product delivery & Requirements breakdown, implementation handoffs, release coordination, user-facing workflows \\
+Operations & Subscriptions, payment journeys, operational dashboards, approval rules, escalation design \\
+Analysis & Search funnel analysis, metric definition, stakeholder mapping, outcome review, SQL \\
+Tooling & GitHub, Razorpay, Google Play, REST APIs, Next.js, PostgreSQL, MongoDB
+\end{tabularx}
+\section*{Experience}
+\role{Frontend Developer --- Anugat AI Private Limited}{Jun 2026 -- Present}
+\begin{itemize}
+\item Delivered internal and client-facing workflows in a shared monorepo and coordinated frontend and backend integration.
+\item Built an Android wrapper for a web workflow and shipped it through Google Play.
+\end{itemize}
+\gap
+\role{Full Stack Developer, Part-time --- SSB CalmChase}{Oct 2025 -- Aug 2026}
+\begin{itemize}
+\item Built practice, interview and live collaboration features for a product serving 15,000+ users on web and Android.
+\end{itemize}
+\section*{Selected Projects}
+\project{\href{https://github.com/jattu8602/OUTLAWED}{Outlawed | Founder}}{Edtech product delivery}
+\begin{itemize}
+\item Built a CLAT product combining timed assessment, sectional feedback and subscription workflows for 2,000+ active users.
+\item Introduced AI-generated practice and personalized learning roadmaps and designed a passage-based review step for generated questions.
+\end{itemize}
+\gap
+\project{\href{https://notesmates.in}{NotesMates}}{Student product and monetization}
+\begin{itemize}
+\item Co-built a notes platform with Razorpay subscriptions and AdSense monetization. The portfolio records 2,000+ active students and 100K+ page views.
+\end{itemize}
+\gap
+\project{Amazon Brand Operations Workflow}{Product operations case study}
+\begin{itemize}
+\item Designed a workflow for a 100-brand operating scenario with monitoring inputs, source freshness checks, action priority and assigned approval ownership.
+\item Defined actions an AI assistant can draft, when an operator or client must approve, and how outcome review feeds the runbook.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/timetable}{Samayak Timetable Admin}}{Anugat AI engineering assignment}
+\begin{itemize}
+\item Implemented publication-state controls and bulk exports for administrators managing timetable releases and reviewing academic records.
+\end{itemize}
+\gap
+\project{\href{https://github.com/jattu8602/samadhan_tracker}{Samadhan Tracker}}{Learning operations and task progress}
+\begin{itemize}
+\item Improved task loading and GitHub progress checks in a dashboard that tracks completion of curated learning tasks.
+\end{itemize}
+\section*{Additional Work}
+\textbf{\href{https://github.com/jattu8602/gogreen}{GoGreen}:} Documented routing workflows, emissions assumptions, stakeholder use cases and a delivery model for a sustainable travel prototype.\par
+\textbf{\href{https://github.com/jattu8602/farmcs_starter}{FarmCS}:} Contributed to the agritech web project and took part in workshop outreach reported to reach 500+ engineering students.\par
+\section*{Education}
+\role{B.Tech, Computer Science Engineering (AI \& Data Science)}{2023--2027}
+Lakshmi Narain College of Technology, Bhopal \hfill CGPA: 8.37/10\par
+\section*{Awards and Training}
+\begin{itemize}
+\item Top 5 among 2,000+ teams, Kriyeta 4.0; Top 11, SAMADHAN 2.0; Best AI/ML Solution, Team Testverse.
+\item LinkedIn Learning coursework: Practical GitHub Project Management.
+\end{itemize}
+\end{document}
