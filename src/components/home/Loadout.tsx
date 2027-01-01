@@ -20,7 +20,7 @@ export function Loadout() {
   let n = 0
   return (
     <section id="stack" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
-      <SectionHeader index="05" title="Loadout" jp="装備">
+      <SectionHeader index="06" title="Loadout" jp="装備">
         The tools I reach for, grouped by where they sit in the stack.
       </SectionHeader>
 

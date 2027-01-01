@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { House, UserRound, FolderGit2, Route, Trophy, Mail, Sun, Moon, PenLine } from "lucide-react"
+import { House, UserRound, FolderGit2, Route, Trophy, Mail, Sun, Moon, PenLine, Search, Rocket } from "lucide-react"
 import { SiGithub } from "react-icons/si"
 import { FaLinkedin } from "react-icons/fa"
 
 const sections = [
   { id: "hero", icon: House, label: "Home" },
   { id: "about", icon: UserRound, label: "About" },
-  { id: "projects", icon: FolderGit2, label: "Shipped" },
+  { id: "flagship", icon: Rocket, label: "Outlawed 2.0" },
+  { id: "projects", icon: FolderGit2, label: "More work" },
   { id: "journey", icon: Route, label: "Journey" },
   { id: "honors", icon: Trophy, label: "Battle record" },
   { id: "contact", icon: Mail, label: "Contact" },
@@ -47,8 +48,8 @@ export function Dock() {
     return () => io.disconnect()
   }, [])
 
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark"
+  const toggleTheme = useCallback(() => {
+    const next = document.documentElement.classList.contains("dark") ? "light" : "dark"
     setTheme(next)
     document.documentElement.classList.toggle("dark", next === "dark")
     try {
@@ -56,7 +57,13 @@ export function Dock() {
     } catch {
       /* private mode: the choice just won't persist */
     }
-  }
+  }, [])
+
+  // The command palette asks for a theme change through this event.
+  useEffect(() => {
+    window.addEventListener("toggle-theme", toggleTheme)
+    return () => window.removeEventListener("toggle-theme", toggleTheme)
+  }, [toggleTheme])
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
 
@@ -72,9 +79,9 @@ export function Dock() {
           </div>
         ))}
 
-        <span className="w-px h-5 bg-border mx-1" />
+        <span className="hidden sm:block w-px h-5 bg-border mx-1" />
 
-        <div className="relative group/tip">
+        <div className="relative group/tip hidden sm:block">
           <Link to="/blogs" className={item} aria-label="Blog"><PenLine className="w-4 h-4" /></Link>
           <Tip>Blog</Tip>
         </div>
@@ -87,6 +94,12 @@ export function Dock() {
 
         <span className="w-px h-5 bg-border mx-1" />
 
+        <div className="relative group/tip hidden sm:block">
+          <button onClick={() => window.dispatchEvent(new Event("open-command"))} className={item} aria-label="Search and commands" aria-keyshortcuts="Control+K Meta+K">
+            <Search className="w-4 h-4" />
+          </button>
+          <Tip>Search · Ctrl K</Tip>
+        </div>
         <div className="relative group/tip">
           <button onClick={toggleTheme} className={item} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}

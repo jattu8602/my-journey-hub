@@ -30,6 +30,11 @@ export function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-32">
+      <div className="relative -mx-6 md:-mx-10 mb-8 overflow-hidden" aria-hidden="true">
+        <p data-drift="-0.55" className="whitespace-nowrap font-wide font-black uppercase leading-none text-[clamp(4rem,15vw,13rem)] text-outline will-change-transform">
+          Let's build <span className="text-accent [-webkit-text-stroke:0]">something</span> people use
+        </p>
+      </div>
       <div className="reveal relative overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-14 md:px-14 md:py-20">
         <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden="true" />
         <div className="absolute -bottom-40 -right-24 w-[480px] h-[480px] rounded-full bg-accent/25 blur-[120px]" aria-hidden="true" />
@@ -38,18 +43,18 @@ export function Contact() {
           <div>
             <p className="font-jp text-sm tracking-[0.2em] text-accent" aria-hidden="true">またね</p>
             <h2 className="mt-3 font-wide font-black uppercase leading-[0.98] tracking-tight text-[clamp(2.2rem,6.4vw,5rem)]">
-              Got an idea<br />worth <span className="bg-gradient-to-r from-accent to-amber bg-clip-text text-transparent">shipping?</span>
+              Got an idea<br />worth <span className="text-grad">shipping?</span>
             </h2>
             <p className="mt-5 max-w-xl text-muted-foreground text-base md:text-lg leading-relaxed">
               I'm open for roles and interesting problems. The fastest way to reach me is email.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="group inline-flex items-center gap-2.5 rounded-full bg-accent text-ink font-mono text-sm font-bold px-6 py-3.5 transition-transform hover:-translate-y-0.5">
+              <a href={`mailto:${profile.email}`} data-magnetic className="group inline-flex items-center gap-2.5 rounded-full bg-accent text-ink font-mono text-sm font-bold px-6 py-3.5">
                 {profile.email}
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-              <button onClick={copy} className="inline-flex items-center gap-2 rounded-full border border-border bg-background font-mono text-sm font-bold px-5 py-3.5 transition-colors hover:border-accent" aria-live="polite">
+              <button onClick={copy} data-cursor="Copy" className="inline-flex items-center gap-2 rounded-full border border-border bg-background font-mono text-sm font-bold px-5 py-3.5 transition-colors hover:border-accent" aria-live="polite">
                 {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-accent" />}
                 {copied ? "Copied" : "Copy"}
               </button>

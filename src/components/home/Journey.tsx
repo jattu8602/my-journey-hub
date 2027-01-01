@@ -40,7 +40,7 @@ export function Journey() {
   const { ref, fill } = useScrollFill<HTMLDivElement>()
   return (
     <section id="journey" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
-      <SectionHeader index="03" title="The story so far" jp="物語">
+      <SectionHeader index="04" title="The story so far" jp="物語">
         Three arcs in, and the next one is still being written.
       </SectionHeader>
 
