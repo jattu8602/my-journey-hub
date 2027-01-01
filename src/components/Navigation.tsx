@@ -3,12 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 
 const navItems = [
-  { label: 'Home', href: '/#home' },
-  { label: 'Ventures', href: '/#projects' },
-  { label: 'Hackathons', href: '/#hackathons' },
-  { label: 'Labs', href: '/#labs' },
-  { label: 'Credentials', href: '/#certifications' },
+  { label: 'Home', href: '/#hero' },
+  { label: 'Shipped', href: '/#projects' },
   { label: 'Journey', href: '/#journey' },
+  { label: 'Battle record', href: '/#honors' },
+  { label: 'Stack', href: '/#stack' },
+  { label: 'Credentials', href: '/#certifications' },
   { label: 'Gazette', href: '/design' },
   { label: 'Blogs', href: '/blogs' },
 ];
