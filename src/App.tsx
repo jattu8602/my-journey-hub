@@ -2,25 +2,29 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
-import Blogs from "./pages/Blogs";
-import Code from "./pages/Code";
 import NotFound from "./pages/NotFound";
-import Dragon from "./pages/Dragon";
-import Design from "./pages/Design";
-import NextJsForBeginners from "./pages/blog/NextJsForBeginners";
-import TransformersInAI from "./pages/blog/TransformersInAI";
-import ReactNativeGuide from "./pages/blog/ReactNativeGuide";
-import BeginnerWebDev from "./pages/blog/BeginnerWebDev";
-import SystemsLowLevel from "./pages/blog/SystemsLowLevel";
-import AlgorithmsBeyondDSA from "./pages/blog/AlgorithmsBeyondDSA";
-import BackendDistributed from "./pages/blog/BackendDistributed";
-import SecurityCoding from "./pages/blog/SecurityCoding";
-import AIAdjacentConcepts from "./pages/blog/AIAdjacentConcepts";
-import AdvancedJavaScript from "./pages/blog/AdvancedJavaScript";
-import BuilderMindset from "./pages/blog/BuilderMindset";
+
+// Everything except the home page is loaded on demand, which keeps three.js and the long-form
+// blog posts out of the first download.
+const Blogs = lazy(() => import("./pages/Blogs"));
+const Code = lazy(() => import("./pages/Code"));
+const Dragon = lazy(() => import("./pages/Dragon"));
+const Design = lazy(() => import("./pages/Design"));
+const NextJsForBeginners = lazy(() => import("./pages/blog/NextJsForBeginners"));
+const TransformersInAI = lazy(() => import("./pages/blog/TransformersInAI"));
+const ReactNativeGuide = lazy(() => import("./pages/blog/ReactNativeGuide"));
+const BeginnerWebDev = lazy(() => import("./pages/blog/BeginnerWebDev"));
+const SystemsLowLevel = lazy(() => import("./pages/blog/SystemsLowLevel"));
+const AlgorithmsBeyondDSA = lazy(() => import("./pages/blog/AlgorithmsBeyondDSA"));
+const BackendDistributed = lazy(() => import("./pages/blog/BackendDistributed"));
+const SecurityCoding = lazy(() => import("./pages/blog/SecurityCoding"));
+const AIAdjacentConcepts = lazy(() => import("./pages/blog/AIAdjacentConcepts"));
+const AdvancedJavaScript = lazy(() => import("./pages/blog/AdvancedJavaScript"));
+const BuilderMindset = lazy(() => import("./pages/blog/BuilderMindset"));
 
 const queryClient = new QueryClient();
 
@@ -31,6 +35,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/experience" element={<Navigate to="/#journey" replace />} />
@@ -53,6 +58,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
