@@ -6,14 +6,14 @@ import { SectionHeader } from "./SectionHeader"
 export function Writing() {
   return (
     <section id="writing" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
-      <SectionHeader index="06" title="Field notes" jp="記録">
+      <SectionHeader index="07" title="Field notes" jp="記録">
         Long-form write-ups on the things I had to understand properly before I could build with them.
       </SectionHeader>
 
       <ul className="reveal border-t border-border">
         {posts.map((p, i) => (
           <li key={p.slug} className="border-b border-border">
-            <Link to={`/blog/${p.slug}`} className="group flex items-center gap-4 md:gap-8 py-5 md:py-6 transition-[padding] duration-300 hover:px-3 md:hover:px-5">
+            <Link to={`/blog/${p.slug}`} data-cursor="Read" className="group flex items-center gap-4 md:gap-8 py-5 md:py-6 transition-[padding] duration-300 hover:px-3 md:hover:px-5">
               <span className="font-mono text-xs text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               <span className="font-wide font-bold text-lg sm:text-xl md:text-2xl flex-1 min-w-0 transition-colors group-hover:text-accent">{p.title}</span>
               <span className="hidden md:flex gap-1.5">

@@ -22,7 +22,7 @@ export function Credentials() {
 
   return (
     <section id="certifications" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
-      <SectionHeader index="07" title="Receipts" jp="証明">
+      <SectionHeader index="08" title="Receipts" jp="証明">
         The paperwork behind the claims. Tap any certificate to see it in full.
       </SectionHeader>
 
@@ -42,7 +42,7 @@ export function Credentials() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
         {list.map((cert) => (
-          <button key={cert.id} onClick={() => setOpen(cert)} className="group text-left rounded-2xl border border-border bg-card overflow-hidden transition-all hover:-translate-y-1 hover:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <button key={cert.id} onClick={() => setOpen(cert)} data-cursor="View" className="group text-left rounded-2xl border border-border bg-card overflow-hidden transition-all hover:-translate-y-1 hover:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
             <div className="aspect-[1.5/1] overflow-hidden bg-secondary">
               <img src={cert.image} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             </div>

@@ -1,9 +1,19 @@
 // Single source of truth for the home page. Edit content here, not in the components.
 import notesmates from "@/assets/projects/notesmates.webp"
 import presentsir from "@/assets/projects/presentsir.webp"
-import daksh from "@/assets/projects/daksh.webp"
 import energinai from "@/assets/projects/energinai.webp"
 import assignmates from "@/assets/projects/assignmates.webp"
+import anugatShot from "@/assets/projects/anugat-shot.webp"
+import notesmatesShot from "@/assets/projects/notesmates-shot.webp"
+import presentsirShot from "@/assets/projects/presentsir-shot.webp"
+import ssbShot from "@/assets/projects/ssb-shot.webp"
+import energinaiShot from "@/assets/projects/energinai-shot.webp"
+import olHome from "@/assets/outlawed/home.webp"
+import olTests from "@/assets/outlawed/tests.webp"
+import olPlans from "@/assets/outlawed/plans.webp"
+import olStudy from "@/assets/outlawed/study.webp"
+import olStudy2 from "@/assets/outlawed/study2.webp"
+import olStudyClip from "@/assets/outlawed/out-study.mp4"
 
 import kriyetaParticipate from "@/assets/certificates/kriyeta-4-0-participation.jpeg"
 import virtualVistaParticipate from "@/assets/certificates/virtual-vista-2-0-participation.jpeg"
@@ -65,6 +75,12 @@ export interface Project {
   tag: string
   accent: Accent
   logo?: string
+  /** Screenshot shown in the hover preview. Projects without one get a generated poster. */
+  shot?: string
+  /** Set when the work was a contribution to someone else's product rather than a solo build. */
+  role?: string
+  /** Katakana shown on the generated poster. */
+  jp?: string
   description: string
   metric: string
   tech: string[]
@@ -74,54 +90,104 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "notesmates", name: "NotesMates", tag: "EdTech platform", accent: "orange", logo: notesmates,
+    id: "notesmates", name: "NotesMates", tag: "EdTech platform", accent: "orange", logo: notesmates, shot: notesmatesShot, jp: "ノーツメイツ",
     description: "RGPV's go-to notes platform: study material, PYQs and academic tools, with subscriptions and Razorpay payments built in.",
     metric: "100K+ page views · 2,000+ students",
     tech: ["Next.js", "Prisma", "shadcn/ui", "Razorpay"], href: "https://notesmates.in", linkLabel: "notesmates.in",
   },
   {
-    id: "presentsir", name: "PresentSir", tag: "IoT · Hardware", accent: "cyan", logo: presentsir,
+    id: "presentsir", name: "PresentSir", tag: "IoT · Hardware", accent: "cyan", logo: presentsir, shot: presentsirShot, jp: "プレゼントサー",
     description: "ESP32 smart attendance: custom microcontroller firmware talking to a cloud dashboard in real time. No more paper registers.",
     metric: "Top 8 of 3,000+ at Prayatna 2.0",
     tech: ["ESP32", "Next.js", "Firebase", "Flutter"], href: "https://presentsir.in", linkLabel: "presentsir.in",
   },
   {
-    id: "outlawed", name: "Outlawed", tag: "AI · Test prep", accent: "hot",
-    description: "CLAT prep with timed mock exams, instant score analytics, subscription tiers and a growing set of AI features.",
-    metric: "1,000+ aspirants",
-    tech: ["Next.js", "AI features", "Payments", "Analytics"], href: "https://outlawed.in", linkLabel: "outlawed.in",
-  },
-  {
-    id: "gogreen", name: "GoGreen", tag: "Hackathon build", accent: "amber",
+    id: "gogreen", name: "GoGreen", tag: "Hackathon build", accent: "amber", jp: "ゴーグリーン",
     description: "AI-powered travel and city sustainability app, built in 48 hours on TomTom and Google Maps APIs.",
     metric: "Top 5 of 2,000+ at Kriyeta 4.0",
     tech: ["React Native", "Google Maps", "TomTom", "Clerk"],
   },
   {
-    id: "daksh", name: "Daksh Edu", tag: "Social platform", accent: "violet", logo: daksh,
-    description: "Instagram-style learning network for students: feeds, profiles and fast media delivery on an API-first backend.",
-    metric: "Adopted by schools across India",
-    tech: ["Next.js", "API Routes", "Media delivery"], href: "https://dakshedu.in", linkLabel: "dakshedu.in",
-  },
-  {
-    id: "farmcs", name: "Farmcs", tag: "Agri-tech · IoT", accent: "cyan",
-    description: "Crop monitoring that combines AI, IoT sensors and drone data feeds. Built at Idea Lab, alongside workshops for student engineers.",
-    metric: "Workshops for 500+ engineers",
-    tech: ["Next.js", "MongoDB", "ESP32", "Drones"], href: "https://farmcs.in", linkLabel: "farmcs.in",
-  },
-  {
-    id: "energinai", name: "EnergInAI", tag: "Mobile · AI", accent: "orange", logo: energinai,
+    id: "energinai", name: "EnergInAI", tag: "Mobile · AI", accent: "orange", logo: energinai, shot: energinaiShot, jp: "エナジンAI",
     description: "React Native app for smart energy monitoring, wired into an AI-driven energy intelligence platform.",
     metric: "Live on the App Store",
     tech: ["React Native", "AI", "iOS"], href: "https://apps.apple.com/us/app/energinai/id6761161398", linkLabel: "App Store",
   },
   {
-    id: "assignmates", name: "AssignMates", tag: "Mobile app", accent: "hot", logo: assignmates,
+    id: "assignmates", name: "AssignMates", tag: "Mobile app", accent: "hot", logo: assignmates, jp: "アサインメイツ",
     description: "Flutter app that gets college students the assignment help they need, straight from their phone.",
     metric: "Live on Google Play",
     tech: ["Flutter", "Android"], href: "https://play.google.com/store/apps/details?id=in.notesmates.assignmates", linkLabel: "Play Store",
   },
+  {
+    id: "anugat", name: "Anugat AI", tag: "AI · Academic ops", accent: "violet", shot: anugatShot, jp: "アヌガット", role: "Intern · part-time",
+    description: "Worked on the app and the website of an AI platform that runs academic operations for colleges: class planning, lecture delivery, student feedback and accreditation evidence.",
+    metric: "Contributed to the app and website",
+    tech: ["App", "Website", "AI product"], href: "https://www.anugatai.com", linkLabel: "anugatai.com",
+  },
+  {
+    id: "ssb", name: "SSB CalmChase", tag: "AI · Defence prep", accent: "amber", shot: ssbShot, jp: "カームチェイス", role: "Intern · part-time",
+    description: "Worked on the app and the website of an AI-evaluated SSB practice platform for NDA, CDS and AFCAT aspirants, with daily drills, streaks and a leaderboard.",
+    metric: "Contributed to the app and website",
+    tech: ["App", "Website", "AI evaluation"], href: "https://ssb.calmchase.com", linkLabel: "ssb.calmchase.com",
+  },
+  {
+    id: "mediatimes", name: "The Media Times", tag: "News platform", accent: "cyan", jp: "メディアタイムズ", role: "Internship work",
+    description: "A live newsroom in English, Hindi and Marathi, with a breaking-news ticker, market data and regional desks. Built during my CalmChase internship.",
+    metric: "Three languages, published around the clock",
+    tech: ["Next.js", "WordPress", "i18n"], href: "https://www.themediatimes.live", linkLabel: "themediatimes.live",
+  },
 ]
+
+/** The flagship case study. Everything here is taken from the live product at outlawed.live. */
+export const flagship = {
+  name: "Outlawed 2.0",
+  jp: "代表作",
+  href: "https://outlawed.live",
+  playStore: "https://play.google.com/store/apps/details?id=com.outlawed.app",
+  lead: "The product I'm proudest of, designed and built end to end. Outlawed started as a CLAT mock-test site. Version 2.0 is a platform for a whole life in law, with OUT Study, a set of 3D study rooms, living inside it.",
+  facts: [
+    { value: "6", label: "career stages, one journey" },
+    { value: "5", label: "3D study rooms" },
+    { value: "58", label: "daily current-affairs sets" },
+    { value: "2", label: "languages in Lexia" },
+  ],
+  chapters: [
+    {
+      id: "platform", kicker: "The platform", title: "A whole life in law, one step at a time", media: olHome, url: "outlawed.live",
+      body: "Six stages take someone from wondering whether law is for them, through entrance exams and law school, into practice and a career. Each stage opens its own set of tools, and the home screen asks one question first: where are you now?",
+      points: ["Discover, Entrance, College, Practice, Employment, Professional", "A feature map coded by stage, from S1.F1 to S5.F3", "Keyboard-first search on Ctrl K across every tool"],
+    },
+    {
+      id: "tests", kicker: "Practice engine", title: "Mock tests, earlier papers and one-liners", media: olTests, url: "outlawed.live/free-test",
+      body: "Timed full mocks and sectional tests for CLAT, AILET, SLAT and MH CET Law, filtered by section. One-liners turn spare minutes into revision, and notes carry a green mark once an editor has read them.",
+      points: ["Free and paid tests, test series and previous-year papers", "Five sections: English, GK, legal, logical and quant", "Starred questions, history, calendar, planner and progress"],
+    },
+    {
+      id: "lexia", kicker: "Lexia and plans", title: "An assistant that answers in English or Hindi", media: olPlans, url: "outlawed.live/plans",
+      body: "Lexia takes a doubt in the student's own words, or builds a practice test on request. The plan finder asks three short questions and shows the plan that fits and costs the least. Plans never renew on their own, and points, badges and ranks cannot be bought.",
+      points: ["Ask a doubt or generate a practice test", "Three-question plan finder instead of a pricing wall", "Study groups with a weekly leaderboard"],
+    },
+    {
+      id: "study", kicker: "OUT Study", title: "Pull up a chair in a 3D study room", media: olStudy, video: olStudyClip, url: "outlawed.live/study",
+      body: "Quiet 3D rooms where you study next to other people: the Grand Library, Midnight Café, Garden Studio, Skyline Terrace and Poolside Study Club. Pick a seat, start a timer and get to work. No camera, no microphone, and chat stays off until you turn it on.",
+      points: ["Private rooms for a group, or a small room of your own", "Ambient mixer: rain, fireplace, café and forest, each with its own volume", "Only friends can see that you are online"],
+    },
+    {
+      id: "character", kicker: "Characters and the clock", title: "Someone who looks like you, on a shared hour", media: olStudy2, url: "outlawed.live/study",
+      body: "A character creator covers hair, clothes, glasses, hijab and turban in any colour. Your character walks to a chair, opens a book and gets on with it. Every room keeps the same hour: fifty minutes of focus from the top of the hour, then ten off, so anyone can join a round halfway.",
+      points: ["Custom 3D characters with inclusive options", "One wall-clock timer shared by every room", "Your own timer at your own pace when you prefer"],
+    },
+  ],
+  engineering: [
+    { title: "One clock for every room", text: "Rounds are tied to the wall-clock hour, so rooms stay in step with no host and no countdown to coordinate." },
+    { title: "Honest numbers", text: "Study time is counted on the server. A timer left running overnight does not turn into eight hours." },
+    { title: "3D that degrades gracefully", text: "On a phone that cannot handle 3D, the same room opens as a simple picture with the same seats and timer." },
+    { title: "Private by default", text: "No camera, no microphone, chat off until enabled, and presence visible to friends only." },
+    { title: "Consent before analytics", text: "Usage statistics load only after the visitor agrees. Until then, only the cookies needed to stay signed in are set." },
+    { title: "Web and Android", text: "A Next.js web app with Google or email sign-in, and an Android app on Google Play." },
+  ],
+}
 
 export interface JourneyEntry {
   when: string

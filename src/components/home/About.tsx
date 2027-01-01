@@ -3,9 +3,10 @@ import { GraduationCap, MapPin, Zap } from "lucide-react"
 import { education } from "@/data/portfolio"
 import { SectionHeader } from "./SectionHeader"
 import { trackSpot } from "./lib"
+import { ScrubText } from "./motion/ScrubText"
 
 const now = [
-  { label: "Shipping", text: "Products real students use every day: NotesMates, PresentSir and Outlawed." },
+  { label: "Shipping", text: "Products real students use every day: NotesMates, PresentSir and Outlawed 2.0." },
   { label: "Exploring", text: "AI features inside products, and ESP32 hardware that talks to the cloud." },
   { label: "Competing", text: "Hackathons. Four finals and podiums so far, one of them solo." },
 ]
@@ -26,12 +27,20 @@ export function About() {
     <section id="about" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
       <SectionHeader index="01" title="About" jp="自己紹介" />
 
+      <ScrubText
+        className="mb-12 md:mb-16 max-w-5xl font-wide font-bold leading-[1.18] tracking-tight text-[clamp(1.5rem,4.1vw,3.25rem)]"
+        parts={[
+          "I'd rather",
+          { text: "ship a product", accent: true },
+          "than finish a tutorial. So I build the whole thing: the web platform, the mobile app and the",
+          { text: "ESP32 hardware", accent: true },
+          "behind it.",
+        ]}
+      />
+
       <div className="grid lg:grid-cols-3 gap-4 md:gap-5">
         <div onPointerMove={trackSpot} className="spot reveal lg:col-span-2 rounded-3xl border border-border bg-card p-7 md:p-10">
-          <p className="font-wide font-bold text-xl sm:text-2xl md:text-3xl leading-snug">
-            I'd rather <span className="text-accent">ship a product</span> than finish a tutorial.
-          </p>
-          <div className="mt-6 space-y-4 text-muted-foreground text-base md:text-lg leading-relaxed max-w-3xl">
+          <div className="space-y-4 text-muted-foreground text-base md:text-lg leading-relaxed max-w-3xl">
             <p>
               I'm a Computer Science student at <strong className="text-foreground font-semibold">LNCT Bhopal</strong>, specialising in
               AI & Data Science. My curiosity runs the whole stack, from low-level C/C++ to ML models and full-stack web apps.
