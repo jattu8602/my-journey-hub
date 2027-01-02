@@ -843,3 +843,12 @@
 [role="dialog"] [cmdk-item][data-selected="true"] { background: hsl(var(--pill)); color: hsl(var(--on-pill)); }
 [role="dialog"] [cmdk-item][data-selected="true"] .text-muted-foreground { color: inherit; opacity: 0.7; }
 [role="dialog"] [cmdk-separator] { margin: 0.3rem 0.6rem; background: hsl(var(--line)); }
+
+/* Short laptop screens: tighten the sidebar so every link fits without scrolling. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .side-link { padding-top: 0.3rem; padding-bottom: 0.3rem; font-size: 14px; }
+  .side-link + .side-link, nav .eyebrow { margin-top: 0.6rem; }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .side-link { padding-top: 0.16rem; padding-bottom: 0.16rem; }
+}
