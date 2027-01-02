@@ -14,13 +14,9 @@ const BackToBlogs = () => {
   };
 
   return (
-    <Link
-      to="/blogs"
-      onClick={handleClick}
-      className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-    >
-      <ArrowLeft className="w-4 h-4" />
-      Back to Blogs
+    <Link to="/blogs" onClick={handleClick} className="btn btn-ghost btn-sm group">
+      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+      All posts
     </Link>
   );
 };

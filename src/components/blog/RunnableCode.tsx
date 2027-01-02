@@ -54,75 +54,46 @@ const RunnableCode = ({
   };
 
   return (
-    <div className="rounded-lg overflow-hidden border border-accent/30 bg-[#1e1e2e] my-4 sm:my-6 -mx-4 sm:mx-0">
-      {/* Header */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-2 bg-[#181825] border-b border-border/30">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="hidden sm:flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-red-500/80" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-            <div className="w-3 h-3 rounded-full bg-green-500/80" />
+    <div className="code-card -mx-5 my-5 sm:mx-0 sm:my-6">
+      <div className="code-card-head">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <div className="hidden gap-1.5 sm:flex" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-tang" />
+            <span className="h-2.5 w-2.5 rounded-full bg-sun" />
+            <span className="h-2.5 w-2.5 rounded-full bg-leaf" />
           </div>
-          {filename && (
-            <span className="text-xs text-muted-foreground sm:ml-3 font-mono truncate">
-              {filename}
-            </span>
-          )}
-          <span className="px-2 py-0.5 text-[10px] bg-accent/20 text-accent rounded-full ml-1 sm:ml-2 flex-shrink-0">
-            Interactive
-          </span>
+          {filename && <span className="truncate font-mono text-xs text-[#bdb5c6] sm:ml-3">{filename}</span>}
+          <span className="tag ml-1 flex-shrink-0 bg-sun text-night sm:ml-2">Runs here</span>
         </div>
-        <div className="flex items-center gap-1 flex-shrink-0">
-          <span className="text-xs text-muted-foreground uppercase mr-2 hidden sm:block">{language}</span>
-          <button
-            onClick={handleCopy}
-            className="p-1.5 rounded hover:bg-white/10 transition-colors"
-            title="Copy code"
-          >
-            {copied ? (
-              <Check className="w-4 h-4 text-green-400" />
-            ) : (
-              <Copy className="w-4 h-4 text-muted-foreground" />
-            )}
+        <div className="flex flex-shrink-0 items-center gap-1">
+          <span className="mr-2 hidden font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#968ea1] sm:block">{language}</span>
+          <button onClick={handleCopy} className="rounded-full p-1.5 text-[#bdb5c6] transition-colors hover:bg-white/10 hover:text-white" title="Copy code" aria-label="Copy code">
+            {copied ? <Check className="h-4 w-4 text-[#6fd3a0]" /> : <Copy className="h-4 w-4" />}
           </button>
         </div>
       </div>
-      
-      {/* Code */}
-      <pre className="p-3 sm:p-4 overflow-x-auto text-xs sm:text-sm border-b border-border/30">
-        <code className="text-[#cdd6f4] font-mono leading-relaxed whitespace-pre">
-          {code}
-        </code>
+
+      <pre className="overflow-x-auto border-b border-white/10 p-4 text-xs sm:text-sm" data-lenis-prevent>
+        <code className="whitespace-pre font-mono leading-relaxed text-[#f6f1e7]">{code}</code>
       </pre>
 
-      {/* Controls */}
-      <div className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-3 bg-[#181825]">
-        <button
-          onClick={handleRun}
-          disabled={isRunning}
-          className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-accent text-accent-foreground rounded-md text-xs sm:text-sm font-medium hover:bg-accent/90 transition-colors disabled:opacity-50"
-        >
-          <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+      <div className="flex items-center gap-2 px-4 py-3">
+        <button onClick={handleRun} disabled={isRunning} className="btn btn-sun btn-sm disabled:cursor-not-allowed disabled:opacity-50">
+          <Play className="h-3.5 w-3.5" />
           {isRunning ? 'Running...' : 'Run'}
         </button>
         {hasRun && (
-          <button
-            onClick={handleReset}
-            className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 bg-secondary text-secondary-foreground rounded-md text-xs sm:text-sm hover:bg-secondary/80 transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          <button onClick={handleReset} className="btn btn-sm border-[1.5px] border-white/25 text-[#f6f1e7] hover:border-white/60">
+            <RotateCcw className="h-3.5 w-3.5" />
             Reset
           </button>
         )}
       </div>
 
-      {/* Output */}
       {hasRun && (
-        <div className="px-3 sm:px-4 py-2 sm:py-3 bg-[#11111b] border-t border-border/30">
-          <div className="text-xs text-muted-foreground mb-2 uppercase tracking-wider">Output:</div>
-          <pre className="text-xs sm:text-sm text-green-400 font-mono whitespace-pre-wrap break-words">
-            {output || '(no output)'}
-          </pre>
+        <div className="border-t border-white/10 bg-black/25 px-4 py-3">
+          <div className="eyebrow mb-2 text-[10px] text-[#968ea1]">Output</div>
+          <pre className="whitespace-pre-wrap break-words font-mono text-xs text-[#6fd3a0] sm:text-sm">{output || '(no output)'}</pre>
         </div>
       )}
     </div>

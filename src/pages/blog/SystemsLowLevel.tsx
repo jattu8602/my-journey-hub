@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, User } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -34,28 +35,28 @@ const tocItems = [
 
 const SystemsLowLevel = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">Systems Programming</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">Systems Programming</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Systems & Low-Level Thinking
-                <span className="block text-primary mt-2">Optimization Guide</span>
+                <span className="post-slab">Optimization Guide</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Deep dive into memory models, CPU caches, thread scheduling, and lock-free programming.
@@ -63,7 +64,7 @@ const SystemsLowLevel = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src={hardwareImage}
                   alt="Computer Hardware"
@@ -73,10 +74,10 @@ const SystemsLowLevel = () => {
 
               {/* Difficulty badge */}
               <div className="flex gap-3 mt-6 mb-8">
-                <span className="px-4 py-2 rounded-full bg-red-500/10 text-red-400 text-sm font-medium border border-red-500/20">
+                <span className="px-4 py-2 rounded-full bg-t-peach text-a-red text-sm font-medium border border-a-red/35">
                   🔥 Advanced
                 </span>
-                <span className="px-4 py-2 rounded-full bg-purple-500/10 text-purple-400 text-sm font-medium border border-purple-500/20">
+                <span className="px-4 py-2 rounded-full bg-t-lav text-a-purple text-sm font-medium border border-a-purple/35">
                   Systems Programming
                 </span>
               </div>
@@ -107,20 +108,20 @@ const SystemsLowLevel = () => {
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-red-400 mb-1">~1ns</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-red mb-1">~1ns</div>
                   <div className="text-xs text-muted-foreground">L1 Cache</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-orange-400 mb-1">~10ns</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-orange mb-1">~10ns</div>
                   <div className="text-xs text-muted-foreground">L2 Cache</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-yellow-400 mb-1">~100ns</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-amber mb-1">~100ns</div>
                   <div className="text-xs text-muted-foreground">RAM</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-green-400 mb-1">~10ms</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-green mb-1">~10ms</div>
                   <div className="text-xs text-muted-foreground">SSD</div>
                 </div>
               </div>
@@ -154,8 +155,8 @@ const SystemsLowLevel = () => {
                 <h3 className="text-2xl font-semibold mb-4">Stack vs Heap</h3>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-3">📚 Stack Memory</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-3">📚 Stack Memory</h4>
                     <ul className="text-sm text-muted-foreground space-y-2">
                       <li>• <strong>LIFO structure</strong> - Last In, First Out</li>
                       <li>• <strong>Very fast</strong> - Just move stack pointer</li>
@@ -165,8 +166,8 @@ const SystemsLowLevel = () => {
                       <li>• Used for: local variables, function params</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-purple-500/30 bg-purple-500/5">
-                    <h4 className="font-bold text-purple-400 mb-3">🗂️ Heap Memory</h4>
+                  <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
+                    <h4 className="font-bold text-a-purple mb-3">🗂️ Heap Memory</h4>
                     <ul className="text-sm text-muted-foreground space-y-2">
                       <li>• <strong>Dynamic structure</strong> - Allocate anywhere</li>
                       <li>• <strong>Slower</strong> - Complex allocation algorithm</li>
@@ -218,8 +219,8 @@ void dangerousRecursion(int n) {
                   filename="stack_vs_heap.cpp"
                 />
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Memory Layout Visualization</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Memory Layout Visualization</h4>
                   <pre className="text-sm font-mono text-muted-foreground overflow-x-auto">
 {`High Address
 ┌─────────────────────┐
@@ -335,8 +336,8 @@ void my_free(void* ptr) {
                   Over time, as you allocate and free memory, the heap becomes fragmented:
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Fragmentation Example</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Fragmentation Example</h4>
                   <pre className="text-sm font-mono text-muted-foreground overflow-x-auto">
 {`Before fragmentation:
 ┌────────────────────────────────────────┐
@@ -355,14 +356,14 @@ Can't allocate 50 bytes even though 100 are "free"!`}
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                    <h4 className="font-bold text-foreground mb-2">External Fragmentation</h4>
+                  <div className="p-4 rounded-2xl border border-line bg-card">
+                    <h4 className="font-display font-extrabold text-ink mb-2">External Fragmentation</h4>
                     <p className="text-sm text-muted-foreground">
                       Free memory exists but is scattered in small non-contiguous blocks.
                     </p>
                   </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                    <h4 className="font-bold text-foreground mb-2">Internal Fragmentation</h4>
+                  <div className="p-4 rounded-2xl border border-line bg-card">
+                    <h4 className="font-display font-extrabold text-ink mb-2">Internal Fragmentation</h4>
                     <p className="text-sm text-muted-foreground">
                       Allocated blocks are larger than needed (due to alignment or minimum sizes).
                     </p>
@@ -427,15 +428,15 @@ void arena_reset(Arena* a) {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">Temporal Locality</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">Temporal Locality</h4>
                     <p className="text-sm text-muted-foreground">
                       If you access data now, you'll likely access it again soon.
                       Keep frequently used data in cache.
                     </p>
                   </div>
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">Spatial Locality</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">Spatial Locality</h4>
                     <p className="text-sm text-muted-foreground">
                       If you access data at address X, you'll likely access X+1, X+2, etc.
                       Sequential access is king.
@@ -511,7 +512,7 @@ const colMajorCacheLoads = totalAccesses;
             <section id="cpu-caches" className="mb-16">
               <h2 className="text-3xl font-bold mb-6">CPU Caches</h2>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                 <img
                   src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?w=800&h=400&fit=crop"
                   alt="CPU Architecture"
@@ -525,10 +526,10 @@ const colMajorCacheLoads = totalAccesses;
                   Modern CPUs have multiple levels of cache, each with different size/speed tradeoffs:
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6 overflow-x-auto">
+                <div className="p-4 rounded-2xl border border-line bg-card my-6 overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-border/50">
+                      <tr className="border-b border-line">
                         <th className="text-left py-2 text-foreground">Cache Level</th>
                         <th className="text-left py-2 text-foreground">Size</th>
                         <th className="text-left py-2 text-foreground">Latency</th>
@@ -536,26 +537,26 @@ const colMajorCacheLoads = totalAccesses;
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
-                      <tr className="border-b border-border/30">
-                        <td className="py-2 text-red-400 font-medium">L1 Cache</td>
+                      <tr className="border-b border-line">
+                        <td className="py-2 text-a-red font-medium">L1 Cache</td>
                         <td>32-64 KB</td>
                         <td>~1 ns (4 cycles)</td>
                         <td>Per core</td>
                       </tr>
-                      <tr className="border-b border-border/30">
-                        <td className="py-2 text-orange-400 font-medium">L2 Cache</td>
+                      <tr className="border-b border-line">
+                        <td className="py-2 text-a-orange font-medium">L2 Cache</td>
                         <td>256 KB - 1 MB</td>
                         <td>~4 ns (12 cycles)</td>
                         <td>Per core</td>
                       </tr>
-                      <tr className="border-b border-border/30">
-                        <td className="py-2 text-yellow-400 font-medium">L3 Cache</td>
+                      <tr className="border-b border-line">
+                        <td className="py-2 text-a-amber font-medium">L3 Cache</td>
                         <td>8-64 MB</td>
                         <td>~12 ns (40 cycles)</td>
                         <td>Shared (all cores)</td>
                       </tr>
                       <tr>
-                        <td className="py-2 text-green-400 font-medium">RAM</td>
+                        <td className="py-2 text-a-green font-medium">RAM</td>
                         <td>8-128 GB</td>
                         <td>~100 ns (300+ cycles)</td>
                         <td>Shared</td>
@@ -564,8 +565,8 @@ const colMajorCacheLoads = totalAccesses;
                   </table>
                 </div>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">The Memory Wall</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">The Memory Wall</h4>
                   <pre className="text-sm font-mono text-muted-foreground overflow-x-auto pb-2">
                     CPU Speed:     ~3 GHz = 0.3 ns per cycle{'\n'}
                     RAM Latency:   ~100 ns = 300+ cycles{'\n\n'}
@@ -670,8 +671,8 @@ void blocked_matmul(int n, float* A, float* B, float* C) {
                   It happens when different threads modify variables that share the same cache line.
                 </p>
 
-                <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5 my-6">
-                  <h4 className="font-bold text-red-400 mb-3">⚠️ The Problem</h4>
+                <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach my-6">
+                  <h4 className="font-bold text-a-red mb-3">⚠️ The Problem</h4>
                   <pre className="text-sm font-mono text-muted-foreground overflow-x-auto">
 {`Cache line (64 bytes):
 ┌────────┬────────┬────────┬────────┐
@@ -736,10 +737,10 @@ struct ModernPadded {
                   Despite similar Big-O complexity, arrays massively outperform linked lists in practice:
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6 overflow-x-auto">
+                <div className="p-4 rounded-2xl border border-line bg-card my-6 overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-border/50">
+                      <tr className="border-b border-line">
                         <th className="text-left py-2 text-foreground">Operation</th>
                         <th className="text-left py-2 text-foreground">Array</th>
                         <th className="text-left py-2 text-foreground">Linked List</th>
@@ -747,28 +748,28 @@ struct ModernPadded {
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Traversal</td>
-                        <td className="text-green-400">O(n)</td>
-                        <td className="text-green-400">O(n)</td>
+                        <td className="text-a-green">O(n)</td>
+                        <td className="text-a-green">O(n)</td>
                         <td className="text-accent">Array 10-100x faster</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Random Access</td>
-                        <td className="text-green-400">O(1)</td>
-                        <td className="text-red-400">O(n)</td>
+                        <td className="text-a-green">O(1)</td>
+                        <td className="text-a-red">O(n)</td>
                         <td>Array wins</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Insert Middle</td>
-                        <td className="text-red-400">O(n)</td>
-                        <td className="text-green-400">O(1)*</td>
+                        <td className="text-a-red">O(n)</td>
+                        <td className="text-a-green">O(1)*</td>
                         <td>*Only if you have pointer</td>
                       </tr>
                       <tr>
                         <td className="py-2">Memory</td>
-                        <td className="text-green-400">Contiguous</td>
-                        <td className="text-red-400">Scattered</td>
+                        <td className="text-a-green">Contiguous</td>
+                        <td className="text-a-red">Scattered</td>
                         <td>Array: cache heaven</td>
                       </tr>
                     </tbody>
@@ -831,8 +832,8 @@ int sum_list(Node* head) {
                   When the OS switches between threads, it must save and restore CPU state:
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Context Switch Steps</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Context Switch Steps</h4>
                   <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
                     <li>Save current thread's registers to memory</li>
                     <li>Save stack pointer and program counter</li>
@@ -882,8 +883,8 @@ void good_design() {
                 <h3 className="text-2xl font-semibold mb-4">Why Multithreading Can Be Slower</h3>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5">
-                    <h4 className="font-bold text-red-400 mb-2">🐢 Reasons for Slowdown</h4>
+                  <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach">
+                    <h4 className="font-bold text-a-red mb-2">🐢 Reasons for Slowdown</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Context switch overhead</li>
                       <li>• Lock contention</li>
@@ -893,8 +894,8 @@ void good_design() {
                       <li>• Amdahl's Law limits</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">✅ When Threading Helps</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">✅ When Threading Helps</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Truly parallel work</li>
                       <li>• I/O-bound operations</li>
@@ -964,8 +965,8 @@ results.join('\\n') + '\\n\\nMax theoretical: ' + (1/(1-parallel)).toFixed(0) + 
                 <h3 className="text-2xl font-semibold mb-4">Cooperative vs Preemptive Scheduling</h3>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">Cooperative (Voluntary)</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">Cooperative (Voluntary)</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Thread decides when to yield</li>
                       <li>• Less overhead (no timer interrupts)</li>
@@ -974,8 +975,8 @@ results.join('\\n') + '\\n\\nMax theoretical: ' + (1/(1-parallel)).toFixed(0) + 
                       <li>• Examples: Go goroutines, Rust async</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-purple-500/30 bg-purple-500/5">
-                    <h4 className="font-bold text-purple-400 mb-2">Preemptive (Forced)</h4>
+                  <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
+                    <h4 className="font-bold text-a-purple mb-2">Preemptive (Forced)</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• OS forces thread switches</li>
                       <li>• More overhead (timer interrupts)</li>
@@ -1096,8 +1097,8 @@ void consumer() {
                   CAS is the fundamental building block of lock-free algorithms:
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">CAS Operation</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">CAS Operation</h4>
                   <pre className="text-sm font-mono text-muted-foreground overflow-x-auto">
 {`CAS(address, expected, new):
     atomic {
@@ -1201,8 +1202,8 @@ class SafeLockFreeStack {
               <section id="why-locks-slow" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Why Locks Kill Performance</h3>
 
-                <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5 my-6">
-                  <h4 className="font-bold text-red-400 mb-3">Lock Performance Problems</h4>
+                <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach my-6">
+                  <h4 className="font-bold text-a-red mb-3">Lock Performance Problems</h4>
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li><strong>1. Contention:</strong> Threads block each other, serializing parallel work</li>
                     <li><strong>2. Context Switches:</strong> Blocked threads cause expensive switches</li>
@@ -1244,11 +1245,11 @@ void increment_atomic() {
                   filename="locks_vs_lockfree.cpp"
                 />
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">When to Use What</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">When to Use What</h4>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <span className="text-green-400 font-bold">Use Locks When:</span>
+                      <span className="text-a-green font-bold">Use Locks When:</span>
                       <ul className="text-muted-foreground mt-1 space-y-1">
                         <li>• Complex critical sections</li>
                         <li>• Low contention</li>
@@ -1275,34 +1276,34 @@ void increment_atomic() {
               <h2 className="text-3xl font-bold mb-6">Practical Optimization Tips</h2>
 
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-lg border border-accent/30 bg-accent/5">
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
                   <h4 className="font-bold text-accent mb-2">1. Measure First</h4>
                   <p className="text-sm text-muted-foreground">
                     Use profilers (perf, VTune, Instruments) to find actual bottlenecks.
                     Don't optimize blindly!
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-accent/30 bg-accent/5">
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
                   <h4 className="font-bold text-accent mb-2">2. Prefer Sequential Access</h4>
                   <p className="text-sm text-muted-foreground">
                     Arrays over linked lists. Row-major over column-major.
                     Let the cache prefetcher help you.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-accent/30 bg-accent/5">
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
                   <h4 className="font-bold text-accent mb-2">3. Minimize Allocations</h4>
                   <p className="text-sm text-muted-foreground">
                     Reuse memory with object pools. Pre-allocate when possible.
                     malloc() is expensive.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-accent/30 bg-accent/5">
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
                   <h4 className="font-bold text-accent mb-2">4. Reduce Lock Scope</h4>
                   <p className="text-sm text-muted-foreground">
                     Hold locks for as short as possible. Do work outside the critical section.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-accent/30 bg-accent/5">
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
                   <h4 className="font-bold text-accent mb-2">5. Batch Operations</h4>
                   <p className="text-sm text-muted-foreground">
                     Process multiple items at once instead of one at a time.
@@ -1356,30 +1357,30 @@ for (int i = 0; i < n; i++) {
             <section id="resources" className="mb-16">
               <h2 className="text-3xl font-bold mb-6">Resources</h2>
 
-              <div className="p-6 rounded-xl border border-accent/30 bg-accent/5 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">📚 Essential Reading</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">📚 Essential Reading</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li>
-                    <span className="text-primary font-medium">"What Every Programmer Should Know About Memory"</span>
+                    <span className="text-a-purple font-medium">"What Every Programmer Should Know About Memory"</span>
                     <span className="text-sm ml-2">— Ulrich Drepper (free PDF)</span>
                   </li>
                   <li>
-                    <span className="text-primary font-medium">"C++ Concurrency in Action"</span>
+                    <span className="text-a-purple font-medium">"C++ Concurrency in Action"</span>
                     <span className="text-sm ml-2">— Anthony Williams</span>
                   </li>
                   <li>
-                    <span className="text-primary font-medium">"Computer Systems: A Programmer's Perspective"</span>
+                    <span className="text-a-purple font-medium">"Computer Systems: A Programmer's Perspective"</span>
                     <span className="text-sm ml-2">— Bryant & O'Hallaron</span>
                   </li>
                   <li>
-                    <span className="text-primary font-medium">"The Art of Multiprocessor Programming"</span>
+                    <span className="text-a-purple font-medium">"The Art of Multiprocessor Programming"</span>
                     <span className="text-sm ml-2">— Herlihy & Shavit</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="p-6 rounded-xl border border-border/50 bg-card/50 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">🛠️ Tools & Resources</h4>
+              <div className="p-6 rounded-[1.25rem] border border-line bg-card mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">🛠️ Tools & Resources</h4>
                 <div className="grid md:grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-foreground font-bold">Profilers:</span>
@@ -1408,11 +1409,12 @@ for (int i = 0; i < n; i++) {
                 gains can be transformative!
               </BlogNote>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

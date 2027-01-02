@@ -1,7 +1,7 @@
-import { Navigation } from '@/components/Navigation';
-import { useLenis } from '@/hooks/useLenis';
 import { useEffect, useState } from 'react';
-import { ExternalLink, Star, GitFork, Code2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Star, GitFork, Code2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Jugnu } from '@/components/ol/Jugnu';
+import { Wave, Waves } from '@/components/ol/bits';
 
 interface Repository {
   id: number;
@@ -16,27 +16,14 @@ interface Repository {
 }
 
 const languageColors: Record<string, string> = {
-  JavaScript: 'bg-yellow-400',
-  TypeScript: 'bg-blue-500',
-  Python: 'bg-green-500',
-  Java: 'bg-orange-500',
-  HTML: 'bg-red-500',
-  CSS: 'bg-purple-500',
-  'C++': 'bg-pink-500',
-  C: 'bg-gray-500',
-  Ruby: 'bg-red-600',
-  Go: 'bg-cyan-500',
-  Rust: 'bg-orange-600',
-  PHP: 'bg-indigo-400',
-  Swift: 'bg-orange-400',
-  Kotlin: 'bg-purple-600',
-  Dart: 'bg-blue-400',
+  JavaScript: '#f2ad1c', TypeScript: '#3178c6', Python: '#2fa36b', Java: '#f47b2f', HTML: '#e34c26', CSS: '#7b4fc4',
+  'C++': '#f34b7d', C: '#6e7681', Ruby: '#cc342d', Go: '#00add8', Rust: '#c2530d', PHP: '#7377ad', Swift: '#f05138',
+  Kotlin: '#a97bff', Dart: '#00b4ab', 'Jupyter Notebook': '#da5b0b', Shell: '#4c9a2a',
 };
 
 const REPOS_PER_PAGE = 9;
 
 const Code = () => {
-  useLenis();
   const [repos, setRepos] = useState<Repository[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -80,189 +67,129 @@ const Code = () => {
   };
 
   return (
-    <div className="relative min-h-screen">
-      <Navigation />
-      
-      <section className="min-h-screen px-4 sm:px-6 pt-20 sm:pt-24 pb-12 sm:pb-16">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8 sm:mb-12">
-            <h1 className="section-heading mb-4 sm:mb-6">Code<span className="accent-dot" /></h1>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto mb-4 px-2">
-              My public repositories and open source contributions.
+    <main className="mx-auto max-w-6xl px-5 pb-16 pt-8 md:px-10 md:pt-12">
+      <header className="tile bg-grape px-6 py-9 text-cream md:px-10 md:py-12">
+        <Wave className="right-0 top-0 w-64 text-grape-2/60" />
+        <Waves className="inset-x-0 bottom-0 h-20 w-full text-grape-3" />
+        <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
+          <div>
+            <span className="tag bg-sun text-night">Code · live from GitHub</span>
+            <h1 className="mt-5 font-display font-black leading-[1.04] text-[clamp(2.3rem,6vw,4.2rem)]">
+              Open <span className="slab bg-night">source</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/85 md:text-lg">
+              Every public repository on my GitHub, most recently updated first.
             </p>
-            <a
-              href="https://github.com/jattu8602"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors font-body text-sm sm:text-base"
-            >
-              <Code2 className="w-5 h-5" />
-              @jattu8602 on GitHub
-              <ExternalLink className="w-4 h-4" />
+            <a href="https://github.com/jattu8602" target="_blank" rel="noopener noreferrer" className="btn btn-sun group mt-6">
+              <Code2 className="h-4 w-4" /> @jattu8602 on GitHub
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
-
-          {loading && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="journey-card p-4 sm:p-6 animate-pulse">
-                  <div className="h-4 bg-muted rounded w-3/4 mb-3" />
-                  <div className="h-3 bg-muted rounded w-full mb-2" />
-                  <div className="h-3 bg-muted rounded w-2/3 mb-4" />
-                  <div className="flex gap-2">
-                    <div className="h-6 bg-muted rounded w-16" />
-                    <div className="h-6 bg-muted rounded w-16" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {error && (
-            <div className="text-center py-12">
-              <p className="text-destructive mb-4">{error}</p>
-              <button
-                onClick={() => window.location.reload()}
-                className="px-4 py-2 bg-accent text-accent-foreground rounded-lg hover:bg-accent/90 transition-colors"
-              >
-                Try Again
-              </button>
-            </div>
-          )}
-
-          {!loading && !error && repos.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">No public repositories found.</p>
-            </div>
-          )}
-
-          {!loading && !error && repos.length > 0 && (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                {currentRepos.map((repo) => (
-                  <a
-                    key={repo.id}
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="journey-card p-4 sm:p-6 hover:border-accent/50 transition-all hover:-translate-y-1 group"
-                  >
-                    <div className="flex items-center gap-2 mb-3">
-                      {repo.language && (
-                        <>
-                          <span className={`w-3 h-3 rounded-full ${languageColors[repo.language] || 'bg-muted-foreground'}`} />
-                          <span className="text-muted-foreground font-body text-sm">{repo.language}</span>
-                        </>
-                      )}
-                      <ExternalLink className="w-4 h-4 ml-auto text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </div>
-                    
-                    <h3 className="text-lg sm:text-xl font-display font-bold mb-2 group-hover:text-accent transition-colors break-words">
-                      {repo.name}
-                    </h3>
-                    
-                    <p className="text-muted-foreground text-sm font-body mb-4 line-clamp-2">
-                      {repo.description || 'No description available'}
-                    </p>
-
-                    <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground mb-3 flex-wrap">
-                      <span className="flex items-center gap-1">
-                        <Star className="w-4 h-4" />
-                        {repo.stargazers_count}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <GitFork className="w-4 h-4" />
-                        {repo.forks_count}
-                      </span>
-                      <span className="text-xs ml-auto">
-                        {formatDate(repo.updated_at)}
-                      </span>
-                    </div>
-
-                    {repo.topics && repo.topics.length > 0 && (
-                      <div className="flex gap-2 flex-wrap">
-                        {repo.topics.slice(0, 3).map((topic) => (
-                          <span
-                            key={topic}
-                            className="px-2 py-1 bg-secondary text-secondary-foreground text-xs rounded"
-                          >
-                            {topic}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </a>
-                ))}
-              </div>
-
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 sm:gap-3 mt-8 sm:mt-12 flex-wrap">
-                  <button
-                    onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
-                    disabled={currentPage === 1}
-                    className="p-2 sm:p-3 rounded-lg border border-border hover:border-accent/50 hover:bg-accent/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-                    aria-label="Previous page"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  
-                  <div className="flex items-center gap-1 sm:gap-2">
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                      // Show first, last, current and adjacent pages
-                      const showPage = page === 1 || 
-                        page === totalPages || 
-                        Math.abs(page - currentPage) <= 1;
-                      
-                      const showEllipsis = (page === 2 && currentPage > 3) || 
-                        (page === totalPages - 1 && currentPage < totalPages - 2);
-
-                      if (!showPage && !showEllipsis) return null;
-                      
-                      if (showEllipsis && !showPage) {
-                        return (
-                          <span key={page} className="px-2 text-muted-foreground">
-                            ...
-                          </span>
-                        );
-                      }
-
-                      return (
-                        <button
-                          key={page}
-                          onClick={() => handlePageChange(page)}
-                          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-sm font-medium transition-all ${
-                            currentPage === page
-                              ? 'bg-accent text-accent-foreground'
-                              : 'border border-border hover:border-accent/50 hover:bg-accent/10'
-                          }`}
-                        >
-                          {page}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <button
-                    onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
-                    disabled={currentPage === totalPages}
-                    className="p-2 sm:p-3 rounded-lg border border-border hover:border-accent/50 hover:bg-accent/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-                    aria-label="Next page"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
-              )}
-
-              {/* Page info */}
-              <p className="text-center text-muted-foreground text-sm mt-4">
-                Showing {startIndex + 1}-{Math.min(startIndex + REPOS_PER_PAGE, repos.length)} of {repos.length} repositories
-              </p>
-            </>
-          )}
+          <Jugnu wave className="hidden h-44 w-auto md:block" />
         </div>
-      </section>
-    </div>
+      </header>
+
+      {loading && (
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3" aria-busy="true" aria-label="Loading repositories">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="card-ol animate-pulse p-6">
+              <div className="mb-4 h-3 w-20 rounded-full bg-paper2" />
+              <div className="mb-3 h-5 w-3/4 rounded-full bg-paper2" />
+              <div className="mb-2 h-3 w-full rounded-full bg-paper2" />
+              <div className="h-3 w-2/3 rounded-full bg-paper2" />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {error && (
+        <div className="card-ol mt-8 flex flex-col items-center gap-3 px-6 py-14 text-center">
+          <Jugnu mood="wow" className="h-28 w-auto" />
+          <p className="font-display text-2xl font-extrabold">GitHub didn't answer</p>
+          <p className="max-w-sm text-ink2">The repository list could not be loaded just now. It is usually a rate limit, and it clears within the hour.</p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2.5">
+            <button onClick={() => window.location.reload()} className="btn btn-primary btn-sm">Try again</button>
+            <a href="https://github.com/jattu8602?tab=repositories" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">Open GitHub instead</a>
+          </div>
+        </div>
+      )}
+
+      {!loading && !error && repos.length === 0 && (
+        <div className="card-ol mt-8 px-6 py-14 text-center">
+          <p className="text-ink2">No public repositories found.</p>
+        </div>
+      )}
+
+      {!loading && !error && repos.length > 0 && (
+        <>
+          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            {currentRepos.map((repo) => (
+              <li key={repo.id}>
+                <a href={repo.html_url} target="_blank" rel="noopener noreferrer" data-cursor="Open" className="card-ol lift group flex h-full flex-col p-6">
+                  <div className="flex items-center gap-2">
+                    {repo.language && (
+                      <span className="tag bg-paper2 text-ink">
+                        <span className="h-2 w-2 rounded-full" style={{ background: languageColors[repo.language] ?? 'hsl(var(--ink3))' }} />
+                        {repo.language}
+                      </span>
+                    )}
+                    <span className="ml-auto grid h-8 w-8 place-items-center rounded-full border border-ink/25 transition-all duration-300 group-hover:rotate-45 group-hover:border-grape group-hover:bg-grape group-hover:text-cream">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  <h2 className="mt-4 break-words font-display text-xl font-extrabold leading-snug">{repo.name}</h2>
+                  <p className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-ink2">{repo.description || 'No description yet.'}</p>
+
+                  {repo.topics && repo.topics.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {repo.topics.slice(0, 3).map((topic) => <span key={topic} className="chip">{topic}</span>)}
+                    </div>
+                  )}
+
+                  <div className="mt-auto flex items-center gap-4 pt-5 text-[13px] text-ink2">
+                    <span className="flex items-center gap-1"><Star className="h-4 w-4 text-sun-2" /> {repo.stargazers_count}</span>
+                    <span className="flex items-center gap-1"><GitFork className="h-4 w-4" /> {repo.forks_count}</span>
+                    <span className="ml-auto font-mono text-[11px]">{formatDate(repo.updated_at)}</span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {totalPages > 1 && (
+            <nav className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Pages">
+              <button onClick={() => handlePageChange(Math.max(1, currentPage - 1))} disabled={currentPage === 1} className="top-icon disabled:cursor-not-allowed disabled:opacity-30" aria-label="Previous page">
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+                const showPage = page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1;
+                const showEllipsis = (page === 2 && currentPage > 3) || (page === totalPages - 1 && currentPage < totalPages - 2);
+                if (!showPage && !showEllipsis) return null;
+                if (showEllipsis && !showPage) return <span key={page} className="px-1 text-ink2">…</span>;
+                return (
+                  <button
+                    key={page}
+                    onClick={() => handlePageChange(page)}
+                    aria-current={currentPage === page ? 'page' : undefined}
+                    className={`h-10 w-10 rounded-full font-display text-sm font-bold transition-colors ${currentPage === page ? 'bg-pill text-pill-fg' : 'border border-line hover:border-ink/40'}`}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
+              <button onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))} disabled={currentPage === totalPages} className="top-icon disabled:cursor-not-allowed disabled:opacity-30" aria-label="Next page">
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </nav>
+          )}
+
+          <p className="mt-4 text-center font-mono text-[11px] text-ink2">
+            {startIndex + 1}–{Math.min(startIndex + REPOS_PER_PAGE, repos.length)} of {repos.length} repositories
+          </p>
+        </>
+      )}
+    </main>
   );
 };
 

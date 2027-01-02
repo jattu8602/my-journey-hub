@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, Brain, Database, Search, Network } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
 import BlogNote from "@/components/blog/BlogNote";
@@ -26,32 +27,32 @@ const AIAdjacentConcepts = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
 
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
         {/* Mobile TOC */}
 
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
+              <div className="flex items-center gap-2 text-a-purple mb-4">
                 <Database className="w-5 h-5" />
-                <span className="text-sm font-medium uppercase tracking-wider">AI Engineering</span>
+                <span className="tag bg-t-lav text-a-purple">AI Engineering</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 AI-Adjacent Concepts
-                <span className="block text-primary mt-2">Vector DBs & RAG</span>
+                <span className="post-slab">Vector DBs & RAG</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Understanding the core concepts behind modern AI systems — vector databases, embeddings,
@@ -199,24 +200,24 @@ print(f"Top 5 similar: {indices[0]}")
               <div id="cosine-euclidean" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Cosine Similarity vs Euclidean Distance</h3>
 
-                <div className="bg-card/50 border border-border rounded-xl p-6 mb-6">
+                <div className="bg-card border border-border rounded-[1.25rem] p-6 mb-6">
                   <h4 className="font-semibold mb-4">Two Ways to Measure "Closeness"</h4>
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
-                      <p className="text-sm font-medium text-primary mb-2">Euclidean Distance</p>
+                      <p className="text-sm font-medium text-a-purple mb-2">Euclidean Distance</p>
                       <p className="text-sm text-muted-foreground mb-2">
                         Straight-line distance. Like measuring with a ruler.
                       </p>
-                      <code className="text-xs bg-muted px-2 py-1 rounded">
+                      <code className="text-xs bg-paper2 px-2 py-1 rounded">
                         d = √[(x₁-x₂)² + (y₁-y₂)²]
                       </code>
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-primary mb-2">Cosine Similarity</p>
+                      <p className="text-sm font-medium text-a-purple mb-2">Cosine Similarity</p>
                       <p className="text-sm text-muted-foreground mb-2">
                         Angle between vectors. Ignores magnitude.
                       </p>
-                      <code className="text-xs bg-muted px-2 py-1 rounded">
+                      <code className="text-xs bg-paper2 px-2 py-1 rounded">
                         cos(θ) = (A·B) / (||A|| × ||B||)
                       </code>
                     </div>
@@ -283,25 +284,25 @@ embed("queen")  = [0.2, 0.3, 1.0, ...]
               <div id="how-chatgpt-works" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">How ChatGPT-like Systems Actually Work</h3>
 
-                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-primary/20 rounded-xl p-6 mb-6">
-                  <h4 className="font-semibold text-primary mb-4">RAG Pipeline</h4>
+                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-a-purple/35 rounded-[1.25rem] p-6 mb-6">
+                  <h4 className="font-semibold text-a-purple mb-4">RAG Pipeline</h4>
                   <div className="space-y-4">
                     <div className="flex items-start gap-4">
-                      <span className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold shrink-0">1</span>
+                      <span className="w-8 h-8 rounded-full bg-t-lav flex items-center justify-center text-sm font-bold shrink-0">1</span>
                       <div>
                         <p className="font-medium">Index Documents</p>
                         <p className="text-sm text-muted-foreground">Split docs → Embed chunks → Store in vector DB</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <span className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold shrink-0">2</span>
+                      <span className="w-8 h-8 rounded-full bg-t-lav flex items-center justify-center text-sm font-bold shrink-0">2</span>
                       <div>
                         <p className="font-medium">Query Time</p>
                         <p className="text-sm text-muted-foreground">Embed user question → Find similar chunks</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <span className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold shrink-0">3</span>
+                      <span className="w-8 h-8 rounded-full bg-t-lav flex items-center justify-center text-sm font-bold shrink-0">3</span>
                       <div>
                         <p className="font-medium">Generate Answer</p>
                         <p className="text-sm text-muted-foreground">Inject chunks into prompt → LLM answers with context</p>
@@ -411,22 +412,22 @@ async function processBatched(requests) {
                   even 4 bits. Less memory = faster inference + cheaper hardware.
                 </p>
 
-                <div className="bg-card/50 border border-border rounded-xl p-6 mb-6">
+                <div className="bg-card border border-border rounded-[1.25rem] p-6 mb-6">
                   <h4 className="font-semibold mb-4">Precision Levels</h4>
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between p-3 bg-background rounded-lg border border-border/50">
+                    <div className="flex items-center justify-between p-3 bg-paper rounded-2xl border border-line">
                       <span className="font-medium">FP32 (Full)</span>
                       <span className="text-sm text-muted-foreground">100% accuracy, 4 bytes/param</span>
                     </div>
-                    <div className="flex items-center justify-between p-3 bg-background rounded-lg border border-border/50">
+                    <div className="flex items-center justify-between p-3 bg-paper rounded-2xl border border-line">
                       <span className="font-medium">FP16 (Half)</span>
                       <span className="text-sm text-muted-foreground">~99.9% accuracy, 2 bytes/param</span>
                     </div>
-                    <div className="flex items-center justify-between p-3 bg-background rounded-lg border border-border/50">
+                    <div className="flex items-center justify-between p-3 bg-paper rounded-2xl border border-line">
                       <span className="font-medium">INT8</span>
                       <span className="text-sm text-muted-foreground">~99% accuracy, 1 byte/param</span>
                     </div>
-                    <div className="flex items-center justify-between p-3 bg-background rounded-lg border border-border/50">
+                    <div className="flex items-center justify-between p-3 bg-paper rounded-2xl border border-line">
                       <span className="font-medium">INT4</span>
                       <span className="text-sm text-muted-foreground">~97% accuracy, 0.5 bytes/param</span>
                     </div>
@@ -461,20 +462,20 @@ model = AutoModelForCausalLM.from_pretrained(
                 </BlogNote>
 
                 <div className="grid sm:grid-cols-3 gap-6 my-6">
-                  <div className="bg-card border border-border rounded-xl p-4">
-                    <h4 className="font-semibold text-primary mb-2">Modal</h4>
+                  <div className="bg-card border border-border rounded-[1.25rem] p-4">
+                    <h4 className="font-semibold text-a-purple mb-2">Modal</h4>
                     <p className="text-sm text-muted-foreground">
                       Python-first, ~1s cold starts, pay-per-second
                     </p>
                   </div>
-                  <div className="bg-card border border-border rounded-xl p-4">
-                    <h4 className="font-semibold text-primary mb-2">Replicate</h4>
+                  <div className="bg-card border border-border rounded-[1.25rem] p-4">
+                    <h4 className="font-semibold text-a-purple mb-2">Replicate</h4>
                     <p className="text-sm text-muted-foreground">
                       Pre-built models, simple API, great for prototypes
                     </p>
                   </div>
-                  <div className="bg-card border border-border rounded-xl p-4">
-                    <h4 className="font-semibold text-primary mb-2">RunPod</h4>
+                  <div className="bg-card border border-border rounded-[1.25rem] p-4">
+                    <h4 className="font-semibold text-a-purple mb-2">RunPod</h4>
                     <p className="text-sm text-muted-foreground">
                       Cheap GPUs, serverless + persistent options
                     </p>
@@ -485,33 +486,34 @@ model = AutoModelForCausalLM.from_pretrained(
 
             {/* Resources */}
             <section id="resources" className="mb-16">
-              <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 rounded-2xl p-8">
+              <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-a-purple/35 rounded-2xl p-8">
                 <h2 className="text-2xl font-bold mb-4">Further Learning</h2>
                 <ul className="space-y-3 text-muted-foreground">
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     <span><strong>Pinecone Learning Center</strong> — Best intro to vector databases</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     <span><strong>OpenAI Embeddings Guide</strong> — Understanding modern embeddings</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     <span><strong>LangChain Docs</strong> — Building RAG applications</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     <span><strong>Hugging Face Quantization</strong> — Optimizing model inference</span>
                   </li>
                 </ul>
               </div>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

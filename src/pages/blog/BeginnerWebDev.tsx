@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, User } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -37,8 +38,8 @@ const ColorPickerDemo = () => {
   const [textColor, setTextColor] = useState('#ffffff');
 
   return (
-    <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-      <h4 className="font-bold text-foreground mb-4">🎨 Interactive: CSS Colors</h4>
+    <div className="p-4 rounded-2xl border border-line bg-card my-6">
+      <h4 className="font-display font-extrabold text-ink mb-4">🎨 Interactive: CSS Colors</h4>
       <div className="flex flex-wrap gap-4 mb-4">
         <div>
           <label className="text-sm text-muted-foreground block mb-1">Background:</label>
@@ -60,7 +61,7 @@ const ColorPickerDemo = () => {
         </div>
       </div>
       <div
-        className="p-6 rounded-lg text-center font-bold text-lg transition-all"
+        className="p-6 rounded-2xl text-center font-bold text-lg transition-all"
         style={{ backgroundColor: bgColor, color: textColor }}
       >
         Hello, World!
@@ -81,8 +82,8 @@ const FlexboxDemo = () => {
   const [align, setAlign] = useState('stretch');
 
   return (
-    <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-      <h4 className="font-bold text-foreground mb-4">🧩 Interactive: Flexbox</h4>
+    <div className="p-4 rounded-2xl border border-line bg-card my-6">
+      <h4 className="font-display font-extrabold text-ink mb-4">🧩 Interactive: Flexbox</h4>
       <div className="grid grid-cols-3 gap-4 mb-4">
         <div>
           <label className="text-xs text-muted-foreground block mb-1">flex-direction:</label>
@@ -126,7 +127,7 @@ const FlexboxDemo = () => {
         </div>
       </div>
       <div
-        className="h-40 rounded-lg border-2 border-dashed border-accent/50 p-2 transition-all"
+        className="h-40 rounded-2xl border-2 border-dashed border-a-purple/35 p-2 transition-all"
         style={{
           display: 'flex',
           flexDirection: direction,
@@ -135,9 +136,9 @@ const FlexboxDemo = () => {
           gap: '8px',
         }}
       >
-        <div className="w-12 h-12 rounded bg-red-500 flex items-center justify-center text-white font-bold">1</div>
-        <div className="w-12 h-12 rounded bg-green-500 flex items-center justify-center text-white font-bold">2</div>
-        <div className="w-12 h-12 rounded bg-blue-500 flex items-center justify-center text-white font-bold">3</div>
+        <div className="w-12 h-12 rounded bg-[#d6453b] flex items-center justify-center text-white font-bold">1</div>
+        <div className="w-12 h-12 rounded bg-leaf flex items-center justify-center text-white font-bold">2</div>
+        <div className="w-12 h-12 rounded bg-[#5b6ee8] flex items-center justify-center text-white font-bold">3</div>
       </div>
       <pre className="mt-4 p-3 bg-[#1e1e2e] rounded text-xs font-mono text-[#cdd6f4] overflow-x-auto">
 {`.container {
@@ -155,26 +156,26 @@ const CounterDemo = () => {
   const [count, setCount] = useState(0);
 
   return (
-    <div className="p-4 rounded-lg border border-accent/30 bg-accent/5 my-6">
-      <h4 className="font-bold text-foreground mb-4">⚡ Interactive: JavaScript Counter</h4>
+    <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav my-6">
+      <h4 className="font-display font-extrabold text-ink mb-4">⚡ Interactive: JavaScript Counter</h4>
       <div className="flex items-center justify-center gap-4 mb-4">
         <button
           onClick={() => setCount(c => c - 1)}
-          className="w-12 h-12 rounded-lg bg-red-500 text-white font-bold text-xl hover:bg-red-600 transition-colors"
+          className="w-12 h-12 rounded-2xl bg-[#d6453b] text-white font-bold text-xl hover:bg-[#d6453b] transition-colors"
         >
           -
         </button>
-        <span className="text-4xl font-bold text-foreground w-20 text-center">{count}</span>
+        <span className="text-4xl font-display font-extrabold text-ink w-20 text-center">{count}</span>
         <button
           onClick={() => setCount(c => c + 1)}
-          className="w-12 h-12 rounded-lg bg-green-500 text-white font-bold text-xl hover:bg-green-600 transition-colors"
+          className="w-12 h-12 rounded-2xl bg-leaf text-white font-bold text-xl hover:bg-leaf transition-colors"
         >
           +
         </button>
       </div>
       <button
         onClick={() => setCount(0)}
-        className="w-full py-2 rounded bg-secondary text-secondary-foreground text-sm hover:bg-secondary/80 transition-colors"
+        className="w-full py-2 rounded bg-secondary text-secondary-foreground text-sm hover:bg-paper2 transition-colors"
       >
         Reset
       </button>
@@ -198,8 +199,8 @@ const TodoDemo = () => {
   };
 
   return (
-    <div className="p-4 rounded-lg border border-accent/30 bg-accent/5 my-6">
-      <h4 className="font-bold text-foreground mb-4">📝 Interactive: Todo List</h4>
+    <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav my-6">
+      <h4 className="font-display font-extrabold text-ink mb-4">📝 Interactive: Todo List</h4>
       <div className="flex gap-2 mb-4">
         <input
           type="text"
@@ -220,12 +221,12 @@ const TodoDemo = () => {
         {todos.map((todo, index) => (
           <li
             key={index}
-            className="flex items-center justify-between p-3 rounded bg-card/50 border border-border/50"
+            className="flex items-center justify-between p-3 rounded bg-card border border-line"
           >
             <span className="text-sm text-foreground">{todo}</span>
             <button
               onClick={() => removeTodo(index)}
-              className="text-red-400 hover:text-red-300 text-sm"
+              className="text-a-red hover:text-a-red text-sm"
             >
               Delete
             </button>
@@ -243,28 +244,28 @@ const TodoDemo = () => {
 
 const BeginnerWebDev = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">Web Development</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">Web Development</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Beginner Web Development
-                <span className="block text-primary mt-2">The Essentials</span>
+                <span className="post-slab">The Essentials</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Master the foundations of web development with HTML, CSS, and JavaScript.
@@ -272,7 +273,7 @@ const BeginnerWebDev = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&h=600&fit=crop"
                   alt="Web Development"
@@ -282,13 +283,13 @@ const BeginnerWebDev = () => {
 
               {/* Tech badges */}
               <div className="flex gap-3 mt-6">
-                <span className="px-4 py-2 rounded-full bg-orange-500/10 text-orange-400 text-sm font-medium border border-orange-500/20">
+                <span className="px-4 py-2 rounded-full bg-t-peach text-a-orange text-sm font-medium border border-a-orange/35">
                   HTML5
                 </span>
-                <span className="px-4 py-2 rounded-full bg-blue-500/10 text-blue-400 text-sm font-medium border border-blue-500/20">
+                <span className="px-4 py-2 rounded-full bg-t-blue text-a-blue text-sm font-medium border border-a-blue/35">
                   CSS3
                 </span>
-                <span className="px-4 py-2 rounded-full bg-yellow-500/10 text-yellow-400 text-sm font-medium border border-yellow-500/20">
+                <span className="px-4 py-2 rounded-full bg-t-yellow text-a-amber text-sm font-medium border border-a-amber/35">
                   JavaScript
                 </span>
               </div>
@@ -318,19 +319,19 @@ const BeginnerWebDev = () => {
               </p>
 
               <div className="grid md:grid-cols-3 gap-4 my-8">
-                <div className="p-4 rounded-lg border border-orange-500/30 bg-orange-500/5 text-center">
+                <div className="p-4 rounded-2xl border border-a-orange/35 bg-t-peach text-center">
                   <div className="text-4xl mb-2">📄</div>
-                  <h4 className="font-bold text-orange-400 mb-1">HTML</h4>
+                  <h4 className="font-bold text-a-orange mb-1">HTML</h4>
                   <p className="text-xs text-muted-foreground">Structure & Content</p>
                 </div>
-                <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5 text-center">
+                <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue text-center">
                   <div className="text-4xl mb-2">🎨</div>
-                  <h4 className="font-bold text-blue-400 mb-1">CSS</h4>
+                  <h4 className="font-bold text-a-blue mb-1">CSS</h4>
                   <p className="text-xs text-muted-foreground">Style & Layout</p>
                 </div>
-                <div className="p-4 rounded-lg border border-yellow-500/30 bg-yellow-500/5 text-center">
+                <div className="p-4 rounded-2xl border border-a-amber/35 bg-t-yellow text-center">
                   <div className="text-4xl mb-2">⚡</div>
-                  <h4 className="font-bold text-yellow-400 mb-1">JavaScript</h4>
+                  <h4 className="font-bold text-a-amber mb-1">JavaScript</h4>
                   <p className="text-xs text-muted-foreground">Interactivity & Logic</p>
                 </div>
               </div>
@@ -347,9 +348,9 @@ const BeginnerWebDev = () => {
                   <li>Your browser reads these files and displays the webpage</li>
                 </ol>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 font-mono text-sm">
+                <div className="p-4 rounded-2xl border border-line bg-card font-mono text-sm">
                   <div className="text-muted-foreground mb-2">Browser Request Flow:</div>
-                  <div className="text-primary">
+                  <div className="text-a-purple">
                     Browser → DNS → Server → HTML/CSS/JS → Rendered Page
                   </div>
                 </div>
@@ -362,8 +363,8 @@ const BeginnerWebDev = () => {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                    <h4 className="font-bold text-foreground mb-2">1. Code Editor</h4>
+                  <div className="p-4 rounded-2xl border border-line bg-card">
+                    <h4 className="font-display font-extrabold text-ink mb-2">1. Code Editor</h4>
                     <p className="text-sm text-muted-foreground mb-2">
                       <strong>VS Code</strong> (recommended) - Free, powerful, and beginner-friendly.
                     </p>
@@ -371,13 +372,13 @@ const BeginnerWebDev = () => {
                       href="https://code.visualstudio.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-primary text-sm hover:underline"
+                      className="text-a-purple text-sm hover:underline"
                     >
                       Download VS Code →
                     </a>
                   </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                    <h4 className="font-bold text-foreground mb-2">2. Web Browser</h4>
+                  <div className="p-4 rounded-2xl border border-line bg-card">
+                    <h4 className="font-display font-extrabold text-ink mb-2">2. Web Browser</h4>
                     <p className="text-sm text-muted-foreground mb-2">
                       <strong>Chrome</strong> or <strong>Firefox</strong> with Developer Tools.
                     </p>
@@ -428,13 +429,13 @@ const BeginnerWebDev = () => {
                   filename="index.html"
                 />
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Breaking It Down:</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Breaking It Down:</h4>
                   <ul className="text-sm text-muted-foreground space-y-2">
-                    <li><code className="text-orange-400">&lt;!DOCTYPE html&gt;</code> - Tells the browser this is HTML5</li>
-                    <li><code className="text-orange-400">&lt;html&gt;</code> - Root element, contains everything</li>
-                    <li><code className="text-orange-400">&lt;head&gt;</code> - Metadata, title, links to CSS</li>
-                    <li><code className="text-orange-400">&lt;body&gt;</code> - Visible content of the page</li>
+                    <li><code className="text-a-orange">&lt;!DOCTYPE html&gt;</code> - Tells the browser this is HTML5</li>
+                    <li><code className="text-a-orange">&lt;html&gt;</code> - Root element, contains everything</li>
+                    <li><code className="text-a-orange">&lt;head&gt;</code> - Metadata, title, links to CSS</li>
+                    <li><code className="text-a-orange">&lt;body&gt;</code> - Visible content of the page</li>
                   </ul>
                 </div>
               </section>
@@ -623,7 +624,7 @@ Object.entries(elements)
                 fonts, spacing, layout, and even animations.
               </p>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                 <img
                   src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=800&h=400&fit=crop"
                   alt="CSS Styling"
@@ -704,15 +705,15 @@ p::first-letter {
                   Every HTML element is a box with four layers:
                 </p>
 
-                <div className="p-6 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <div className="p-4 border-4 border-dashed border-purple-500 bg-purple-500/10 rounded">
-                    <div className="text-xs text-purple-400 mb-2">Margin (space outside)</div>
-                    <div className="p-4 border-4 border-blue-500 bg-blue-500/10 rounded">
-                      <div className="text-xs text-blue-400 mb-2">Border</div>
-                      <div className="p-4 border-4 border-dashed border-green-500 bg-green-500/10 rounded">
-                        <div className="text-xs text-green-400 mb-2">Padding (space inside)</div>
-                        <div className="p-4 bg-amber-500/20 border border-amber-500/50 rounded text-center">
-                          <span className="text-amber-400 font-bold">Content</span>
+                <div className="p-6 rounded-2xl border border-line bg-card my-6">
+                  <div className="p-4 border-4 border-dashed border-a-purple/60 bg-t-lav rounded">
+                    <div className="text-xs text-a-purple mb-2">Margin (space outside)</div>
+                    <div className="p-4 border-4 border-a-blue/60 bg-t-blue rounded">
+                      <div className="text-xs text-a-blue mb-2">Border</div>
+                      <div className="p-4 border-4 border-dashed border-a-green/60 bg-t-mint rounded">
+                        <div className="text-xs text-a-green mb-2">Padding (space inside)</div>
+                        <div className="p-4 bg-t-yellow border border-a-amber/35 rounded text-center">
+                          <span className="text-a-amber font-bold">Content</span>
                         </div>
                       </div>
                     </div>
@@ -863,8 +864,8 @@ p::first-letter {
                   filename="grid.css"
                 />
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Flexbox vs Grid</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Flexbox vs Grid</h4>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-success font-bold">Flexbox</span>
@@ -969,7 +970,7 @@ html {
                 fetches data from servers, and can update the page dynamically.
               </p>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                 <img
                   src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=400&fit=crop"
                   alt="JavaScript Code"
@@ -1295,8 +1296,8 @@ button.removeEventListener("click", handler);`}
               </p>
 
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                  <h4 className="font-bold text-green-400 mb-2">🌱 Beginner Projects</h4>
+                <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                  <h4 className="font-bold text-a-green mb-2">🌱 Beginner Projects</h4>
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li>• Personal Portfolio Page</li>
                     <li>• Recipe Card / Product Card</li>
@@ -1305,8 +1306,8 @@ button.removeEventListener("click", handler);`}
                     <li>• Landing Page Clone</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-yellow-500/30 bg-yellow-500/5">
-                  <h4 className="font-bold text-yellow-400 mb-2">🌿 Intermediate Projects</h4>
+                <div className="p-4 rounded-2xl border border-a-amber/35 bg-t-yellow">
+                  <h4 className="font-bold text-a-amber mb-2">🌿 Intermediate Projects</h4>
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li>• Todo List App</li>
                     <li>• Calculator</li>
@@ -1315,8 +1316,8 @@ button.removeEventListener("click", handler);`}
                     <li>• Image Gallery / Slider</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5">
-                  <h4 className="font-bold text-red-400 mb-2">🌳 Advanced Projects</h4>
+                <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach">
+                  <h4 className="font-bold text-a-red mb-2">🌳 Advanced Projects</h4>
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li>• E-commerce Product Page</li>
                     <li>• Movie Search App</li>
@@ -1384,33 +1385,33 @@ button.removeEventListener("click", handler);`}
                 Continue your learning journey with these free resources:
               </p>
 
-              <div className="p-6 rounded-xl border border-primary/20 bg-primary/5 mb-6">
-                <h4 className="font-bold text-foreground mb-4">📚 Learning Platforms</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav mb-6">
+                <h4 className="font-display font-extrabold text-ink mb-4">📚 Learning Platforms</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li>
                     <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       freeCodeCamp
                     </a>
                     <span className="text-sm ml-2">— Free interactive curriculum</span>
                   </li>
                   <li>
                     <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       MDN Web Docs
                     </a>
                     <span className="text-sm ml-2">— The ultimate reference</span>
                   </li>
                   <li>
                     <a href="https://javascript.info/" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       JavaScript.info
                     </a>
                     <span className="text-sm ml-2">— Modern JavaScript tutorial</span>
                   </li>
                   <li>
                     <a href="https://css-tricks.com/" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       CSS-Tricks
                     </a>
                     <span className="text-sm ml-2">— CSS tips and techniques</span>
@@ -1419,8 +1420,8 @@ button.removeEventListener("click", handler);`}
               </div>
 
               <div className="grid md:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">🎮 Practice Sites</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">🎮 Practice Sites</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>• Flexbox Froggy (learn flexbox)</li>
                     <li>• Grid Garden (learn grid)</li>
@@ -1428,8 +1429,8 @@ button.removeEventListener("click", handler);`}
                     <li>• Codewars (JS challenges)</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">🛠️ Useful Tools</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">🛠️ Useful Tools</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>• CodePen (online playground)</li>
                     <li>• Can I Use (browser support)</li>
@@ -1439,8 +1440,8 @@ button.removeEventListener("click", handler);`}
                 </div>
               </div>
 
-              <div className="p-6 rounded-lg border border-border/50 bg-card/50">
-                <h4 className="font-bold text-foreground mb-4">🚀 What's Next?</h4>
+              <div className="p-6 rounded-2xl border border-line bg-card">
+                <h4 className="font-display font-extrabold text-ink mb-4">🚀 What's Next?</h4>
                 <p className="text-muted-foreground mb-4">
                   Once you're comfortable with the basics, explore:
                 </p>
@@ -1462,11 +1463,12 @@ button.removeEventListener("click", handler);`}
                 once a beginner. Happy coding! 🎉
               </BlogNote>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 import { marquee } from "@/data/portfolio"
+import { Sparkle } from "@/components/ol/bits"
 
 function Row({ trackRef }: { trackRef: React.RefObject<HTMLDivElement> }) {
   // Content is doubled so the strip can wrap at its halfway point without a visible seam.
@@ -8,9 +9,9 @@ function Row({ trackRef }: { trackRef: React.RefObject<HTMLDivElement> }) {
     <div className="flex overflow-hidden" aria-hidden="true">
       <div ref={trackRef} className="flex shrink-0 items-center will-change-transform">
         {items.map((item, i) => (
-          <span key={i} className="flex items-center font-wide font-black uppercase text-xl sm:text-2xl md:text-3xl px-5">
+          <span key={i} className="flex items-center px-5 font-display text-xl font-extrabold sm:text-2xl md:text-[1.7rem]">
             {item}
-            <span className="ml-10 w-2.5 h-2.5 rotate-45 bg-current opacity-60" />
+            <Sparkle className="ml-10 w-4 opacity-70" />
           </span>
         ))}
       </div>
@@ -73,10 +74,10 @@ export function Marquee() {
 
   return (
     <div ref={wrap} className="relative py-6 -my-2 overflow-hidden">
-      <div className="-rotate-1 scale-[1.03] bg-accent text-ink py-3.5">
+      <div className="-rotate-1 scale-[1.03] bg-slab py-3.5 text-sun">
         <Row trackRef={a} />
       </div>
-      <div className="rotate-1 scale-[1.03] -mt-1 border-y border-border bg-card text-foreground/70 py-3.5">
+      <div className="-mt-1 rotate-1 scale-[1.03] bg-lav py-3.5 text-ink">
         <Row trackRef={b} />
       </div>
     </div>

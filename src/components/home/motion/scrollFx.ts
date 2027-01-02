@@ -22,7 +22,7 @@ export function initScrollFx() {
         track.style.transform = ""
         return
       }
-      const extra = Math.max(0, track.scrollWidth - window.innerWidth)
+      const extra = Math.max(0, track.scrollWidth - section.clientWidth)
       section.dataset.extra = String(extra)
       section.style.height = `${window.innerHeight + extra}px`
     })

@@ -7,6 +7,7 @@ interface CodeBlockProps {
   filename?: string;
 }
 
+/** Code sits on an ink card in both themes, like the highlight slab. */
 const CodeBlock = ({ code, language = 'tsx', filename }: CodeBlockProps) => {
   const [copied, setCopied] = useState(false);
 
@@ -17,42 +18,25 @@ const CodeBlock = ({ code, language = 'tsx', filename }: CodeBlockProps) => {
   };
 
   return (
-    <div className="rounded-lg overflow-hidden border border-border/50 bg-[#1e1e2e] my-4 sm:my-6 -mx-4 sm:mx-0">
-      {/* Header */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-2 bg-[#181825] border-b border-border/30">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="hidden sm:flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-red-500/80" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-            <div className="w-3 h-3 rounded-full bg-green-500/80" />
+    <div className="code-card -mx-5 my-5 sm:mx-0 sm:my-6">
+      <div className="code-card-head">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <div className="hidden gap-1.5 sm:flex" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-tang" />
+            <span className="h-2.5 w-2.5 rounded-full bg-sun" />
+            <span className="h-2.5 w-2.5 rounded-full bg-leaf" />
           </div>
-          {filename && (
-            <span className="text-xs text-muted-foreground sm:ml-3 font-mono truncate">
-              {filename}
-            </span>
-          )}
+          {filename && <span className="truncate font-mono text-xs text-[#bdb5c6] sm:ml-3">{filename}</span>}
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <span className="text-xs text-muted-foreground uppercase hidden xs:block">{language}</span>
-          <button
-            onClick={handleCopy}
-            className="p-1.5 rounded hover:bg-white/10 transition-colors"
-            title="Copy code"
-          >
-            {copied ? (
-              <Check className="w-4 h-4 text-green-400" />
-            ) : (
-              <Copy className="w-4 h-4 text-muted-foreground" />
-            )}
+        <div className="flex flex-shrink-0 items-center gap-2">
+          <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#968ea1] sm:block">{language}</span>
+          <button onClick={handleCopy} className="rounded-full p-1.5 text-[#bdb5c6] transition-colors hover:bg-white/10 hover:text-white" title="Copy code" aria-label="Copy code">
+            {copied ? <Check className="h-4 w-4 text-[#6fd3a0]" /> : <Copy className="h-4 w-4" />}
           </button>
         </div>
       </div>
-      
-      {/* Code */}
-      <pre className="p-3 sm:p-4 overflow-x-auto text-xs sm:text-sm">
-        <code className="text-[#cdd6f4] font-mono leading-relaxed whitespace-pre">
-          {code}
-        </code>
+      <pre className="overflow-x-auto p-4 text-xs sm:text-sm" data-lenis-prevent>
+        <code className="whitespace-pre font-mono leading-relaxed text-[#f6f1e7]">{code}</code>
       </pre>
     </div>
   );

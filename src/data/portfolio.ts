@@ -45,7 +45,6 @@ export type Accent = "orange" | "cyan" | "hot" | "violet" | "amber"
 export const profile = {
   first: "Nitesh",
   last: "Chourasiya",
-  nameJp: "ニテーシュ・チョウラシヤ",
   status: "Open for roles",
   roles: ["AI & Full Stack Engineer", "IoT & Hardware Developer", "Hackathon finalist, four times over", "Building from Bhopal, India"],
   intro: "I build products people actually use: web platforms, mobile apps and the ESP32 hardware behind them.",
@@ -79,8 +78,6 @@ export interface Project {
   shot?: string
   /** Set when the work was a contribution to someone else's product rather than a solo build. */
   role?: string
-  /** Katakana shown on the generated poster. */
-  jp?: string
   description: string
   metric: string
   tech: string[]
@@ -90,49 +87,49 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "notesmates", name: "NotesMates", tag: "EdTech platform", accent: "orange", logo: notesmates, shot: notesmatesShot, jp: "ノーツメイツ",
+    id: "notesmates", name: "NotesMates", tag: "EdTech platform", accent: "orange", logo: notesmates, shot: notesmatesShot,
     description: "RGPV's go-to notes platform: study material, PYQs and academic tools, with subscriptions and Razorpay payments built in.",
     metric: "100K+ page views · 2,000+ students",
     tech: ["Next.js", "Prisma", "shadcn/ui", "Razorpay"], href: "https://notesmates.in", linkLabel: "notesmates.in",
   },
   {
-    id: "presentsir", name: "PresentSir", tag: "IoT · Hardware", accent: "cyan", logo: presentsir, shot: presentsirShot, jp: "プレゼントサー",
+    id: "presentsir", name: "PresentSir", tag: "IoT · Hardware", accent: "cyan", logo: presentsir, shot: presentsirShot,
     description: "ESP32 smart attendance: custom microcontroller firmware talking to a cloud dashboard in real time. No more paper registers.",
     metric: "Top 8 of 3,000+ at Prayatna 2.0",
     tech: ["ESP32", "Next.js", "Firebase", "Flutter"], href: "https://presentsir.in", linkLabel: "presentsir.in",
   },
   {
-    id: "gogreen", name: "GoGreen", tag: "Hackathon build", accent: "amber", jp: "ゴーグリーン",
+    id: "gogreen", name: "GoGreen", tag: "Hackathon build", accent: "amber",
     description: "AI-powered travel and city sustainability app, built in 48 hours on TomTom and Google Maps APIs.",
     metric: "Top 5 of 2,000+ at Kriyeta 4.0",
     tech: ["React Native", "Google Maps", "TomTom", "Clerk"],
   },
   {
-    id: "energinai", name: "EnergInAI", tag: "Mobile · AI", accent: "orange", logo: energinai, shot: energinaiShot, jp: "エナジンAI",
+    id: "energinai", name: "EnergInAI", tag: "Mobile · AI", accent: "orange", logo: energinai, shot: energinaiShot,
     description: "React Native app for smart energy monitoring, wired into an AI-driven energy intelligence platform.",
     metric: "Live on the App Store",
     tech: ["React Native", "AI", "iOS"], href: "https://apps.apple.com/us/app/energinai/id6761161398", linkLabel: "App Store",
   },
   {
-    id: "assignmates", name: "AssignMates", tag: "Mobile app", accent: "hot", logo: assignmates, jp: "アサインメイツ",
+    id: "assignmates", name: "AssignMates", tag: "Mobile app", accent: "hot", logo: assignmates,
     description: "Flutter app that gets college students the assignment help they need, straight from their phone.",
     metric: "Live on Google Play",
     tech: ["Flutter", "Android"], href: "https://play.google.com/store/apps/details?id=in.notesmates.assignmates", linkLabel: "Play Store",
   },
   {
-    id: "anugat", name: "Anugat AI", tag: "AI · Academic ops", accent: "violet", shot: anugatShot, jp: "アヌガット", role: "Intern · part-time",
+    id: "anugat", name: "Anugat AI", tag: "AI · Academic ops", accent: "violet", shot: anugatShot, role: "Intern · part-time",
     description: "Worked on the app and the website of an AI platform that runs academic operations for colleges: class planning, lecture delivery, student feedback and accreditation evidence.",
     metric: "Contributed to the app and website",
     tech: ["App", "Website", "AI product"], href: "https://www.anugatai.com", linkLabel: "anugatai.com",
   },
   {
-    id: "ssb", name: "SSB CalmChase", tag: "AI · Defence prep", accent: "amber", shot: ssbShot, jp: "カームチェイス", role: "Intern · part-time",
+    id: "ssb", name: "SSB CalmChase", tag: "AI · Defence prep", accent: "amber", shot: ssbShot, role: "Intern · part-time",
     description: "Worked on the app and the website of an AI-evaluated SSB practice platform for NDA, CDS and AFCAT aspirants, with daily drills, streaks and a leaderboard.",
     metric: "Contributed to the app and website",
     tech: ["App", "Website", "AI evaluation"], href: "https://ssb.calmchase.com", linkLabel: "ssb.calmchase.com",
   },
   {
-    id: "mediatimes", name: "The Media Times", tag: "News platform", accent: "cyan", jp: "メディアタイムズ", role: "Internship work",
+    id: "mediatimes", name: "The Media Times", tag: "News platform", accent: "cyan", role: "Internship work",
     description: "A live newsroom in English, Hindi and Marathi, with a breaking-news ticker, market data and regional desks. Built during my CalmChase internship.",
     metric: "Three languages, published around the clock",
     tech: ["Next.js", "WordPress", "i18n"], href: "https://www.themediatimes.live", linkLabel: "themediatimes.live",
@@ -142,7 +139,7 @@ export const projects: Project[] = [
 /** The flagship case study. Everything here is taken from the live product at outlawed.live. */
 export const flagship = {
   name: "Outlawed 2.0",
-  jp: "代表作",
+ 
   href: "https://outlawed.live",
   playStore: "https://play.google.com/store/apps/details?id=com.outlawed.app",
   lead: "The product I'm proudest of, designed and built end to end. Outlawed started as a CLAT mock-test site. Version 2.0 is a platform for a whole life in law, with OUT Study, a set of 3D study rooms, living inside it.",
@@ -201,23 +198,22 @@ export interface JourneyEntry {
 export interface Arc {
   id: string
   year: string
-  kanji: string
   name: string
   summary: string
   entries: JourneyEntry[]
 }
 
-// Told as a four-act story (ki-sho-ten-ketsu): origin, build-up, twist, and what comes next.
+// Told as a story in arcs: origin, build-up, the hackathon run, and what comes next.
 export const arcs: Arc[] = [
   {
-    id: "origin", year: "2023", kanji: "起", name: "Origin arc",
+    id: "origin", year: "2023", name: "Origin arc",
     summary: "Picked up a keyboard and did not put it down.",
     entries: [
       { when: "2023", title: "Hello, world", org: "Self-taught", kind: "learn", description: "Started from zero with Python, JavaScript and C/C++, then got comfortable living in a terminal: Vim, Bash, Ubuntu and macOS.", tags: ["Python", "JavaScript", "C/C++", "Vim", "Bash"] },
     ],
   },
   {
-    id: "builder", year: "2024", kanji: "承", name: "Builder arc",
+    id: "builder", year: "2024", name: "Builder arc",
     summary: "Stopped following tutorials and started shipping for real users.",
     entries: [
       { when: "Early 2024", title: "Web, motion and 3D", org: "Creative development", kind: "learn", description: "Built sites with heavy animation and 3D, and picked up backend work with Django.", tags: ["GSAP", "3D web", "Django", "Framer Motion"] },
@@ -228,7 +224,7 @@ export const arcs: Arc[] = [
     ],
   },
   {
-    id: "tournament", year: "2025", kanji: "転", name: "Tournament arc",
+    id: "tournament", year: "2025", name: "Tournament arc",
     summary: "Hackathon after hackathon, with products shipping in between.",
     entries: [
       { when: "Early 2025", title: "Full Stack Developer", org: "Daksh Edu", kind: "build", description: "Architected an Instagram-style social platform with rich media sharing and a scalable API-first backend.", tags: ["Next.js", "API Routes"] },

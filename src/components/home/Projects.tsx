@@ -1,69 +1,64 @@
-import { useEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useRef, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { projects, type Project } from "@/data/portfolio"
 import { SectionHeader } from "./SectionHeader"
-import { accentBg, accentText, accentVar } from "./lib"
+import { Slab, Wave, tones } from "@/components/ol/bits"
+import { accentTone, accentVars } from "./lib"
 
 /** Screenshot of the live product, or a generated poster for projects that have no public site. */
 function Preview({ project, className = "" }: { project: Project; className?: string }) {
   if (project.shot) {
-    return <img src={project.shot} alt="" width={960} height={600} loading="lazy" decoding="async" className={`w-full h-full object-cover object-top ${className}`} />
+    return <img src={project.shot} alt="" width={960} height={600} loading="lazy" decoding="async" className={`h-full w-full object-cover object-top ${className}`} />
   }
+  const t = tones[accentTone[project.accent]]
   return (
-    <div className={`relative w-full h-full overflow-hidden ${accentBg[project.accent]} ${className}`}>
-      <div className="absolute inset-0 bg-halftone opacity-25 [mask-image:linear-gradient(120deg,transparent_20%,black)]" />
-      <span className="absolute -right-3 -bottom-10 font-wide font-black leading-none text-[11rem] text-ink/15 select-none">{project.name[0]}</span>
-      <div className="absolute inset-0 p-6 flex flex-col justify-between text-ink">
-        <span className="font-jp text-sm tracking-[0.2em]">{project.jp}</span>
-        <div>
-          <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] opacity-70">{project.tag}</p>
-          <p className="mt-1 font-wide font-black uppercase text-3xl leading-[0.95]">{project.name}</p>
-        </div>
+    <div className={`tile h-full w-full rounded-none ${t.tile} ${className}`}>
+      <Wave className={`right-0 top-0 w-2/3 ${t.blob}`} />
+      <span className={`absolute -bottom-8 -right-2 select-none font-display text-[10rem] font-black leading-none opacity-20 ${t.text}`}>{project.name[0]}</span>
+      <div className="absolute inset-0 flex flex-col justify-between p-6">
+        <span className={`tag w-fit bg-paper/70 ${t.text}`}>{project.tag}</span>
+        <p className="font-display text-3xl font-black leading-[0.98] text-ink">{project.name}</p>
       </div>
     </div>
   )
 }
 
 function Row({ project, index, onEnter }: { project: Project; index: number; onEnter: (i: number) => void }) {
+  const t = tones[accentTone[project.accent]]
   const body = (
     <>
-      <div className="flex items-center gap-4 md:gap-7 py-6 md:py-7">
-        <span className={`font-mono text-xs font-bold tabular-nums ${accentText[project.accent]}`}>{String(index + 1).padStart(2, "0")}</span>
-        <h3 className="proj-name min-w-0 flex-1 font-wide font-black uppercase tracking-tight leading-[1.02] text-[clamp(1.5rem,5.2vw,3.75rem)]">
-          <span className="proj-name-ghost" aria-hidden="true">{project.name}</span>
-          <span className="proj-name-fill">{project.name}</span>
-        </h3>
-        <div className="hidden md:block text-right shrink-0">
-          <p className={`font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] ${accentText[project.accent]}`}>{project.tag}</p>
-          <p className="mt-1 font-mono text-xs text-muted-foreground">{project.role ?? project.metric}</p>
+      <div className="flex items-center gap-4 px-3 py-5 md:gap-6 md:px-5 md:py-6">
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-mono text-xs font-bold tabular-nums ${t.tile} ${t.text}`}>{String(index + 1).padStart(2, "0")}</span>
+        <h3 className="proj-name min-w-0 flex-1 font-display font-black leading-[1.04] text-[clamp(1.55rem,4.4vw,3.1rem)]">{project.name}</h3>
+        <div className="hidden shrink-0 text-right md:block">
+          <span className={`tag ${t.tile} ${t.text}`}>{project.tag}</span>
+          <p className="mt-1.5 text-[13px] font-semibold text-ink2">{project.role ?? project.metric}</p>
         </div>
         {project.href && (
-          <span className="proj-arrow shrink-0 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full border border-border">
-            <ArrowUpRight className="w-5 h-5" />
+          <span className="proj-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/25 md:h-12 md:w-12">
+            <ArrowUpRight className="h-5 w-5" />
           </span>
         )}
       </div>
 
       <div className="proj-body">
         <div className="min-h-0 overflow-hidden">
-          <div className="pb-7 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pl-11">
-            <div className="proj-inline-shot aspect-[16/10] rounded-2xl overflow-hidden border border-border">
+          <div className="grid gap-5 px-3 pb-6 md:px-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pl-[4.75rem]">
+            <div className="proj-inline-shot aspect-[16/10] overflow-hidden rounded-2xl border border-line">
               <Preview project={project} />
             </div>
             <div className="min-w-0">
-              <p className={`md:hidden font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] ${accentText[project.accent]}`}>{project.tag}</p>
-              {project.role && <p className="mb-2 inline-block rounded-full border border-border px-2.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.12em]">{project.role}</p>}
-              <p className="mt-2 md:mt-0 max-w-2xl text-muted-foreground leading-relaxed">{project.description}</p>
-              <p className="md:hidden mt-3 inline-flex items-center gap-2.5 font-semibold text-sm">
-                <span className={`w-2 h-2 rotate-45 ${accentBg[project.accent]}`} />
+              <span className={`tag md:hidden ${t.tile} ${t.text}`}>{project.tag}</span>
+              {project.role && <p className="tag mb-2 ml-2 border border-ink/25 md:ml-0">{project.role}</p>}
+              <p className="mt-2 max-w-2xl leading-relaxed text-ink2 md:mt-0">{project.description}</p>
+              <p className="mt-3 inline-flex items-center gap-2.5 text-sm font-bold md:hidden">
+                <span className={`h-2 w-2 rounded-full ${t.dot}`} />
                 {project.metric}
               </p>
             </div>
-            <ul className="flex flex-wrap gap-1.5 lg:justify-end lg:max-w-xs">
-              {project.tech.map((t) => (
-                <li key={t} className="rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-[10.5px]">{t}</li>
-              ))}
-              {project.href && <li className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] font-bold text-ink ${accentBg[project.accent]}`}>{project.linkLabel}</li>}
+            <ul className="flex flex-wrap gap-1.5 lg:max-w-xs lg:justify-end">
+              {project.tech.map((tech) => <li key={tech} className="chip bg-paper/80">{tech}</li>)}
+              {project.href && <li className="chip bg-grape text-cream dark:bg-grape-2">{project.linkLabel}</li>}
             </ul>
           </div>
         </div>
@@ -72,14 +67,14 @@ function Row({ project, index, onEnter }: { project: Project; index: number; onE
   )
 
   const shared = {
-    className: "proj-row group block border-t border-border last:border-b focus-visible:outline-none",
-    style: { "--row": accentVar[project.accent] } as React.CSSProperties,
+    className: "proj-row group",
+    style: { "--row-tint": accentVars[project.accent].tint, "--row-text": accentVars[project.accent].text } as React.CSSProperties,
     onPointerEnter: () => onEnter(index),
     onFocus: () => onEnter(index),
   }
 
   return (
-    <li className="reveal" style={{ "--reveal-delay": `${Math.min(index, 4) * 60}ms` } as React.CSSProperties}>
+    <li className="reveal border-t border-dashed border-line first:border-t-0" style={{ "--reveal-delay": `${Math.min(index, 4) * 60}ms` } as React.CSSProperties}>
       {project.href ? (
         <a href={project.href} target="_blank" rel="noopener noreferrer" data-cursor="Open" {...shared}>{body}</a>
       ) : (
@@ -149,15 +144,27 @@ export function Projects() {
     }
   }, [])
 
+  const built = projects.filter((p) => !p.role)
+
   return (
-    <section id="projects" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
-      <SectionHeader index="03" title="More work" jp="作品">
+    <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 md:px-10 md:py-20">
+      <SectionHeader index="03" label="More builds" dots="text-leaf" title={<>More things I've <Slab animate>shipped</Slab></>}>
         Products I built myself first, then the teams I have worked with as an intern.
       </SectionHeader>
 
       <div className="relative">
         <ul ref={list} className="proj-list">
-          {projects.map((p, i) => <Row key={p.id} project={p} index={i} onEnter={setActive} />)}
+          {projects.map((p, i) => (
+            <Fragment key={p.id}>
+              {i === 0 && <li className="eyebrow px-3 pb-2 text-a-purple md:px-5" aria-hidden="true">Built by me</li>}
+              {i === built.length && (
+                <li className="eyebrow mt-8 flex items-center gap-3 px-3 pb-2 text-a-orange md:px-5" aria-hidden="true">
+                  Worked with <span className="dotline w-10" /> intern, part-time
+                </li>
+              )}
+              <Row project={p} index={i} onEnter={setActive} />
+            </Fragment>
+          ))}
         </ul>
 
         <div ref={float} className="proj-float" data-shown={shown || undefined} aria-hidden="true">
@@ -167,7 +174,7 @@ export function Projects() {
                 <Preview project={p} />
               </div>
             ))}
-            <span className="absolute left-3 top-3 rounded-full bg-foreground/85 text-background font-mono text-[10px] font-bold px-2.5 py-1 backdrop-blur">
+            <span className="tag absolute left-3 top-3 z-10 bg-night/85 text-cream backdrop-blur">
               {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
             </span>
           </div>

@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, Database, Network, Shield, Server } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -28,28 +29,28 @@ const BackendDistributed = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">Backend Engineering</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">Backend Engineering</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Backend & Distributed Systems
-                <span className="block text-primary mt-2">Scalable Architecture</span>
+                <span className="post-slab">Scalable Architecture</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Master event-driven architecture, consistency models, rate limiting algorithms,
@@ -57,7 +58,7 @@ const BackendDistributed = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=600&fit=crop"
                   alt="Server Infrastructure"
@@ -92,20 +93,20 @@ const BackendDistributed = () => {
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-green-400 mb-1">Events</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-green mb-1">Events</div>
                   <div className="text-xs text-muted-foreground">Decouple Systems</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-blue-400 mb-1">CAP</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-blue mb-1">CAP</div>
                   <div className="text-xs text-muted-foreground">Tradeoffs</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-orange-400 mb-1">Rate</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-orange mb-1">Rate</div>
                   <div className="text-xs text-muted-foreground">Protection</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-purple-400 mb-1">Idem</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-purple mb-1">Idem</div>
                   <div className="text-xs text-muted-foreground">Safety</div>
                 </div>
               </div>
@@ -128,8 +129,8 @@ const BackendDistributed = () => {
                   replay, multiple consumers, and persistent storage.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Traditional vs Event-Driven</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Traditional vs Event-Driven</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`TRADITIONAL (Synchronous):
 ┌─────────┐    HTTP     ┌─────────┐    HTTP     ┌─────────┐
@@ -225,8 +226,8 @@ class PaymentConsumer {
                 />
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">Key Kafka Concepts</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">Key Kafka Concepts</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• <strong>Topics:</strong> Named streams of events</li>
                       <li>• <strong>Partitions:</strong> Parallel processing units</li>
@@ -235,8 +236,8 @@ class PaymentConsumer {
                       <li>• <strong>Retention:</strong> Event storage duration</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">When to Use Events</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">When to Use Events</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Multiple services need same data</li>
                       <li>• Operations can be async</li>
@@ -371,8 +372,8 @@ await queue.process(async (job) => {
                   This enables perfect audit trails, time travel, and rebuilding state.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Traditional vs Event Sourced</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Traditional vs Event Sourced</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`TRADITIONAL (Store Current State):
 ┌──────────────────────────────────┐
@@ -422,8 +423,8 @@ Complete audit trail! Can replay to any point in time.`}
                 <h3 className="text-2xl font-semibold mb-4">Strong vs Eventual Consistency</h3>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">Strong Consistency</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">Strong Consistency</h4>
                     <p className="text-sm text-muted-foreground mb-3">
                       After a write completes, all subsequent reads return that value.
                     </p>
@@ -439,8 +440,8 @@ Read:  balance → $100 ✓ (always)`}
                       <li>- Lower availability</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-orange-500/30 bg-orange-500/5">
-                    <h4 className="font-bold text-orange-400 mb-2">Eventual Consistency</h4>
+                  <div className="p-4 rounded-2xl border border-a-orange/35 bg-t-peach">
+                    <h4 className="font-bold text-a-orange mb-2">Eventual Consistency</h4>
                     <p className="text-sm text-muted-foreground mb-3">
                       Reads may return stale data, but eventually all replicas converge.
                     </p>
@@ -524,8 +525,8 @@ async function readYourWrites(
                   Since network partitions are inevitable, the real choice is CP vs AP.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">The CAP Triangle</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">The CAP Triangle</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`              Consistency
                   /\\
@@ -610,39 +611,39 @@ AP (Availability + Partition Tolerance):
               <section id="real-world-tradeoffs" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Real-World Tradeoffs</h3>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6 overflow-x-auto">
+                <div className="p-4 rounded-2xl border border-line bg-card my-6 overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-border/50">
+                      <tr className="border-b border-line">
                         <th className="text-left py-2 text-foreground">Use Case</th>
                         <th className="text-left py-2 text-foreground">Choose</th>
                         <th className="text-left py-2 text-foreground">Why</th>
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Bank Transfers</td>
-                        <td className="text-blue-400">CP</td>
+                        <td className="text-a-blue">CP</td>
                         <td>Can't have incorrect balances</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Social Media Feed</td>
-                        <td className="text-orange-400">AP</td>
+                        <td className="text-a-orange">AP</td>
                         <td>Stale posts are acceptable</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Shopping Cart</td>
-                        <td className="text-orange-400">AP</td>
+                        <td className="text-a-orange">AP</td>
                         <td>Availability matters, can merge later</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Inventory Count</td>
-                        <td className="text-blue-400">CP</td>
+                        <td className="text-a-blue">CP</td>
                         <td>Can't oversell products</td>
                       </tr>
                       <tr>
                         <td className="py-2">User Sessions</td>
-                        <td className="text-orange-400">AP</td>
+                        <td className="text-a-orange">AP</td>
                         <td>Re-login is okay, service uptime matters</td>
                       </tr>
                     </tbody>
@@ -672,8 +673,8 @@ AP (Availability + Partition Tolerance):
                   Requests are rejected when the bucket is empty. Allows burst traffic up to bucket capacity.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Token Bucket Visualization</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Token Bucket Visualization</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`Capacity: 10 tokens | Refill: 2 tokens/second
 
@@ -776,8 +777,8 @@ function rateLimitMiddleware(req, res, next) {
                   If the queue is full, new requests are rejected. Ensures smooth, constant output rate.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Leaky Bucket vs Token Bucket</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Leaky Bucket vs Token Bucket</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`LEAKY BUCKET:                    TOKEN BUCKET:
   ┌─────────┐                       ┌─────────┐
@@ -874,8 +875,8 @@ app.post('/api/expensive-operation', async (req, res) => {
                   which can allow 2x the rate at window boundaries.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Fixed Window Problem</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Fixed Window Problem</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`Limit: 100 requests per minute
 
@@ -1058,8 +1059,8 @@ class DistributedSlidingWindow {
               <section id="why-idempotency" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Why Payment Systems Never Double-Charge</h3>
 
-                <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5 my-6">
-                  <h4 className="font-bold text-red-400 mb-3">The Problem Without Idempotency</h4>
+                <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach my-6">
+                  <h4 className="font-bold text-a-red mb-3">The Problem Without Idempotency</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`Client                          Server
   │                                │
@@ -1079,8 +1080,8 @@ Customer charged $200 instead of $100! 😱`}
                   </pre>
                 </div>
 
-                <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5 my-6">
-                  <h4 className="font-bold text-green-400 mb-3">The Solution With Idempotency</h4>
+                <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint my-6">
+                  <h4 className="font-bold text-a-green mb-3">The Solution With Idempotency</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`Client                              Server
   │                                    │
@@ -1254,11 +1255,11 @@ app.post('/api/charge', async (req, res) => {
                   filename="idempotency.ts"
                 />
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6 overflow-x-auto">
-                  <h4 className="font-bold text-foreground mb-3">HTTP Methods & Idempotency</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6 overflow-x-auto">
+                  <h4 className="font-display font-extrabold text-ink mb-3">HTTP Methods & Idempotency</h4>
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-border/50">
+                      <tr className="border-b border-line">
                         <th className="text-left py-2 text-foreground">Method</th>
                         <th className="text-left py-2 text-foreground">Idempotent?</th>
                         <th className="text-left py-2 text-foreground">Safe?</th>
@@ -1266,34 +1267,34 @@ app.post('/api/charge', async (req, res) => {
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">GET</td>
-                        <td className="text-green-400">Yes</td>
-                        <td className="text-green-400">Yes</td>
+                        <td className="text-a-green">Yes</td>
+                        <td className="text-a-green">Yes</td>
                         <td>No side effects</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">PUT</td>
-                        <td className="text-green-400">Yes</td>
-                        <td className="text-red-400">No</td>
+                        <td className="text-a-green">Yes</td>
+                        <td className="text-a-red">No</td>
                         <td>Replace entire resource</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">DELETE</td>
-                        <td className="text-green-400">Yes</td>
-                        <td className="text-red-400">No</td>
+                        <td className="text-a-green">Yes</td>
+                        <td className="text-a-red">No</td>
                         <td>Deleting twice = same result</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">POST</td>
-                        <td className="text-red-400">No*</td>
-                        <td className="text-red-400">No</td>
+                        <td className="text-a-red">No*</td>
+                        <td className="text-a-red">No</td>
                         <td>*Unless you implement it!</td>
                       </tr>
                       <tr>
                         <td className="py-2">PATCH</td>
-                        <td className="text-yellow-400">Maybe</td>
-                        <td className="text-red-400">No</td>
+                        <td className="text-a-amber">Maybe</td>
+                        <td className="text-a-red">No</td>
                         <td>Depends on implementation</td>
                       </tr>
                     </tbody>
@@ -1312,30 +1313,30 @@ app.post('/api/charge', async (req, res) => {
             <section id="resources" className="mb-16">
               <h2 className="text-3xl font-bold mb-6">Resources</h2>
 
-              <div className="p-6 rounded-xl border border-accent/30 bg-accent/5 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">📚 Essential Reading</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">📚 Essential Reading</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">1.</span>
+                    <span className="text-a-purple font-medium">1.</span>
                     <span><strong>"Designing Data-Intensive Applications"</strong> — Martin Kleppmann (the bible)</span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">2.</span>
+                    <span className="text-a-purple font-medium">2.</span>
                     <span><strong>"Building Microservices"</strong> — Sam Newman</span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">3.</span>
+                    <span className="text-a-purple font-medium">3.</span>
                     <span><strong>"Stripe API Idempotency"</strong> — stripe.com/docs</span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">4.</span>
+                    <span className="text-a-purple font-medium">4.</span>
                     <span><strong>"Kafka: The Definitive Guide"</strong> — Neha Narkhede et al.</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="p-6 rounded-xl border border-border/50 bg-card/50 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">🛠️ Practice Projects</h4>
+              <div className="p-6 rounded-[1.25rem] border border-line bg-card mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">🛠️ Practice Projects</h4>
                 <div className="grid md:grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-foreground font-bold block mb-2">Beginner:</span>
@@ -1363,11 +1364,12 @@ app.post('/api/charge', async (req, res) => {
                 gradually expand your toolkit!
               </BlogNote>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

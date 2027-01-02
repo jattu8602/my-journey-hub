@@ -10,19 +10,20 @@ import {
 } from "react-icons/si"
 import { FaAws } from "react-icons/fa"
 import { Hand, LayoutGrid, Orbit, Shuffle, Sparkles } from "lucide-react"
+import { Slab } from "@/components/ol/bits"
 import { SectionHeader } from "./SectionHeader"
 import { flagship, projects } from "@/data/portfolio"
 
 type Cat = "lang" | "web" | "back" | "mobile" | "lab" | "ops" | "kit"
 
-const cats: { id: Cat; name: string; jp: string }[] = [
-  { id: "lang", name: "Languages", jp: "言語" },
-  { id: "web", name: "Frontend", jp: "フロント" },
-  { id: "back", name: "Backend & data", jp: "バック" },
-  { id: "mobile", name: "Mobile", jp: "モバイル" },
-  { id: "lab", name: "AI & hardware", jp: "ハード" },
-  { id: "ops", name: "Cloud & DevOps", jp: "クラウド" },
-  { id: "kit", name: "Tools & APIs", jp: "道具" },
+const cats: { id: Cat; name: string }[] = [
+  { id: "lang", name: "Languages" },
+  { id: "web", name: "Frontend" },
+  { id: "back", name: "Backend & data" },
+  { id: "mobile", name: "Mobile" },
+  { id: "lab", name: "AI & hardware" },
+  { id: "ops", name: "Cloud & DevOps" },
+  { id: "kit", name: "Tools & APIs" },
 ]
 
 // `null` colour means the brand mark is monochrome and follows the text colour.
@@ -288,9 +289,9 @@ export function Loadout() {
   const showLabels = !!geo && geo.small >= 29
 
   return (
-    <section id="stack" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
-      <SectionHeader index="06" title="Loadout" jp="装備">
-        {skills.length} tools across {cats.length} groups, {count("lang")} of them languages. Grab one and throw it.
+    <section id="stack" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 md:px-10 md:py-20">
+      <SectionHeader index="06" label="Toolkit" dots="text-grape-2" title={<>Grab a tool, <Slab animate>throw it</Slab></>}>
+        {skills.length} tools across {cats.length} groups, {count("lang")} of them languages. Drag one, fling it, or filter by group.
       </SectionHeader>
 
       <div className="reveal">
@@ -310,7 +311,7 @@ export function Loadout() {
             ))}
           </div>
           {!reduced && (
-            <div className="ml-auto flex rounded-full border border-border bg-card p-0.5" role="group" aria-label="View">
+            <div className="ml-auto flex rounded-full border border-line bg-card p-0.5" role="group" aria-label="View">
               <button type="button" onClick={() => setView("play")} aria-pressed={view === "play"} className="skill-view"><Sparkles className="w-3.5 h-3.5" aria-hidden="true" />Playground</button>
               <button type="button" onClick={() => setView("list")} aria-pressed={view === "list"} className="skill-view"><LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />List</button>
             </div>
@@ -325,7 +326,7 @@ export function Loadout() {
             onPointerUp={onArenaUp}
             onPointerCancel={onArenaUp}
           >
-            <p className="skill-arena-ghost" aria-hidden="true">GRAB · THROW · FILTER</p>
+            <p className="skill-arena-ghost" aria-hidden="true">grab · throw · filter</p>
 
             {skills.map((sk, i) => {
               const r = geo ? (isCore(sk) ? geo.big : geo.small) : 0
@@ -340,7 +341,7 @@ export function Loadout() {
                   data-cursor="Grab"
                   data-dim={filter !== "all" && sk.cat !== filter}
                   data-on={picked === i}
-                  style={{ width: r * 2, height: r * 2, visibility: geo ? "visible" : "hidden", "--c": sk.color ?? "hsl(var(--foreground))" } as CSSProperties}
+                  style={{ width: r * 2, height: r * 2, visibility: geo ? "visible" : "hidden", "--c": sk.color ?? "hsl(var(--ink))" } as CSSProperties}
                   onPointerDown={onBubbleDown(i)}
                   onClick={onBubbleClick(i)}
                 >
@@ -355,21 +356,21 @@ export function Loadout() {
             <div className="skill-hud" aria-live="polite">
               {sel ? (
                 <>
-                  <span className="skill-hud-icon" style={{ "--c": sel.color ?? "hsl(var(--foreground))" } as CSSProperties}>
+                  <span className="skill-hud-icon" style={{ "--c": sel.color ?? "hsl(var(--ink))" } as CSSProperties}>
                     <sel.Icon className="w-5 h-5" style={{ color: sel.color ?? undefined }} aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-display font-bold text-sm leading-tight truncate">{sel.name}</span>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground mt-0.5">{catName(sel.cat)}</span>
-                    {selShipped && <span className="block text-xs text-foreground/80 mt-1.5">Shipped in {selShipped.join(", ")}</span>}
+                    <span className="block truncate font-display text-[15px] font-extrabold leading-tight">{sel.name}</span>
+                    <span className="eyebrow mt-0.5 block text-[10px] text-ink2">{catName(sel.cat)}</span>
+                    {selShipped && <span className="mt-1.5 block text-xs text-ink">Shipped in {selShipped.join(", ")}</span>}
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="skill-hud-icon"><Hand className="w-5 h-5 text-accent" aria-hidden="true" /></span>
+                  <span className="skill-hud-icon"><Hand className="h-5 w-5 text-a-purple" aria-hidden="true" /></span>
                   <span>
-                    <span className="block font-display font-bold text-sm leading-tight">Pick one up</span>
-                    <span className="block text-xs text-muted-foreground mt-1">Drag and throw, or click for details. Bigger means it shipped in a project above.</span>
+                    <span className="block font-display text-[15px] font-extrabold leading-tight">Pick one up</span>
+                    <span className="mt-1 block text-xs text-ink2">Drag and throw, or click for details. Bigger means it shipped in a project above.</span>
                   </span>
                 </>
               )}
@@ -383,16 +384,16 @@ export function Loadout() {
         ) : null}
 
         {/* The full list: the visible view when chosen, and the accessible one behind the playground. */}
-        <div className={view === "list" ? "rounded-3xl border border-border bg-card divide-y divide-border" : "sr-only"}>
+        <div className={view === "list" ? "card-ol divide-y divide-line" : "sr-only"}>
           {cats.filter((c) => filter === "all" || c.id === filter).map((c) => (
             <div key={c.id} className="grid md:grid-cols-[13rem_1fr] gap-3 md:gap-6 px-5 md:px-8 py-5 md:py-6">
               <div>
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-accent">{c.name}</h3>
-                <p className="font-jp text-xs text-muted-foreground mt-1" aria-hidden="true">{c.jp}</p>
+                <h3 className="font-display text-base font-extrabold">{c.name}</h3>
+                <p className="mt-0.5 font-mono text-[11px] text-ink2">{count(c.id)} tools</p>
               </div>
               <ul className="flex flex-wrap gap-2">
                 {skills.filter((x) => x.cat === c.id).map((x) => (
-                  <li key={x.name} className="skill-chip" style={{ "--c": x.color ?? "hsl(var(--foreground))" } as CSSProperties}>
+                  <li key={x.name} className="skill-chip" style={{ "--c": x.color ?? "hsl(var(--ink))" } as CSSProperties}>
                     <x.Icon className="w-4 h-4" style={{ color: x.color ?? undefined }} aria-hidden="true" />
                     {x.name}
                   </li>

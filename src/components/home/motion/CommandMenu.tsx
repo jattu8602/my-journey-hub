@@ -2,13 +2,8 @@ import { Copy, FileText, FolderGit2, Hash, Moon, PenLine, SquareArrowOutUpRight 
 import { toast } from "sonner"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from "@/components/ui/command"
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog"
-import { posts, profile, projects } from "@/data/portfolio"
-
-const sections = [
-  ["hero", "Home"], ["about", "About"], ["flagship", "Outlawed 2.0"], ["projects", "More work"], ["journey", "Journey"], ["honors", "Battle record"],
-  ["stack", "Loadout"], ["writing", "Writing"], ["certifications", "Credentials"], ["contact", "Contact"],
-]
-const pages = [["/blogs", "All blog posts"], ["/code", "Code playground"], ["/design", "The Gazette"], ["/dragon", "Dragon"]]
+import { flagship, posts, profile, projects } from "@/data/portfolio"
+import { goSection, pages, sections } from "@/lib/nav"
 
 /** Ctrl/Cmd + K palette: jump to a section, open a project or post, or run a quick action. */
 export default function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -28,14 +23,18 @@ export default function CommandMenu({ open, onOpenChange }: { open: boolean; onO
       <CommandList>
         <CommandEmpty>Nothing matches that.</CommandEmpty>
         <CommandGroup heading="Sections">
-          {sections.map(([id, label]) => (
-            <CommandItem key={id} value={`section ${label}`} onSelect={run(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }))}>
-              <Hash /> {label}
+          {sections.map((sec) => (
+            <CommandItem key={sec.id} value={`section ${sec.label}`} onSelect={run(() => goSection(sec.id))}>
+              <Hash /> {sec.label}
             </CommandItem>
           ))}
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Projects">
+          <CommandItem value={`project ${flagship.name} outlawed`} onSelect={external(flagship.href)}>
+            <FolderGit2 /> {flagship.name}
+            <span className="ml-auto font-mono text-[10px] text-muted-foreground">outlawed.live</span>
+          </CommandItem>
           {projects.filter((p) => p.href).map((p) => (
             <CommandItem key={p.id} value={`project ${p.name} ${p.tag}`} onSelect={external(p.href!)}>
               <FolderGit2 /> {p.name}
@@ -51,9 +50,12 @@ export default function CommandMenu({ open, onOpenChange }: { open: boolean; onO
               <span className="ml-auto font-mono text-[10px] text-muted-foreground">{p.readTime}</span>
             </CommandItem>
           ))}
-          {pages.map(([to, label]) => (
-            <CommandItem key={to} value={`page ${label}`} onSelect={run(() => navigate(to))}>
-              <FileText /> {label}
+          <CommandItem value="page all blog posts" onSelect={run(() => navigate("/blogs"))}>
+            <FileText /> All blog posts
+          </CommandItem>
+          {pages.filter((pg) => pg.to !== "/blogs").map((pg) => (
+            <CommandItem key={pg.to} value={`page ${pg.label}`} onSelect={run(() => navigate(pg.to))}>
+              <FileText /> {pg.label}
             </CommandItem>
           ))}
         </CommandGroup>

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react"
-import { Chip } from "../Chip"
+import { Jugnu } from "@/components/ol/Jugnu"
+import { LogoMark } from "@/components/ol/bits"
 import { markBooted } from "./boot"
 
-const log = ["mounting /projects", "flashing esp32 firmware", "warming up the halftone", "hydrating react", "ready."]
+const log = ["waking Jugnu up", "charging the lantern", "flashing esp32 firmware", "hydrating react", "ready."]
 
 /**
  * Boot screen: the mascot, a counter that runs to 100 while fonts load, then the screen splits
@@ -67,30 +68,32 @@ export function Preloader({ onReveal, onDone }: { onReveal: () => void; onDone: 
       <div className="preloader-slats" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}
       </div>
-      <div className="preloader-slats preloader-slats-ink" aria-hidden="true">
+      <div className="preloader-slats preloader-slats-top" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}
       </div>
 
       <div className="preloader-body">
-        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-[#9391a6]">
-          <span>Nitesh Chourasiya</span>
-          <span className="font-jp tracking-[0.3em]" aria-hidden="true">起動中</span>
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2.5 font-display text-xl font-black tracking-tight"><LogoMark /> NITESH</span>
+          <span className="rounded-full bg-[#1b1626] px-3.5 py-2 font-display text-[13px] font-bold text-[#fdfbf6]">Portfolio</span>
         </div>
 
-        <div className="flex flex-col items-center gap-5">
-          <Chip className="w-24 h-24 sm:w-28 sm:h-28 animate-float drop-shadow-[0_10px_30px_rgba(255,138,31,0.45)]" />
-          <p className="font-mono text-xs text-[#9391a6] h-4"><span className="text-[#ff8a1f]">&gt;</span> {line}</p>
+        <div className="flex flex-col items-center gap-4">
+          <Jugnu wave className="h-36 w-auto sm:h-44" />
+          <p className="h-5 font-mono text-xs text-[#575064]"><span className="font-bold text-[#5a2f8f]">&gt;</span> {line}</p>
         </div>
 
         <div>
           <div className="flex items-end justify-between">
-            <span className="font-wide font-black leading-none text-[clamp(4rem,16vw,11rem)] text-[#f6f2ea] tabular-nums">{String(count).padStart(3, "0")}</span>
-            <button type="button" onClick={() => skipRef.current()} className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9391a6] hover:text-[#ff8a1f] transition-colors">
+            <span className="font-display font-black leading-none tabular-nums text-[clamp(4rem,15vw,10rem)]">
+              {count}<span className="ml-1 inline-block rounded-[0.18em] bg-[#1b1626] px-[0.18em] text-[0.42em] leading-[1.3] text-[#ffc53d] align-[0.5em] -rotate-3">%</span>
+            </span>
+            <button type="button" onClick={() => skipRef.current()} className="mb-3 rounded-full border-[1.5px] border-[#1b1626]/30 px-4 py-2 font-display text-[13px] font-bold transition-colors hover:border-[#1b1626]">
               Press Enter to skip
             </button>
           </div>
-          <div className="mt-3 h-[3px] bg-[#2a2a3c] overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#ff8a1f] to-[#ff3d6e] origin-left" style={{ transform: `scaleX(${count / 100})` }} />
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#1b1626]/15">
+            <div className="h-full origin-left rounded-full bg-[#5a2f8f]" style={{ transform: `scaleX(${count / 100})` }} />
           </div>
         </div>
       </div>

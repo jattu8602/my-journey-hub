@@ -1,34 +1,40 @@
 import { Link } from "react-router-dom"
 import { ArrowUpRight } from "lucide-react"
 import { posts } from "@/data/portfolio"
+import { Slab, toneOrder, tones } from "@/components/ol/bits"
 import { SectionHeader } from "./SectionHeader"
 
 export function Writing() {
   return (
-    <section id="writing" className="scroll-mt-24 max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
-      <SectionHeader index="07" title="Field notes" jp="記録">
+    <section id="writing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 md:px-10 md:py-20">
+      <SectionHeader index="07" label="Writing" dots="text-leaf" title={<>Field <Slab animate>notes</Slab></>}>
         Long-form write-ups on the things I had to understand properly before I could build with them.
       </SectionHeader>
 
-      <ul className="reveal border-t border-border">
-        {posts.map((p, i) => (
-          <li key={p.slug} className="border-b border-border">
-            <Link to={`/blog/${p.slug}`} data-cursor="Read" className="group flex items-center gap-4 md:gap-8 py-5 md:py-6 transition-[padding] duration-300 hover:px-3 md:hover:px-5">
-              <span className="font-mono text-xs text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <span className="font-wide font-bold text-lg sm:text-xl md:text-2xl flex-1 min-w-0 transition-colors group-hover:text-accent">{p.title}</span>
-              <span className="hidden md:flex gap-1.5">
-                {p.tags.map((t) => <span key={t} className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10.5px] text-muted-foreground">{t}</span>)}
-              </span>
-              <span className="hidden sm:block font-mono text-xs text-muted-foreground shrink-0">{p.readTime}</span>
-              <ArrowUpRight className="w-5 h-5 shrink-0 text-muted-foreground transition-all group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </li>
-        ))}
+      <ul className="reveal space-y-2.5">
+        {posts.map((p, i) => {
+          const t = tones[toneOrder[i % toneOrder.length]]
+          return (
+            <li key={p.slug}>
+              <Link to={`/blog/${p.slug}`} data-cursor="Read" className="card-ol group flex items-center gap-4 px-4 py-4 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/30 md:gap-6 md:px-6 md:py-5">
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-mono text-xs font-bold tabular-nums ${t.tile} ${t.text}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="min-w-0 flex-1 font-display text-lg font-extrabold leading-snug sm:text-xl md:text-2xl">{p.title}</span>
+                <span className="hidden gap-1.5 md:flex">
+                  {p.tags.map((tag) => <span key={tag} className="chip">{tag}</span>)}
+                </span>
+                <span className="hidden shrink-0 font-mono text-xs text-ink2 sm:block">{p.readTime}</span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/25 transition-all duration-300 group-hover:rotate-45 group-hover:border-grape group-hover:bg-grape group-hover:text-cream">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
 
-      <Link to="/blogs" className="reveal group mt-8 inline-flex items-center gap-2 font-mono text-sm font-bold text-accent">
+      <Link to="/blogs" className="reveal btn btn-ghost group mt-8">
         Read all posts
-        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </Link>
     </section>
   )

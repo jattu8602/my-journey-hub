@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, Brain } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -31,28 +32,28 @@ const tocItems = [
 
 const TransformersInAI = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">Artificial Intelligence</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">Artificial Intelligence</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Transformers in AI
-                <span className="block text-primary mt-2">The Complete Guide</span>
+                <span className="post-slab">The Complete Guide</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 A deep dive into the Transformer architecture that revolutionized AI - from attention mechanisms
@@ -60,7 +61,7 @@ const TransformersInAI = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop"
                   alt="AI and Machine Learning"
@@ -95,15 +96,15 @@ const TransformersInAI = () => {
               </p>
 
               <div className="grid grid-cols-3 gap-4 my-8">
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
                   <div className="text-3xl font-bold text-accent mb-1">2017</div>
                   <div className="text-xs text-muted-foreground">Year Introduced</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
                   <div className="text-3xl font-bold text-accent mb-1">175B+</div>
                   <div className="text-xs text-muted-foreground">GPT-3 Parameters</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
                   <div className="text-3xl font-bold text-accent mb-1">200K</div>
                   <div className="text-xs text-muted-foreground">Context Window</div>
                 </div>
@@ -123,7 +124,7 @@ const TransformersInAI = () => {
                   <li><strong>Slow training</strong> - each step depended on the previous one</li>
                 </ul>
 
-                <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+                <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                   <img
                     src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=400&fit=crop"
                     alt="Neural Network Visualization"
@@ -155,7 +156,7 @@ const TransformersInAI = () => {
                 Let's break down each one:
               </p>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                 <img
                   src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop"
                   alt="Architecture Diagram"
@@ -174,7 +175,7 @@ const TransformersInAI = () => {
                   The attention formula is:
                 </p>
 
-                <div className="p-4 rounded-lg bg-card/50 border border-border/50 my-4 text-center">
+                <div className="p-4 rounded-2xl bg-card border border-line my-4 text-center">
                   <code className="text-lg text-accent font-mono">
                     Attention(Q, K, V) = softmax(QK<sup>T</sup> / √d<sub>k</sub>) V
                   </code>
@@ -319,8 +320,8 @@ print(f"Shape: {pe.shape}")  # (100, 512)`}
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">Encoder</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">Encoder</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Processes input sequence</li>
                       <li>• Self-attention layers</li>
@@ -329,8 +330,8 @@ print(f"Shape: {pe.shape}")  # (100, 512)`}
                       <li>• Used by: BERT, RoBERTa</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-purple-500/30 bg-purple-500/5">
-                    <h4 className="font-bold text-purple-400 mb-2">Decoder</h4>
+                  <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
+                    <h4 className="font-bold text-a-purple mb-2">Decoder</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Generates output sequence</li>
                       <li>• Masked self-attention</li>
@@ -492,7 +493,7 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
                 The Transformer architecture has spawned many influential models. Here are some of the most important:
               </p>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                 <img
                   src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=800&h=400&fit=crop"
                   alt="AI Models"
@@ -507,7 +508,7 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
                   It's trained with masked language modeling (MLM) and next sentence prediction (NSP).
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 mb-4">
+                <div className="p-4 rounded-2xl border border-line bg-card mb-4">
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-muted-foreground">Architecture:</span>
@@ -537,19 +538,19 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
                 </p>
 
                 <div className="space-y-3 mb-4">
-                  <div className="p-3 rounded-lg border border-border/50 bg-card/50 flex justify-between items-center">
+                  <div className="p-3 rounded-2xl border border-line bg-card flex justify-between items-center">
                     <span className="font-medium text-foreground">GPT-1 (2018)</span>
                     <span className="text-muted-foreground text-sm">117M parameters</span>
                   </div>
-                  <div className="p-3 rounded-lg border border-border/50 bg-card/50 flex justify-between items-center">
+                  <div className="p-3 rounded-2xl border border-line bg-card flex justify-between items-center">
                     <span className="font-medium text-foreground">GPT-2 (2019)</span>
                     <span className="text-muted-foreground text-sm">1.5B parameters</span>
                   </div>
-                  <div className="p-3 rounded-lg border border-border/50 bg-card/50 flex justify-between items-center">
+                  <div className="p-3 rounded-2xl border border-line bg-card flex justify-between items-center">
                     <span className="font-medium text-foreground">GPT-3 (2020)</span>
                     <span className="text-muted-foreground text-sm">175B parameters</span>
                   </div>
-                  <div className="p-3 rounded-lg border border-accent/50 bg-accent/5 flex justify-between items-center">
+                  <div className="p-3 rounded-2xl border border-a-purple/35 bg-t-lav flex justify-between items-center">
                     <span className="font-medium text-accent">GPT-4 (2023)</span>
                     <span className="text-muted-foreground text-sm">~1.7T parameters (estimated)</span>
                   </div>
@@ -563,8 +564,8 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
                   harmless, and honest. It uses Constitutional AI training methods.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 mb-4">
-                  <h4 className="font-bold text-foreground mb-3">Latest Claude Models:</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card mb-4">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Latest Claude Models:</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <code className="text-accent">claude-sonnet-4-5</code>
@@ -596,8 +597,8 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
               </p>
 
               <div className="grid md:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">📝 Natural Language</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">📝 Natural Language</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>• Text generation & summarization</li>
                     <li>• Translation & localization</li>
@@ -605,8 +606,8 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
                     <li>• Question answering</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">💻 Code & Development</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">💻 Code & Development</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>• Code generation & completion</li>
                     <li>• Bug detection & fixing</li>
@@ -614,8 +615,8 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
                     <li>• Code review assistance</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">🖼️ Vision & Multimodal</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">🖼️ Vision & Multimodal</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>• Image classification (ViT)</li>
                     <li>• Image generation (DALL-E)</li>
@@ -623,8 +624,8 @@ print(f"Output shape: {vectors.shape}")  # (6, 768)`}
                     <li>• Document understanding</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">🔊 Audio & Speech</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">🔊 Audio & Speech</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>• Speech recognition (Whisper)</li>
                     <li>• Text-to-speech synthesis</li>
@@ -805,20 +806,20 @@ await simulateAPICall("Hello");`}
               </p>
 
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">Full Fine-Tuning</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">Full Fine-Tuning</h4>
                   <p className="text-sm text-muted-foreground">
                     Update all model parameters. Requires significant compute but achieves best results.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">LoRA (Low-Rank Adaptation)</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">LoRA (Low-Rank Adaptation)</h4>
                   <p className="text-sm text-muted-foreground">
                     Train small adapter layers while freezing the base model. Much more efficient.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">Prompt Tuning</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">Prompt Tuning</h4>
                   <p className="text-sm text-muted-foreground">
                     Learn soft prompts that guide the frozen model. Extremely parameter-efficient.
                   </p>
@@ -861,8 +862,8 @@ model.print_trainable_parameters()
                 Continue your learning journey with these resources:
               </p>
 
-              <div className="p-6 rounded-xl border border-accent/30 bg-accent/5 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">📚 Essential Reading</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">📚 Essential Reading</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li>
                     <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer"
@@ -895,8 +896,8 @@ model.print_trainable_parameters()
                 </ul>
               </div>
 
-              <div className="p-6 rounded-xl border border-border/50 bg-card/50">
-                <h4 className="font-display font-bold text-foreground mb-4">🎓 Courses & Tutorials</h4>
+              <div className="p-6 rounded-[1.25rem] border border-line bg-card">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">🎓 Courses & Tutorials</h4>
                 <ul className="text-muted-foreground space-y-2">
                   <li>• Stanford CS224N: NLP with Deep Learning</li>
                   <li>• fast.ai: Practical Deep Learning for Coders</li>
@@ -911,11 +912,12 @@ model.print_trainable_parameters()
               </BlogNote>
             </section>
 
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

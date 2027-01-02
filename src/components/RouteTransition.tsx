@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { Jugnu } from "@/components/ol/Jugnu"
 
-const names: [RegExp, string, string][] = [
-  [/^\/$/, "Home", "ホーム"],
-  [/^\/blogs/, "Blog", "ブログ"],
-  [/^\/blog\//, "Reading", "読書"],
-  [/^\/code/, "Code", "コード"],
-  [/^\/design/, "Gazette", "新聞"],
-  [/^\/dragon/, "Dragon", "竜"],
+const names: [RegExp, string][] = [
+  [/^\/$/, "Home"],
+  [/^\/blogs/, "Blog"],
+  [/^\/blog\//, "Reading"],
+  [/^\/code/, "Code"],
+  [/^\/design/, "Design system"],
+  [/^\/dragon/, "Dragon"],
 ]
 
 /**
@@ -18,7 +19,7 @@ const names: [RegExp, string, string][] = [
 export function RouteTransition() {
   const navigate = useNavigate()
   const [phase, setPhase] = useState<"idle" | "cover" | "reveal">("idle")
-  const [label, setLabel] = useState<[string, string]>(["", ""])
+  const [label, setLabel] = useState("")
   const busy = useRef(false)
   // useNavigate returns a new function after every route change; reading it through a ref keeps
   // the effect below mounted, so its pending timers survive the navigation they trigger.
@@ -30,7 +31,7 @@ export function RouteTransition() {
     const wipeTo = (url: URL) => {
       busy.current = true
       const match = names.find(([re]) => re.test(url.pathname))
-      setLabel(match ? [match[1], match[2]] : ["", ""])
+      setLabel(match ? match[1] : "")
       setPhase("cover")
       timers.push(setTimeout(() => {
         go.current(url.pathname + url.search + url.hash)
@@ -77,8 +78,8 @@ export function RouteTransition() {
       <span className="route-wipe-accent" />
       <span className="route-wipe-ink">
         <span className="route-wipe-label">
-          <span className="font-jp text-sm tracking-[0.3em] text-[#ff8a1f]">{label[1]}</span>
-          <span className="font-wide font-black uppercase text-[clamp(2.5rem,9vw,7rem)] leading-none text-[#f6f2ea]">{label[0]}</span>
+          <Jugnu shadow={false} className="h-20 w-auto" />
+          <span className="font-display font-black leading-none text-[#fdfbf6] text-[clamp(2.5rem,8vw,6rem)]">{label}</span>
         </span>
       </span>
     </div>

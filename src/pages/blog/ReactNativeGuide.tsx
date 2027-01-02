@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, Smartphone } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -40,28 +41,28 @@ const tocItems = [
 
 const ReactNativeGuide = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">Mobile Development</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">Mobile Development</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 React Native for Beginners
-                <span className="block text-primary mt-2">Build Mobile Apps with React</span>
+                <span className="post-slab">Build Mobile Apps with React</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Build native mobile apps for iOS and Android using JavaScript and React.
@@ -69,7 +70,7 @@ const ReactNativeGuide = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&h=600&fit=crop"
                   alt="Mobile App Development"
@@ -104,16 +105,16 @@ const ReactNativeGuide = () => {
               </p>
 
               <div className="grid grid-cols-3 gap-4 my-8">
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-3xl font-bold text-primary mb-1">2015</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-3xl font-bold text-a-purple mb-1">2015</div>
                   <div className="text-xs text-muted-foreground">Year Released</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-3xl font-bold text-primary mb-1">2</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-3xl font-bold text-a-purple mb-1">2</div>
                   <div className="text-xs text-muted-foreground">Platforms (iOS & Android)</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-3xl font-bold text-primary mb-1">90%+</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-3xl font-bold text-a-purple mb-1">90%+</div>
                   <div className="text-xs text-muted-foreground">Code Reuse</div>
                 </div>
               </div>
@@ -126,7 +127,7 @@ const ReactNativeGuide = () => {
                   from declarative components.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 mb-4">
+                <div className="p-4 rounded-2xl border border-line bg-card mb-4">
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-muted-foreground">Language:</span>
@@ -152,8 +153,8 @@ const ReactNativeGuide = () => {
                 <h3 className="text-2xl font-semibold mb-4">Why Choose React Native?</h3>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">✅ Advantages</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">✅ Advantages</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Single codebase for iOS & Android</li>
                       <li>• Native performance & feel</li>
@@ -163,8 +164,8 @@ const ReactNativeGuide = () => {
                       <li>• Access to native APIs</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/5">
-                    <h4 className="font-bold text-amber-400 mb-2">⚠️ Considerations</h4>
+                  <div className="p-4 rounded-2xl border border-a-amber/35 bg-t-yellow">
+                    <h4 className="font-bold text-a-amber mb-2">⚠️ Considerations</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Larger app size than native</li>
                       <li>• Some native code may be needed</li>
@@ -188,7 +189,7 @@ const ReactNativeGuide = () => {
             <section id="getting-started" className="mb-16">
               <h2 className="text-3xl font-bold mb-6">Getting Started</h2>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                 <img
                   src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=400&fit=crop"
                   alt="Getting Started with React Native"
@@ -203,8 +204,8 @@ const ReactNativeGuide = () => {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-primary/30 bg-primary/5">
-                    <h4 className="font-bold text-primary mb-2">🚀 Expo (Recommended for Beginners)</h4>
+                  <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
+                    <h4 className="font-bold text-a-purple mb-2">🚀 Expo (Recommended for Beginners)</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• No Xcode or Android Studio needed initially</li>
                       <li>• Instant testing on physical devices</li>
@@ -213,8 +214,8 @@ const ReactNativeGuide = () => {
                       <li>• Easier to get started</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                    <h4 className="font-bold text-foreground mb-2">⚙️ React Native CLI</h4>
+                  <div className="p-4 rounded-2xl border border-line bg-card">
+                    <h4 className="font-display font-extrabold text-ink mb-2">⚙️ React Native CLI</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Full control over native code</li>
                       <li>• Required for custom native modules</li>
@@ -732,18 +733,18 @@ const styles = StyleSheet.create({
                   filename="FlexboxExamples.js"
                 />
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Common Flexbox Properties</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Common Flexbox Properties</h4>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <code className="text-primary">flexDirection</code>
+                    <code className="text-a-purple">flexDirection</code>
                     <span className="text-muted-foreground">row, column, row-reverse, column-reverse</span>
-                    <code className="text-primary">justifyContent</code>
+                    <code className="text-a-purple">justifyContent</code>
                     <span className="text-muted-foreground">flex-start, center, flex-end, space-between, space-around</span>
-                    <code className="text-primary">alignItems</code>
+                    <code className="text-a-purple">alignItems</code>
                     <span className="text-muted-foreground">flex-start, center, flex-end, stretch</span>
-                    <code className="text-primary">flex</code>
+                    <code className="text-a-purple">flex</code>
                     <span className="text-muted-foreground">number (how much space to take)</span>
-                    <code className="text-primary">gap</code>
+                    <code className="text-a-purple">gap</code>
                     <span className="text-muted-foreground">spacing between children</span>
                   </div>
                 </div>
@@ -1106,7 +1107,7 @@ const styles = StyleSheet.create({
             <section id="native-features" className="mb-16">
               <h2 className="text-3xl font-bold mb-6">Native Features</h2>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-6">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-6">
                 <img
                   src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=800&h=400&fit=crop"
                   alt="Mobile Phone Features"
@@ -1316,26 +1317,26 @@ async function registerForPushNotifications() {
               </p>
 
               <div className="space-y-4 mb-8">
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">1. React Native Debugger</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">1. React Native Debugger</h4>
                   <p className="text-sm text-muted-foreground">
                     Standalone app with React DevTools, Redux DevTools, and network inspection.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">2. Flipper</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">2. Flipper</h4>
                   <p className="text-sm text-muted-foreground">
                     Meta's debugging platform with layout inspector, network, and database tools.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">3. Console.log</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">3. Console.log</h4>
                   <p className="text-sm text-muted-foreground">
                     Simple but effective! Logs appear in Metro bundler terminal or debug console.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">4. Expo DevTools</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">4. Expo DevTools</h4>
                   <p className="text-sm text-muted-foreground">
                     Web interface for Expo projects with logs, device management, and more.
                   </p>
@@ -1421,8 +1422,8 @@ eas submit --platform android`}
                   </ul>
                 </BlogNote>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">App Store Submission Checklist</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">App Store Submission Checklist</h4>
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li>✅ App icon (1024x1024 for iOS, 512x512 for Android)</li>
                     <li>✅ Splash screen</li>
@@ -1443,26 +1444,26 @@ eas submit --platform android`}
                 Continue learning with these resources:
               </p>
 
-              <div className="p-6 rounded-xl border border-accent/30 bg-accent/5 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">📚 Official Documentation</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">📚 Official Documentation</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li>
                     <a href="https://reactnative.dev/docs/getting-started" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       React Native Official Docs
                     </a>
                     <span className="text-sm ml-2">— Comprehensive official guide</span>
                   </li>
                   <li>
                     <a href="https://docs.expo.dev/" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       Expo Documentation
                     </a>
                     <span className="text-sm ml-2">— Expo guides and API reference</span>
                   </li>
                   <li>
                     <a href="https://reactnavigation.org/docs/getting-started" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       React Navigation Docs
                     </a>
                     <span className="text-sm ml-2">— Navigation library documentation</span>
@@ -1470,8 +1471,8 @@ eas submit --platform android`}
                 </ul>
               </div>
 
-              <div className="p-6 rounded-xl border border-border/50 bg-card/50 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">🎓 Learning Resources</h4>
+              <div className="p-6 rounded-[1.25rem] border border-line bg-card mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">🎓 Learning Resources</h4>
                 <ul className="text-muted-foreground space-y-2">
                   <li>• React Native Express (free online course)</li>
                   <li>• The Complete React Native + Hooks Course (Udemy)</li>
@@ -1480,8 +1481,8 @@ eas submit --platform android`}
                 </ul>
               </div>
 
-              <div className="p-6 rounded-xl border border-border/50 bg-card/50">
-                <h4 className="font-display font-bold text-foreground mb-4">🧩 Useful Libraries</h4>
+              <div className="p-6 rounded-[1.25rem] border border-line bg-card">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">🧩 Useful Libraries</h4>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <code className="text-accent">react-native-reanimated</code>
                   <span className="text-muted-foreground">Advanced animations</span>
@@ -1503,11 +1504,12 @@ eas submit --platform android`}
                 and learn by doing! Remember: the best way to learn is to build real projects.
               </BlogNote>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

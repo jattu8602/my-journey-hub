@@ -1,7 +1,9 @@
-import { Navigation } from '@/components/Navigation';
-import { useLenis } from '@/hooks/useLenis';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Clock } from 'lucide-react';
+import { ArrowUpRight, Clock, Search } from 'lucide-react';
+import { Jugnu } from '@/components/ol/Jugnu';
+import { Slab, Wave, toneOrder, tones } from '@/components/ol/bits';
+import { useReveal } from '@/hooks/useReveal';
 
 interface BlogPost {
   id: string;
@@ -10,7 +12,6 @@ interface BlogPost {
   excerpt: string;
   date: string;
   readTime: string;
-  image: string;
   tags: string[];
 }
 
@@ -22,7 +23,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'A comprehensive guide to getting started with Next.js 14 - the React framework for building full-stack web applications with ease.',
     date: 'December 22, 2024',
     readTime: '15 min read',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop',
     tags: ['Next.js', 'React', 'Tutorial'],
   },
   {
@@ -32,7 +32,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'A deep dive into the Transformer architecture that revolutionized AI - from attention mechanisms to GPT, BERT, and beyond.',
     date: 'December 22, 2024',
     readTime: '25 min read',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop',
     tags: ['AI', 'Machine Learning', 'Transformers'],
   },
   {
@@ -42,7 +41,6 @@ const blogPosts: BlogPost[] = [
     excerpt: "Build native mobile apps for iOS and Android using JavaScript and React. A complete beginner's guide to React Native development.",
     date: 'December 22, 2024',
     readTime: '30 min read',
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop',
     tags: ['React Native', 'Mobile', 'Tutorial'],
   },
   {
@@ -52,7 +50,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Master the foundations of web development with HTML, CSS, and JavaScript. Build your first websites from scratch.',
     date: 'December 22, 2024',
     readTime: '35 min read',
-    image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=400&fit=crop',
     tags: ['HTML', 'CSS', 'JavaScript'],
   },
   {
@@ -62,7 +59,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Deep dive into memory models, CPU caches, thread scheduling, and lock-free programming. Learn why some code is fast without changing Big-O.',
     date: 'December 22, 2024',
     readTime: '40 min read',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop',
     tags: ['Systems', 'Performance', 'Advanced'],
   },
   {
@@ -72,7 +68,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Explore Bloom Filters, HyperLogLog, Consistent Hashing, and Skip Lists — the algorithms that power real-world distributed systems.',
     date: 'December 22, 2024',
     readTime: '35 min read',
-    image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&h=400&fit=crop',
     tags: ['Algorithms', 'Distributed Systems'],
   },
   {
@@ -82,7 +77,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Master event-driven architecture, consistency models, rate limiting, and idempotency patterns used in production systems at scale.',
     date: 'December 22, 2024',
     readTime: '40 min read',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop',
     tags: ['Backend', 'Distributed Systems', 'Advanced'],
   },
   {
@@ -92,7 +86,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Master authentication internals, web attacks (SQL injection, XSS, CSRF), and OAuth 2.0 flows. Security knowledge with very high ROI.',
     date: 'December 22, 2024',
     readTime: '45 min read',
-    image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&h=400&fit=crop',
     tags: ['Security', 'Authentication', 'OAuth'],
   },
   {
@@ -102,7 +95,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Understanding vector databases, embeddings, RAG architecture, and inference optimization — AI concepts without heavy math.',
     date: 'December 22, 2024',
     readTime: '35 min read',
-    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&h=400&fit=crop',
     tags: ['AI', 'Vector DB', 'RAG'],
   },
   {
@@ -112,7 +104,6 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Deep dive into the event loop, V8 engine internals, JIT compilation, hidden classes, and Node.js libuv architecture.',
     date: 'December 22, 2024',
     readTime: '35 min read',
-    image: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=600&h=400&fit=crop',
     tags: ['JavaScript', 'Node.js', 'V8'],
   },
   {
@@ -122,106 +113,89 @@ const blogPosts: BlogPost[] = [
     excerpt: 'Search engines, recommendation systems, real-time collaboration (CRDTs), and feature flags — portfolio gold for developers.',
     date: 'December 22, 2024',
     readTime: '40 min read',
-    image: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=600&h=400&fit=crop',
     tags: ['Portfolio', 'Systems', 'Projects'],
   },
 ];
 
 const Blogs = () => {
-  useLenis();
+  const [query, setQuery] = useState('');
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return blogPosts;
+    return blogPosts.filter((p) => `${p.title} ${p.excerpt} ${p.tags.join(' ')}`.toLowerCase().includes(q));
+  }, [query]);
+  useReveal([list.length]);
 
   return (
-    <div className="relative min-h-screen bg-background">
-      <Navigation />
-
-      <section className="min-h-screen px-6 pt-32 pb-20">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <h1 className="section-heading mb-6">Blogs<span className="accent-dot" /></h1>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Thoughts, tutorials, and insights on development and design.
+    <main className="mx-auto max-w-6xl px-5 pb-16 pt-8 md:px-10 md:pt-12">
+      <header className="tile bg-lav px-6 py-9 md:px-10 md:py-12">
+        <Wave className="right-0 top-0 w-64 text-lav2" />
+        <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
+          <div>
+            <span className="tag bg-paper/70 text-a-purple">Blog · {blogPosts.length} posts</span>
+            <h1 className="mt-5 font-display font-black leading-[1.04] text-[clamp(2.3rem,6vw,4.2rem)]">
+              Field <Slab>notes</Slab>
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink md:text-lg">
+              Long-form write-ups on the things I had to understand properly before I could build with them.
             </p>
+            <label className="mt-6 flex max-w-md items-center gap-2.5 rounded-full bg-paper px-4 py-3">
+              <Search className="h-4 w-4 shrink-0 text-ink2" aria-hidden="true" />
+              <span className="sr-only">Search posts</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search posts, e.g. OAuth, React Native"
+                className="w-full bg-transparent text-[15px] outline-none placeholder:text-ink3"
+              />
+            </label>
           </div>
-
-          {/* Blog posts grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((post) => (
-              <Link
-                key={post.id}
-                to={`/blog/${post.slug}`}
-                state={{ from: 'blogs' }}
-                className="group"
-              >
-                <article className="h-full rounded-xl border border-border/50 bg-card/50 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5">
-                  {/* Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    {/* Meta */}
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {post.date}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {post.readTime}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-xl font-display font-bold text-foreground mb-3 group-hover:text-accent transition-colors">
-                      {post.title}
-                    </h3>
-
-                    {/* Excerpt */}
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-2">
-                      {post.excerpt}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-1 text-xs bg-secondary/50 text-secondary-foreground rounded-md"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Read more */}
-                    <div className="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-3 transition-all">
-                      Read article
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </article>
-              </Link>
-            ))}
-          </div>
-
-          {/* More coming soon */}
-          {blogPosts.length < 3 && (
-            <div className="text-center mt-16 p-8 rounded-xl border border-dashed border-border/50">
-              <p className="text-muted-foreground">
-                More articles coming soon...
-              </p>
-            </div>
-          )}
+          <Jugnu track className="hidden h-44 w-auto md:block" />
         </div>
-      </section>
-    </div>
+      </header>
+
+      {list.length === 0 ? (
+        <div className="card-ol mt-8 flex flex-col items-center gap-3 px-6 py-14 text-center">
+          <Jugnu mood="wow" className="h-28 w-auto" />
+          <p className="font-display text-2xl font-extrabold">Nothing matches "{query}"</p>
+          <button type="button" onClick={() => setQuery('')} className="btn btn-ghost btn-sm">Clear the search</button>
+        </div>
+      ) : (
+        <ul className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+          {list.map((post, i) => {
+            const n = blogPosts.indexOf(post);
+            const t = tones[toneOrder[n % toneOrder.length]];
+            return (
+              <li key={post.id} className="reveal" style={{ '--reveal-delay': `${(i % 3) * 70}ms` } as React.CSSProperties}>
+                <Link to={`/blog/${post.slug}`} state={{ from: 'blogs' }} data-cursor="Read" className="card-ol lift group flex h-full flex-col overflow-hidden">
+                  <div className={`tile rounded-none ${t.tile} px-6 pb-5 pt-6`}>
+                    <Wave className={`right-0 top-0 w-32 ${t.blob}`} />
+                    <div className="flex items-center justify-between">
+                      <span className={`font-display text-4xl font-black leading-none tabular-nums ${t.text}`}>{String(n + 1).padStart(2, '0')}</span>
+                      <span className="tag bg-paper/70 text-ink"><Clock className="h-3 w-3" /> {post.readTime}</span>
+                    </div>
+                    <h2 className="mt-6 font-display text-[1.45rem] font-extrabold leading-[1.12]">{post.title}</h2>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-[14.5px] leading-relaxed text-ink2">{post.excerpt}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {post.tags.map((tag) => <span key={tag} className="chip">{tag}</span>)}
+                    </div>
+                    <div className="mt-auto flex items-center justify-between pt-5">
+                      <span className="font-mono text-[11px] text-ink2">{post.date}</span>
+                      <span className="grid h-9 w-9 place-items-center rounded-full border border-ink/25 transition-all duration-300 group-hover:rotate-45 group-hover:border-grape group-hover:bg-grape group-hover:text-cream">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </main>
   );
 };
 

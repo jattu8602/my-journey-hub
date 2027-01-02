@@ -1,24 +1,21 @@
 import type { ReactNode } from "react"
-import { SplitText } from "./motion/SplitText"
+import { Jugnu } from "@/components/ol/Jugnu"
 
-export function SectionHeader({ index, title, jp, children }: { index: string; title: string; jp: string; children?: ReactNode }) {
+/**
+ * Section opener: a lavender bar with the section number, a marching dotted line and Jugnu flying
+ * along it, then the headline. Pass the highlighted word of the headline wrapped in <Slab animate>.
+ */
+export function SectionHeader({ index, label, title, children, dots = "text-tang" }: { index: string; label: string; title: ReactNode; children?: ReactNode; dots?: string }) {
   return (
-    <div className="reveal relative mb-10 md:mb-14">
-      <span className="section-ghost font-jp" data-parallax="-0.14" aria-hidden="true">{jp}</span>
-      <div className="flex items-center gap-4">
-        <span className="font-wide text-sm font-black text-ink bg-accent px-3 py-1.5 -skew-x-12">
-          <span className="inline-block skew-x-12">{index}</span>
-        </span>
-        <span className="font-jp text-base text-muted-foreground" aria-hidden="true">{jp}</span>
-        <span className="h-px flex-1 bg-border" />
-        <span className="hidden sm:flex items-center gap-1 h-6" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => (
-            <span key={i} className={`eq-bar w-1 h-6 rounded-full ${i % 3 === 0 ? "bg-accent" : "bg-muted-foreground/40"}`} style={{ animationDelay: `-${i * 0.17}s` }} />
-          ))}
-        </span>
+    <div className="reveal mb-9 md:mb-12">
+      <div className="flex items-center gap-3 rounded-full bg-lav py-1.5 pl-1.5 pr-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper font-mono text-xs font-bold tabular-nums">{index}</span>
+        <span className="shrink-0 font-display text-[15px] font-bold">{label}</span>
+        <span className={`dotline min-w-6 flex-1 ${dots}`} aria-hidden="true" />
+        <span className="j-fly shrink-0" aria-hidden="true"><Jugnu float={false} shadow={false} className="h-9 w-auto" /></span>
       </div>
-      <h2 className="font-wide font-black uppercase tracking-tight text-3xl sm:text-5xl md:text-6xl mt-5 leading-[1.05]"><SplitText text={title} delay={120} /></h2>
-      {children && <p className="mt-4 max-w-2xl text-muted-foreground text-base md:text-lg leading-relaxed">{children}</p>}
+      <h2 className="mt-7 font-display font-black leading-[1.05] text-[clamp(2rem,5.4vw,3.6rem)]">{title}</h2>
+      {children && <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink2 md:text-lg">{children}</p>}
     </div>
   )
 }

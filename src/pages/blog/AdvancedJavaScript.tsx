@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, Cpu, Zap, Layers, RefreshCw } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -19,28 +20,28 @@ const AdvancedJavaScript = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+      <main className="post-main">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
+              <div className="flex items-center gap-2 text-a-purple mb-4">
                 <Cpu className="w-5 h-5" />
-                <span className="text-sm font-medium uppercase tracking-wider">JavaScript Runtime</span>
+                <span className="tag bg-t-lav text-a-purple">JavaScript Runtime</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Advanced JavaScript
-                <span className="block text-primary mt-2">Runtime Concepts</span>
+                <span className="post-slab">Runtime Concepts</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Deep dive into the JavaScript event loop, V8 engine optimizations, and Node.js internals.
@@ -61,7 +62,7 @@ const AdvancedJavaScript = () => {
             {/* Event Loop */}
             <section id="event-loop" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <RefreshCw className="w-8 h-8 text-primary" />
+                <RefreshCw className="w-8 h-8 text-a-purple" />
                 JS Event Loop Deep Dive
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
@@ -72,7 +73,7 @@ const AdvancedJavaScript = () => {
               <div id="microtasks-macrotasks" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Microtasks vs Macrotasks</h3>
 
-                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-primary/20 rounded-xl p-6 mb-6">
+                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-a-purple/35 rounded-[1.25rem] p-6 mb-6">
                   <h4 className="font-semibold mb-4">The Event Loop Cycle</h4>
                   <div className="space-y-3 font-mono text-sm">
                     <p>1. Execute synchronous code (call stack)</p>
@@ -84,22 +85,22 @@ const AdvancedJavaScript = () => {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6 mb-8">
-                  <div className="bg-card border border-border rounded-xl p-6">
-                    <h4 className="font-semibold text-primary mb-3">Microtasks (High Priority)</h4>
+                  <div className="bg-card border border-border rounded-[1.25rem] p-6">
+                    <h4 className="font-semibold text-a-purple mb-3">Microtasks (High Priority)</h4>
                     <ul className="space-y-2 text-sm text-muted-foreground">
-                      <li>• <code className="bg-muted px-1 rounded">Promise.then/catch/finally</code></li>
-                      <li>• <code className="bg-muted px-1 rounded">queueMicrotask()</code></li>
-                      <li>• <code className="bg-muted px-1 rounded">MutationObserver</code></li>
-                      <li>• <code className="bg-muted px-1 rounded">process.nextTick</code> (Node.js)</li>
+                      <li>• <code className="bg-paper2 px-1 rounded">Promise.then/catch/finally</code></li>
+                      <li>• <code className="bg-paper2 px-1 rounded">queueMicrotask()</code></li>
+                      <li>• <code className="bg-paper2 px-1 rounded">MutationObserver</code></li>
+                      <li>• <code className="bg-paper2 px-1 rounded">process.nextTick</code> (Node.js)</li>
                     </ul>
                   </div>
-                  <div className="bg-card border border-border rounded-xl p-6">
-                    <h4 className="font-semibold text-primary mb-3">Macrotasks (Low Priority)</h4>
+                  <div className="bg-card border border-border rounded-[1.25rem] p-6">
+                    <h4 className="font-semibold text-a-purple mb-3">Macrotasks (Low Priority)</h4>
                     <ul className="space-y-2 text-sm text-muted-foreground">
-                      <li>• <code className="bg-muted px-1 rounded">setTimeout / setInterval</code></li>
-                      <li>• <code className="bg-muted px-1 rounded">setImmediate</code> (Node.js)</li>
-                      <li>• <code className="bg-muted px-1 rounded">I/O operations</code></li>
-                      <li>• <code className="bg-muted px-1 rounded">UI rendering</code></li>
+                      <li>• <code className="bg-paper2 px-1 rounded">setTimeout / setInterval</code></li>
+                      <li>• <code className="bg-paper2 px-1 rounded">setImmediate</code> (Node.js)</li>
+                      <li>• <code className="bg-paper2 px-1 rounded">I/O operations</code></li>
+                      <li>• <code className="bg-paper2 px-1 rounded">UI rendering</code></li>
                     </ul>
                   </div>
                 </div>
@@ -151,7 +152,7 @@ function safeRecursive() {
                 <h3 className="text-2xl font-semibold mb-4">Why setTimeout(0) Isn't Instant</h3>
 
                 <p className="text-muted-foreground mb-6">
-                  <code className="bg-muted px-2 py-0.5 rounded">setTimeout(fn, 0)</code> doesn't mean
+                  <code className="bg-paper2 px-2 py-0.5 rounded">setTimeout(fn, 0)</code> doesn't mean
                   "run immediately" - it means "run as soon as possible, after current work".
                 </p>
 
@@ -178,7 +179,7 @@ console.log("Sync code done");
 setTimeout(0) ran after: 51.23ms`}
                 />
 
-                <div className="bg-card/50 border border-border rounded-xl p-6 mt-6">
+                <div className="bg-card border border-border rounded-[1.25rem] p-6 mt-6">
                   <h4 className="font-semibold mb-4">Real-World Implications</h4>
                   <CodeBlock
                     code={`// Anti-pattern: Using setTimeout for "next frame"
@@ -206,7 +207,7 @@ button.onclick = () => {
             {/* V8 Internals */}
             <section id="v8-internals" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Zap className="w-8 h-8 text-primary" />
+                <Zap className="w-8 h-8 text-a-purple" />
                 V8 Engine Internals
               </h2>
 
@@ -218,25 +219,25 @@ button.onclick = () => {
                   This is called Just-In-Time (JIT) compilation.
                 </p>
 
-                <div className="bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-border rounded-xl p-6 mb-8">
-                  <h4 className="font-semibold text-primary mb-4">V8's Compilation Pipeline</h4>
+                <div className="bg-gradient-to-br from-t-blue to-t-lav border border-border rounded-[1.25rem] p-6 mb-8">
+                  <h4 className="font-semibold text-a-purple mb-4">V8's Compilation Pipeline</h4>
                   <div className="grid gap-4">
                     <div className="flex items-start gap-4">
-                      <span className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold shrink-0">1</span>
+                      <span className="w-8 h-8 rounded-full bg-t-lav flex items-center justify-center text-sm font-bold shrink-0">1</span>
                       <div>
                         <p className="font-medium">Ignition (Interpreter)</p>
                         <p className="text-sm text-muted-foreground">Parses JS → Bytecode. Fast startup, collects profiling data.</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <span className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold shrink-0">2</span>
+                      <span className="w-8 h-8 rounded-full bg-t-lav flex items-center justify-center text-sm font-bold shrink-0">2</span>
                       <div>
                         <p className="font-medium">Sparkplug (Fast Compiler)</p>
                         <p className="text-sm text-muted-foreground">Quick, non-optimized machine code. Bridges interpreter and optimizer.</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <span className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold shrink-0">3</span>
+                      <span className="w-8 h-8 rounded-full bg-t-lav flex items-center justify-center text-sm font-bold shrink-0">3</span>
                       <div>
                         <p className="font-medium">TurboFan (Optimizing Compiler)</p>
                         <p className="text-sm text-muted-foreground">Highly optimized code for hot functions. Can deoptimize if assumptions break.</p>
@@ -310,23 +311,23 @@ obj3.c = 3;  // Creates a NEW hidden class transition`}
                   filename="hidden-classes.js"
                 />
 
-                <div className="bg-card/50 border border-border rounded-xl p-6 mt-6">
+                <div className="bg-card border border-border rounded-[1.25rem] p-6 mt-6">
                   <h4 className="font-semibold mb-4">Performance Rules</h4>
                   <ul className="space-y-2 text-sm text-muted-foreground">
                     <li className="flex items-start gap-2">
-                      <span className="text-green-400">✓</span>
+                      <span className="text-a-green">✓</span>
                       Initialize all properties in constructor
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-green-400">✓</span>
+                      <span className="text-a-green">✓</span>
                       Always add properties in the same order
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-green-400">✓</span>
+                      <span className="text-a-green">✓</span>
                       Avoid adding/deleting properties after creation
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-red-400">✗</span>
+                      <span className="text-a-red">✗</span>
                       Don't use <code>delete obj.property</code> (kills optimization)
                     </li>
                   </ul>
@@ -337,7 +338,7 @@ obj3.c = 3;  // Creates a NEW hidden class transition`}
             {/* libuv & Node.js */}
             <section id="libuv" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Layers className="w-8 h-8 text-primary" />
+                <Layers className="w-8 h-8 text-a-purple" />
                 libuv & Node.js Internals
               </h2>
 
@@ -349,8 +350,8 @@ obj3.c = 3;  // Creates a NEW hidden class transition`}
                   primitives for I/O operations. This is powered by libuv.
                 </p>
 
-                <div className="bg-gradient-to-br from-green-500/10 to-cyan-500/10 border border-border rounded-xl p-6 mb-8">
-                  <h4 className="font-semibold text-primary mb-4">Node.js Architecture</h4>
+                <div className="bg-gradient-to-br from-t-mint to-t-blue border border-border rounded-[1.25rem] p-6 mb-8">
+                  <h4 className="font-semibold text-a-purple mb-4">Node.js Architecture</h4>
                   <CodeBlock
                     code={`┌─────────────────────────────────────────────┐
 │                Your JavaScript               │
@@ -408,8 +409,8 @@ console.log('After readFile call');
                 />
 
                 <div className="grid md:grid-cols-2 gap-6 my-8">
-                  <div className="bg-card border border-border rounded-xl p-6">
-                    <h4 className="font-semibold text-primary mb-3">Thread Pool (libuv)</h4>
+                  <div className="bg-card border border-border rounded-[1.25rem] p-6">
+                    <h4 className="font-semibold text-a-purple mb-3">Thread Pool (libuv)</h4>
                     <p className="text-sm text-muted-foreground mb-3">
                       Used for blocking operations:
                     </p>
@@ -420,8 +421,8 @@ console.log('After readFile call');
                       <li>• Compression (zlib)</li>
                     </ul>
                   </div>
-                  <div className="bg-card border border-border rounded-xl p-6">
-                    <h4 className="font-semibold text-primary mb-3">OS Async (epoll/kqueue)</h4>
+                  <div className="bg-card border border-border rounded-[1.25rem] p-6">
+                    <h4 className="font-semibold text-a-purple mb-3">OS Async (epoll/kqueue)</h4>
                     <p className="text-sm text-muted-foreground mb-3">
                       Native async, no thread pool:
                     </p>
@@ -484,33 +485,34 @@ fs.readFile('file.txt', () => {
 
             {/* Conclusion */}
             <section className="mb-16">
-              <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 rounded-2xl p-8">
+              <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-a-purple/35 rounded-2xl p-8">
                 <h2 className="text-2xl font-bold mb-4">Key Takeaways</h2>
                 <ul className="space-y-3 text-muted-foreground">
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     Microtasks (Promises) always run before macrotasks (setTimeout) in the event loop
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     V8's JIT compiler optimizes hot code paths, but type inconsistency causes deoptimization
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     Hidden classes make object property access fast - initialize properties consistently
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     Node.js uses libuv's thread pool for file I/O but OS async for network operations
                   </li>
                 </ul>
               </div>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

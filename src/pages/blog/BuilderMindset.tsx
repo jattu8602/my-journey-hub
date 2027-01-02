@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, Search, Users, Radio, Flag } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -22,28 +23,28 @@ const BuilderMindset = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+      <main className="post-main">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
+              <div className="flex items-center gap-2 text-a-purple mb-4">
                 <Flag className="w-5 h-5" />
-                <span className="text-sm font-medium uppercase tracking-wider">Portfolio Gold</span>
+                <span className="tag bg-t-lav text-a-purple">Portfolio Gold</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Builder-Mindset Topics
-                <span className="block text-primary mt-2">Systems Worth Building</span>
+                <span className="post-slab">Systems Worth Building</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 The best way to stand out is to build things others can't easily replicate.
@@ -64,7 +65,7 @@ const BuilderMindset = () => {
             {/* Search Engine Internals */}
             <section id="search-engine" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Search className="w-8 h-8 text-primary" />
+                <Search className="w-8 h-8 text-a-purple" />
                 Search Engine Internals
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
@@ -233,22 +234,22 @@ console.log(idx.search('fox'));    // doc1`}
                   common in this document but rare across all documents = important.
                 </p>
 
-                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-primary/20 rounded-xl p-6 mb-6">
+                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-a-purple/35 rounded-[1.25rem] p-6 mb-6">
                   <h4 className="font-semibold mb-4">TF-IDF Formula</h4>
                   <div className="space-y-4 text-sm">
                     <div>
-                      <p className="font-medium text-primary">TF (Term Frequency)</p>
+                      <p className="font-medium text-a-purple">TF (Term Frequency)</p>
                       <p className="text-muted-foreground">How often the word appears in this document</p>
-                      <code className="bg-background/50 px-2 py-1 rounded">TF = count(word in doc) / total words in doc</code>
+                      <code className="bg-paper px-2 py-1 rounded">TF = count(word in doc) / total words in doc</code>
                     </div>
                     <div>
-                      <p className="font-medium text-primary">IDF (Inverse Document Frequency)</p>
+                      <p className="font-medium text-a-purple">IDF (Inverse Document Frequency)</p>
                       <p className="text-muted-foreground">How rare the word is across all documents</p>
-                      <code className="bg-background/50 px-2 py-1 rounded">IDF = log(total docs / docs containing word)</code>
+                      <code className="bg-paper px-2 py-1 rounded">IDF = log(total docs / docs containing word)</code>
                     </div>
                     <div>
-                      <p className="font-medium text-primary">TF-IDF Score</p>
-                      <code className="bg-background/50 px-2 py-1 rounded">TF-IDF = TF × IDF</code>
+                      <p className="font-medium text-a-purple">TF-IDF Score</p>
+                      <code className="bg-paper px-2 py-1 rounded">TF-IDF = TF × IDF</code>
                     </div>
                   </div>
                 </div>
@@ -315,7 +316,7 @@ console.log(idx.search('fox'));    // doc1`}
             {/* Recommendation Systems */}
             <section id="recommendations" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Users className="w-8 h-8 text-primary" />
+                <Users className="w-8 h-8 text-a-purple" />
                 Recommendation Systems (Non-ML)
               </h2>
 
@@ -498,7 +499,7 @@ class HeuristicRanker {
             {/* Real-Time Collaboration */}
             <section id="real-time-collab" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Radio className="w-8 h-8 text-primary" />
+                <Radio className="w-8 h-8 text-a-purple" />
                 Real-Time Collaboration
               </h2>
 
@@ -509,7 +510,7 @@ class HeuristicRanker {
                   CRDTs (Conflict-free Replicated Data Types) make this possible.
                 </p>
 
-                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-primary/20 rounded-xl p-6 mb-6">
+                <div className="bg-gradient-to-br from-primary/10 to-transparent border border-a-purple/35 rounded-[1.25rem] p-6 mb-6">
                   <h4 className="font-semibold mb-4">The Problem with Naive Sync</h4>
                   <CodeBlock
                     code={`// Document: "Hello"
@@ -617,7 +618,7 @@ node2.merge(node1);
             {/* Feature Flags */}
             <section id="feature-flags" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Flag className="w-8 h-8 text-primary" />
+                <Flag className="w-8 h-8 text-a-purple" />
                 Feature Flags & Experimentation
               </h2>
 
@@ -737,7 +738,7 @@ if (flags.isEnabled('new-checkout', userId)) {
               <div id="rollbacks" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Rollbacks Without Redeploys</h3>
 
-                <div className="bg-card/50 border border-border rounded-xl p-6 mb-6">
+                <div className="bg-card border border-border rounded-[1.25rem] p-6 mb-6">
                   <h4 className="font-semibold mb-4">Kill Switch Pattern</h4>
                   <CodeBlock
                     code={`// Emergency rollback without deploy
@@ -830,33 +831,34 @@ const result = await killSwitch.execute(
 
             {/* Conclusion */}
             <section className="mb-16">
-              <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 rounded-2xl p-8">
+              <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-a-purple/35 rounded-2xl p-8">
                 <h2 className="text-2xl font-bold mb-4">Key Takeaways</h2>
                 <ul className="space-y-3 text-muted-foreground">
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     Search engines combine crawling, indexing, and ranking - TF-IDF is surprisingly effective
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     Collaborative filtering: find similar users, recommend what they liked
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     CRDTs enable real-time collaboration by making conflicts mathematically impossible
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-primary">→</span>
+                    <span className="text-a-purple">→</span>
                     Feature flags decouple deployment from release - enabling safe experimentation and instant rollbacks
                   </li>
                 </ul>
               </div>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

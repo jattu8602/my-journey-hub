@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, User } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -27,28 +28,28 @@ const AlgorithmsBeyondDSA = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">Distributed Systems</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">Distributed Systems</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Algorithms Beyond DSA Sheets
-                <span className="block text-primary mt-2">Real-World Algorithms</span>
+                <span className="post-slab">Real-World Algorithms</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Explore probabilistic data structures, amortized analysis, consistent hashing,
@@ -56,7 +57,7 @@ const AlgorithmsBeyondDSA = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=1200&h=600&fit=crop"
                   alt="Algorithm Visualization"
@@ -91,20 +92,20 @@ const AlgorithmsBeyondDSA = () => {
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-purple-400 mb-1">Bloom</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-purple mb-1">Bloom</div>
                   <div className="text-xs text-muted-foreground">Set Membership</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-cyan-400 mb-1">HLL</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-blue mb-1">HLL</div>
                   <div className="text-xs text-muted-foreground">Cardinality</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-green-400 mb-1">Skip</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-green mb-1">Skip</div>
                   <div className="text-xs text-muted-foreground">Ordered Sets</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-orange-400 mb-1">Hash</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-orange mb-1">Hash</div>
                   <div className="text-xs text-muted-foreground">Distribution</div>
                 </div>
               </div>
@@ -127,15 +128,15 @@ const AlgorithmsBeyondDSA = () => {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">✓ "Definitely NOT in set"</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">✓ "Definitely NOT in set"</h4>
                     <p className="text-sm text-muted-foreground">
                       If Bloom filter says NO, the element is definitely not in the set.
                       No false negatives ever.
                     </p>
                   </div>
-                  <div className="p-4 rounded-lg border border-yellow-500/30 bg-yellow-500/5">
-                    <h4 className="font-bold text-yellow-400 mb-2">⚠ "Probably in set"</h4>
+                  <div className="p-4 rounded-2xl border border-a-amber/35 bg-t-yellow">
+                    <h4 className="font-bold text-a-amber mb-2">⚠ "Probably in set"</h4>
                     <p className="text-sm text-muted-foreground">
                       If Bloom filter says YES, the element is probably in the set.
                       May have false positives (configurable rate).
@@ -143,8 +144,8 @@ const AlgorithmsBeyondDSA = () => {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">How It Works</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">How It Works</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`1. Create a bit array of size m, all zeros
 2. Choose k different hash functions
@@ -276,8 +277,8 @@ bloom.mightContain("xyz");    // might be true (false positive)`}
                   "How many times has X occurred?" — perfect for counting in data streams.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Structure</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Structure</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`A 2D array with d rows (hash functions) and w columns
 
@@ -361,8 +362,8 @@ sketch.estimate("/contact"); // ~0 (never visited)`}
                   about 0.81% standard error.
                 </p>
 
-                <div className="p-4 rounded-lg border border-cyan-500/30 bg-cyan-500/5 my-6">
-                  <h4 className="font-bold text-cyan-400 mb-3">💡 The Key Insight</h4>
+                <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue my-6">
+                  <h4 className="font-bold text-a-blue mb-3">💡 The Key Insight</h4>
                   <p className="text-sm text-muted-foreground mb-3">
                     When you hash elements uniformly, the probability of seeing a hash starting
                     with k zeros is 1/2^k. If we've seen a hash with 10 leading zeros, we've
@@ -453,25 +454,25 @@ hll.count(); // ~100000 (with small error)`}
                   filename="hyperloglog.ts"
                 />
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6 overflow-x-auto">
+                <div className="p-4 rounded-2xl border border-line bg-card my-6 overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-border/50">
+                      <tr className="border-b border-line">
                         <th className="text-left py-2 text-foreground">Method</th>
                         <th className="text-left py-2 text-foreground">Memory (1B items)</th>
                         <th className="text-left py-2 text-foreground">Accuracy</th>
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">HashSet</td>
-                        <td className="text-red-400">~8 GB</td>
-                        <td className="text-green-400">100%</td>
+                        <td className="text-a-red">~8 GB</td>
+                        <td className="text-a-green">100%</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">HyperLogLog</td>
-                        <td className="text-green-400">~12 KB</td>
-                        <td className="text-yellow-400">~99.2%</td>
+                        <td className="text-a-green">~12 KB</td>
+                        <td className="text-a-amber">~99.2%</td>
                       </tr>
                       <tr>
                         <td className="py-2">Savings</td>
@@ -504,8 +505,8 @@ hll.count(); // ~100000 (with small error)`}
                   because resizing copies all elements. But the amortized cost is actually O(1)!
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">The Doubling Strategy</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">The Doubling Strategy</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`Insertions:  1   2   3   4   5   6   7   8   9
 Capacity:    1   2   4   4   8   8   8   8   16
@@ -604,10 +605,10 @@ for (let i = 0; i < 1000; i++) {
               <section id="real-vs-worst" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Real Cost vs Worst Case</h3>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6 overflow-x-auto">
+                <div className="p-4 rounded-2xl border border-line bg-card my-6 overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-border/50">
+                      <tr className="border-b border-line">
                         <th className="text-left py-2 text-foreground">Data Structure</th>
                         <th className="text-left py-2 text-foreground">Worst Case</th>
                         <th className="text-left py-2 text-foreground">Amortized</th>
@@ -615,28 +616,28 @@ for (let i = 0; i < 1000; i++) {
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Dynamic Array Push</td>
-                        <td className="text-red-400">O(n)</td>
-                        <td className="text-green-400">O(1)</td>
+                        <td className="text-a-red">O(n)</td>
+                        <td className="text-a-green">O(1)</td>
                         <td>Doubling strategy</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Hash Table Insert</td>
-                        <td className="text-red-400">O(n)</td>
-                        <td className="text-green-400">O(1)</td>
+                        <td className="text-a-red">O(n)</td>
+                        <td className="text-a-green">O(1)</td>
                         <td>Rehashing is rare</td>
                       </tr>
-                      <tr className="border-b border-border/30">
+                      <tr className="border-b border-line">
                         <td className="py-2">Splay Tree Access</td>
-                        <td className="text-red-400">O(n)</td>
-                        <td className="text-green-400">O(log n)</td>
+                        <td className="text-a-red">O(n)</td>
+                        <td className="text-a-green">O(log n)</td>
                         <td>Self-adjusting</td>
                       </tr>
                       <tr>
                         <td className="py-2">Binary Counter Increment</td>
-                        <td className="text-red-400">O(log n)</td>
-                        <td className="text-green-400">O(1)</td>
+                        <td className="text-a-red">O(log n)</td>
+                        <td className="text-a-green">O(1)</td>
                         <td>Bit flip analysis</td>
                       </tr>
                     </tbody>
@@ -663,8 +664,8 @@ for (let i = 0; i < 1000; i++) {
               <section id="how-it-works" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">How It Works</h3>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">The Hash Ring</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">The Hash Ring</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`Imagine a circle (0 to 2^32):
 
@@ -780,8 +781,8 @@ ch.addNode("server-4");`}
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5">
-                    <h4 className="font-bold text-red-400 mb-2">Without Virtual Nodes</h4>
+                  <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach">
+                    <h4 className="font-bold text-a-red mb-2">Without Virtual Nodes</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Server A: 50% of keys</li>
                       <li>• Server B: 10% of keys</li>
@@ -789,8 +790,8 @@ ch.addNode("server-4");`}
                       <li>• Uneven distribution!</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">With Virtual Nodes (100 each)</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">With Virtual Nodes (100 each)</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Server A: ~33% of keys</li>
                       <li>• Server B: ~33% of keys</li>
@@ -823,8 +824,8 @@ ch.addNode("server-4");`}
               <section id="skip-list-structure" className="mb-12">
                 <h3 className="text-2xl font-semibold mb-4">Structure & Operations</h3>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Skip List Visualization</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Skip List Visualization</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`Level 3:  HEAD ────────────────────────────→ 25 ───────────→ NIL
              │                                 │
@@ -846,8 +847,8 @@ Average O(log n) because we skip half the elements at each level`}
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">Skip List Advantages</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">Skip List Advantages</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Simple implementation</li>
                       <li>• No complex rotations</li>
@@ -856,8 +857,8 @@ Average O(log n) because we skip half the elements at each level`}
                       <li>• Good for range queries</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">Complexity</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">Complexity</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Search: O(log n) expected</li>
                       <li>• Insert: O(log n) expected</li>
@@ -1007,32 +1008,32 @@ skipList.delete(18); // true`}
               <h2 className="text-3xl font-bold mb-6">Real-World Applications</h2>
 
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-lg border border-purple-500/30 bg-purple-500/5">
-                  <h4 className="font-bold text-purple-400 mb-2">Bloom Filters</h4>
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
+                  <h4 className="font-bold text-a-purple mb-2">Bloom Filters</h4>
                   <p className="text-sm text-muted-foreground">
                     <strong>Chrome Safe Browsing:</strong> Checks malicious URLs locally before making network requests.
                     <br /><strong>Medium:</strong> "Already read" detection.
                     <br /><strong>Databases:</strong> Cassandra, HBase use them to skip disk reads.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-cyan-500/30 bg-cyan-500/5">
-                  <h4 className="font-bold text-cyan-400 mb-2">HyperLogLog</h4>
+                <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                  <h4 className="font-bold text-a-blue mb-2">HyperLogLog</h4>
                   <p className="text-sm text-muted-foreground">
                     <strong>Redis PFCOUNT:</strong> Count unique visitors.
                     <br /><strong>Google BigQuery:</strong> APPROX_COUNT_DISTINCT.
                     <br /><strong>Analytics platforms:</strong> Unique user counting at scale.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-orange-500/30 bg-orange-500/5">
-                  <h4 className="font-bold text-orange-400 mb-2">Consistent Hashing</h4>
+                <div className="p-4 rounded-2xl border border-a-orange/35 bg-t-peach">
+                  <h4 className="font-bold text-a-orange mb-2">Consistent Hashing</h4>
                   <p className="text-sm text-muted-foreground">
                     <strong>DynamoDB/Cassandra:</strong> Data partitioning.
                     <br /><strong>CDNs:</strong> Route content to edge servers.
                     <br /><strong>Load balancers:</strong> Sticky sessions.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                  <h4 className="font-bold text-green-400 mb-2">Skip Lists</h4>
+                <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                  <h4 className="font-bold text-a-green mb-2">Skip Lists</h4>
                   <p className="text-sm text-muted-foreground">
                     <strong>Redis Sorted Sets:</strong> Leaderboards, priority queues.
                     <br /><strong>LevelDB/RocksDB:</strong> MemTable implementation.
@@ -1046,30 +1047,30 @@ skipList.delete(18); // true`}
             <section id="resources" className="mb-16">
               <h2 className="text-3xl font-bold mb-6">Resources</h2>
 
-              <div className="p-6 rounded-xl border border-primary/20 bg-primary/5 mb-6">
-                <h4 className="font-bold text-foreground mb-4">📚 Further Reading</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav mb-6">
+                <h4 className="font-display font-extrabold text-ink mb-4">📚 Further Reading</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">1.</span>
+                    <span className="text-a-purple font-medium">1.</span>
                     <span><strong>"Probabilistic Data Structures"</strong> — Redis University (free course)</span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">2.</span>
+                    <span className="text-a-purple font-medium">2.</span>
                     <span><strong>"Designing Data-Intensive Applications"</strong> — Martin Kleppmann</span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">3.</span>
+                    <span className="text-a-purple font-medium">3.</span>
                     <span><strong>"Skip Lists: A Probabilistic Alternative"</strong> — William Pugh (original paper)</span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-primary font-medium">4.</span>
+                    <span className="text-a-purple font-medium">4.</span>
                     <span><strong>"Consistent Hashing and Random Trees"</strong> — Karger et al. (original paper)</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="p-6 rounded-xl border border-border/50 bg-card/50 mb-6">
-                <h4 className="font-bold text-foreground mb-4">🛠️ Try Them Yourself</h4>
+              <div className="p-6 rounded-[1.25rem] border border-line bg-card mb-6">
+                <h4 className="font-display font-extrabold text-ink mb-4">🛠️ Try Them Yourself</h4>
                 <div className="grid md:grid-cols-2 gap-6 text-sm">
                   <div>
                     <span className="text-foreground font-bold block mb-2">Libraries:</span>
@@ -1096,11 +1097,12 @@ skipList.delete(18); // true`}
                 is what separates textbook knowledge from production expertise!
               </BlogNote>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

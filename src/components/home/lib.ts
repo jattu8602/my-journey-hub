@@ -1,24 +1,15 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { Accent } from "@/data/portfolio"
+import type { Tone } from "@/components/ol/bits"
 
-export const accentText: Record<Accent, string> = {
-  orange: "text-accent", cyan: "text-cyan", hot: "text-hot", violet: "text-violet", amber: "text-amber",
-}
-export const accentBg: Record<Accent, string> = {
-  orange: "bg-accent", cyan: "bg-cyan", hot: "bg-hot", violet: "bg-violet", amber: "bg-amber",
-}
-export const accentBorder: Record<Accent, string> = {
-  orange: "border-accent", cyan: "border-cyan", hot: "border-hot", violet: "border-violet", amber: "border-amber",
-}
-export const accentVar: Record<Accent, string> = {
-  orange: "var(--accent)", cyan: "var(--cyan)", hot: "var(--hot)", violet: "var(--violet)", amber: "var(--amber)",
-}
-
-/** Feeds the pointer position to the `.spot` card highlight. */
-export function trackSpot(e: PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`)
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
+/** Each project or award accent maps onto one of the theme's tinted tones. */
+export const accentTone: Record<Accent, Tone> = { orange: "peach", cyan: "mint", hot: "blue", violet: "lav", amber: "yellow" }
+export const accentVars: Record<Accent, { tint: string; text: string }> = {
+  orange: { tint: "var(--t-peach)", text: "var(--a-orange)" },
+  cyan: { tint: "var(--t-mint)", text: "var(--a-green)" },
+  hot: { tint: "var(--t-blue)", text: "var(--a-blue)" },
+  violet: { tint: "var(--t-lav)", text: "var(--a-purple)" },
+  amber: { tint: "var(--t-yellow)", text: "var(--a-amber)" },
 }
 
 /** True once the element has scrolled into view (stays true). */

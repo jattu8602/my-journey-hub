@@ -1,601 +1,237 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { useLenis } from '@/hooks/useLenis';
-import { 
-  Sun, 
-  Moon, 
-  Maximize2, 
-  TrendingUp, 
-  Coffee, 
-  Github, 
-  Linkedin, 
-  BookOpen, 
-  X, 
-  ArrowLeft 
-} from 'lucide-react';
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Hammer, Sparkles, Trophy } from "lucide-react";
+import { Jugnu, type JugnuMood } from "@/components/ol/Jugnu";
+import { LogoMark, Slab, Sparkle, Wave, Waves, toneOrder, tones } from "@/components/ol/bits";
+import { SectionHeader } from "@/components/home/SectionHeader";
+import { useReveal } from "@/hooks/useReveal";
 
-interface Article {
-  id: string;
-  category: string;
-  categoryColor: string;
-  title: string;
-  subtitles?: string[];
-  author?: string;
-  location?: string;
-  content: string[];
-  image?: string;
-  imageCaption?: string;
-  aside?: string;
-}
+const surfaces = [
+  { name: "Lavender", token: "--lav", light: "#cdc1ee", dark: "#2a1f40", use: "Backdrop behind the panel" },
+  { name: "Paper", token: "--paper", light: "#fdfbf6", dark: "#1c1826", use: "The panel everything sits on" },
+  { name: "Paper 2", token: "--paper2", light: "#f4f0e7", dark: "#262132", use: "Inputs, chips, quiet fills" },
+  { name: "Line", token: "--line", light: "#e6decd", dark: "#3a3150", use: "Hairlines and card borders" },
+  { name: "Ink", token: "--ink", light: "#1b1626", dark: "#f6f1e7", use: "Text and the highlight slab" },
+  { name: "Ink 2", token: "--ink2", light: "#575064", dark: "#bdb5c6", use: "Secondary text" },
+];
 
-export default function Design() {
-  useLenis();
-  const [isMidnightMode, setIsMidnightMode] = useState(false);
-  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
-  const [currentTime, setCurrentTime] = useState(new Date());
+const brand = [
+  { name: "Grape", hex: "#5a2f8f", use: "Primary buttons, the wave card", fg: "#fdfbf6" },
+  { name: "Grape 2", hex: "#7b4fc4", use: "Dots, rails, accents", fg: "#fdfbf6" },
+  { name: "Sun", hex: "#ffc53d", use: "Highlight text, Jugnu's lantern", fg: "#1b1626" },
+  { name: "Tangerine", hex: "#f47b2f", use: "Dotted connectors, headphones", fg: "#1b1626" },
+  { name: "Mint", hex: "#bfe3d0", use: "Wings, soft tiles", fg: "#1b1626" },
+  { name: "Leaf", hex: "#2fa36b", use: "Live dots, success", fg: "#fdfbf6" },
+];
 
-  // Update time for the top header clock
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), 60000);
-    return () => clearInterval(timer);
-  }, []);
+const moods: { mood: JugnuMood; wave?: boolean; name: string; where: string }[] = [
+  { mood: "happy", wave: true, name: "Waving", where: "Hero, page headers, sign-offs" },
+  { mood: "happy", name: "Watching", where: "Follows your pointer with his eyes" },
+  { mood: "wow", name: "Surprised", where: "404, empty searches, errors" },
+  { mood: "sleep", name: "Napping", where: "Footer and the contact card" },
+];
 
-  const formattedDate = currentTime.toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).toUpperCase();
+const motion = [
+  { title: "Reveal", text: "Sections rise 26px and fade in once, the first time they enter the viewport.", icon: Sparkles },
+  { title: "Slab pop", text: "The highlighted word in a headline lands late with a small overshoot.", icon: Hammer },
+  { title: "Marching dots", text: "Dotted connectors drift along their own length, 0.9s a cycle.", icon: Trophy },
+];
 
-  const handleToggleTheme = () => {
-    setIsMidnightMode(!isMidnightMode);
+function Swatch({ name, hex, use, fg, token }: { name: string; hex: string; use: string; fg?: string; token?: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(hex);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1400);
+    } catch { /* clipboard unavailable */ }
   };
-
-  const skillsData = [
-    { name: 'REACT', change: '+8.5%', positive: true },
-    { name: 'TYPESCRIPT', change: '+9.2%', positive: true },
-    { name: 'NEXTJS', change: '+11.4%', positive: true },
-    { name: 'TAILWIND', change: '+5.7%', positive: true },
-    { name: 'GSAP', change: '+12.1%', positive: true },
-    { name: 'AWS', change: '+4.8%', positive: true },
-    { name: 'NODE', change: '+6.3%', positive: true },
-    { name: 'PYTHON', change: '+7.1%', positive: true },
-    { name: 'THREEJS', change: '+15.2%', positive: true },
-    { name: 'DOCKER', change: '+3.9%', positive: true },
-    { name: 'GIT', change: '+2.8%', positive: true },
-    { name: 'SHADCN', change: '+9.9%', positive: true },
-  ];
-
-  const mainStory: Article = {
-    id: 'lead-story',
-    category: 'SPECIAL REPORT',
-    categoryColor: 'text-[#8b1e3f] dark:text-[#f2647e]',
-    title: 'ENGINEER CRAFTS RESPONSIVE NEWSPAPER EXPERIMENT',
-    subtitles: [
-      'Flexible grid-lanes reflow intricate multi-column paper sheet to singular viewports on mobile screens',
-      'Dynamic styling framework toggles "Newsprint Cream" and "Midnight Ink" for low-contrast night reading',
-      'Tech stack stock exchange ticker records software engineering skills as climbing market shares'
-    ],
-    author: 'Peerzada Ashiq',
-    location: 'SRINAGAR',
-    content: [
-      'In a remarkable display of frontend engineering, developer Nitesh Chourasiya has unveiled a high-fidelity web page at /design designed to mimic the layout and aesthetics of a traditional broadsheet newspaper.',
-      'Taking structural inspiration from international classics, the layout employs sophisticated CSS techniques to achieve perfect vertical rhythm, justified text alignment, and cross-column dividing rules that scale dynamically across devices.',
-      'A key challenge in designing newspaper interfaces on the web is resolving the conflict between rigid print columns and fluid viewport sizes. The newly launched layout handles this through responsive container grids. On desktop viewports, readers are treated to a full-width, four-column spread with editorial dividers. On mobile devices, the columns gracefully collapse into a streamlined, high-contrast column that prioritizes reading comfort without losing typographic character.',
-      'The design features custom details such as ink-etched illustrations, drop caps, double horizontal rules, and a custom scrolling stock ticker recording the rising valuate of various technical methodologies in the developer\'s repertoire. Furthermore, a "Press Run" toggle allows readers to stamp the interface with a dark midnight mode, simulating a dark-mode print run on heavy graphite stock.',
-      'Observers note that by avoiding heavy external libraries and utilizing native Tailwind CSS column counts, the page loads instantly, preserving Core Web Vitals and guaranteeing a smooth, premium reading experience.'
-    ],
-    image: '/developer_sketch.png',
-    imageCaption: 'TRACES OF CODE: Developer Nitesh Chourasiya refactoring database schemas at a retro wooden desk, styled in high-contrast ink engraving etching. PHOTO: AP/REUTERS'
-  };
-
-  const sideArticles: Article[] = [
-    {
-      id: 'certifications',
-      category: 'CLOUD INFRASTRUCTURE',
-      categoryColor: 'text-[#e55812] dark:text-[#ff7f41]',
-      title: 'Clouds Align as AWS Certification Achieved',
-      author: 'Staff Reporter',
-      location: 'MUMBAI',
-      content: [
-        'Demonstrating expertise in distributed cloud environments, Nitesh has successfully attained the AWS Certified Cloud Practitioner credential, reinforcing capabilities in cloud architecture and scalable systems.',
-        'The certification validates foundational understanding of IT services and their implementation on the Amazon Web Services platform, highlighting security compliance, architecture designs, and core billing structures.',
-        'Industry analysts suggest that developers equipped with cloud certifications are 40% more effective at designing resilient backend structures that survive traffic spikes during breaking news cycles.'
-      ]
-    },
-    {
-      id: 'chess-engine',
-      category: 'ALGORITHMS & DSA',
-      categoryColor: 'text-[#1b4332] dark:text-[#52b788]',
-      title: 'React-Based Chess Engine Debuts in Portfolio',
-      author: 'Shreya Banerjee',
-      location: 'KOLKATA',
-      content: [
-        'A fully playable React chess engine has been deployed directly in the workspace, combining complex game state tracking, moves validation, and state history into a clean user interface.',
-        'The component, located in the portfolio structure, features drag-and-drop gameplay, customizable themes, and robust state management to ensure low input lag and responsive gameplay.',
-        '"Integrating chess logic into a React rendering cycle requires careful memoization and state layout," Nitesh commented during a recent code audit. "Every piece render is optimized to prevent layout shifts."'
-      ]
-    },
-    {
-      id: 'dragon-minigame',
-      category: 'INTERACTIVE DESIGN',
-      categoryColor: 'text-[#5e2b97] dark:text-[#a370e7]',
-      title: 'Dragon Canvas Game Draws Interactive Crowd',
-      author: 'Associated Press',
-      location: 'TOKYO',
-      content: [
-        'A retro-style canvas minigame featuring a flying dragon avoiding obstacles has been integrated into the portfolio, demonstrating low-level graphics rendering and frame-by-frame physics loops in JavaScript.',
-        'Users can control the flying beast using keyboard prompts, tracking high scores and experiencing parallax backgrounds rendered in real-time.',
-        'The project showcases the developer\'s versatility in creating gaming layouts and handling collision detection, game-loop states, and canvas paint operations smoothly.'
-      ]
-    },
-    {
-      id: 'experience-report',
-      category: 'CAREER TIMELINE',
-      categoryColor: 'text-[#2b59c3] dark:text-[#7da2ff]',
-      title: '19 Months of Continuous Frontend Innovation',
-      author: 'Financial Times',
-      location: 'LONDON',
-      content: [
-        'A comprehensive summary of Nitesh\'s professional trajectory reveals a total of 19 months in engineering roles, focusing on building high-performance frontend features and robust web platforms.',
-        'During this tenure, major milestones include building customizable dashboard components, optimizing bundle size by 30%, and implementing advanced animation systems using GSAP.',
-        'With a track record of translating complex product requirements into modular codebases, Nitesh remains focused on the next frontier of full-stack development and distributed database design.'
-      ]
-    }
-  ];
-
-  const insideStories = [
-    { title: 'T.N. Govt plans to reduce VAT rate on aviation fuel', section: 'STATES', page: 'PAGE 3' },
-    { title: 'Swear words may be uncivil, but not obscene, says Supreme Court', section: 'LEGAL', page: 'PAGE 6' },
-    { title: 'F&O sector needs strict entry barriers, regulators warn', section: 'BUSINESS', page: 'PAGE 9' },
-    { title: 'Russian strikes kill 6 in Ukrainian cities as conflict escalates', section: 'WORLD', page: 'PAGE 14' },
-    { title: 'Sindhu ends 19-month title drought in dramatic match', section: 'SPORT', page: 'PAGE 17' },
-  ];
-
   return (
-    <div className={`min-h-screen w-full transition-colors duration-500 font-body p-4 md:p-8 flex flex-col items-center ${
-      isMidnightMode 
-        ? 'paper-texture-dark text-[#e0dbd3] dark' 
-        : 'paper-texture text-[#1a1a1a]'
-    }`}>
-      
-      {/* Outer broadsheet frame container */}
-      <div className={`w-full max-w-[1440px] border-2 flex flex-col p-4 md:p-6 transition-colors duration-500 ${
-        isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-      }`}>
-        
-        {/* TOP META-INFO ROW */}
-        <div className={`flex flex-col sm:flex-row items-center justify-between text-xs font-mono pb-2 border-b transition-colors duration-500 uppercase ${
-          isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-        }`}>
-          <div className="flex gap-4">
-            <span>{formattedDate}</span>
-            <span className="hidden sm:inline">|</span>
-            <span>PORTFOLIO EDITION</span>
-          </div>
-          <a 
-            href="https://niteshjatin.me" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="hover:underline my-1 sm:my-0 font-semibold uppercase"
-          >
-            niteshjatin.me
-          </a>
-          <div className="flex items-center gap-4">
-            <span>VOL. IV • NO. 171</span>
-            <span className="hidden sm:inline">|</span>
-            <span>20 PAGES</span>
-          </div>
-        </div>
-
-        {/* MASTHEAD: THE MAIN LOGO TITLE */}
-        <div className={`relative flex flex-col items-center py-6 border-b-4 border-double transition-colors duration-500 ${
-          isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-        }`}>
-          {/* Theme switcher stamp (Wow factor interactive element) */}
-          <button
-            onClick={handleToggleTheme}
-            className={`absolute right-0 top-1/2 -translate-y-1/2 flex flex-col items-center justify-center w-20 h-20 rounded-full border-2 border-dashed transition-all duration-300 hover:scale-105 ${
-              isMidnightMode 
-                ? 'border-[#ff7f41] text-[#ff7f41] hover:bg-[#ff7f41]/10' 
-                : 'border-[#8b1e3f] text-[#8b1e3f] hover:bg-[#8b1e3f]/5'
-            }`}
-            title="Click to toggle press run theme edition"
-          >
-            <span className="text-[8px] font-mono leading-none tracking-widest">PRESS RUN</span>
-            {isMidnightMode ? (
-              <Sun className="w-6 h-6 my-1 animate-spin-slow" />
-            ) : (
-              <Moon className="w-6 h-6 my-1" />
-            )}
-            <span className="text-[7px] font-mono leading-none font-bold uppercase">
-              {isMidnightMode ? 'DAY EDIT.' : 'NIGHT EDIT.'}
-            </span>
-          </button>
-
-          {/* Masthead title */}
-          <Link to="/" className="group block text-center focus:outline-none">
-            <h1 className="font-cinzel text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none group-hover:opacity-85 transition-opacity">
-              THE JOURNEY
-            </h1>
-            
-            {/* Divider Emblem */}
-            <div className="flex items-center justify-center gap-4 w-full my-2">
-              <div className={`h-[1px] flex-grow max-w-[150px] transition-colors duration-500 ${isMidnightMode ? 'bg-[#383633]' : 'bg-[#1a1a1a]'}`}></div>
-              <div className="flex items-center gap-1.5">
-                <Coffee className="w-4 h-4 text-accent" />
-                <span className="text-xs font-mono font-semibold tracking-wider">ESTD. 2023</span>
-                <Coffee className="w-4 h-4 text-accent" />
-              </div>
-              <div className={`h-[1px] flex-grow max-w-[150px] transition-colors duration-500 ${isMidnightMode ? 'bg-[#383633]' : 'bg-[#1a1a1a]'}`}></div>
-            </div>
-
-            <h1 className="font-cinzel text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none group-hover:opacity-85 transition-opacity">
-              GAZETTE
-            </h1>
-          </Link>
-          <p className="text-[10px] sm:text-xs font-mono tracking-widest text-center mt-2 opacity-85">
-            "THE TRUTH, THE CODE, AND THE ENGINEERING JOURNEY"
-          </p>
-        </div>
-
-        {/* SUB-NAV TOPICS (Double Rules) */}
-        <div className={`flex flex-wrap items-center justify-center gap-x-4 md:gap-x-6 gap-y-2 py-3.5 border-b-4 border-double text-xs md:text-sm font-semibold tracking-widest font-mono transition-colors duration-500 ${
-          isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-        }`}>
-          <Link to="/" className="hover:text-accent flex items-center gap-1 transition-colors">
-            <ArrowLeft className="w-3.5 h-3.5" /> BACK TO PORTFOLIO
-          </Link>
-          <span className="opacity-40">•</span>
-          <Link to="/experience" className="hover:text-accent transition-colors">EXPERIENCE</Link>
-          <span className="opacity-40">•</span>
-          <Link to="/certification" className="hover:text-accent transition-colors">CERTIFICATION</Link>
-          <span className="opacity-40">•</span>
-          <Link to="/blogs" className="hover:text-accent transition-colors">BLOGS</Link>
-          <span className="opacity-40">•</span>
-          <Link to="/code" className="hover:text-accent transition-colors">CODE</Link>
-          <span className="opacity-40">•</span>
-          <span className="text-accent">DESIGN</span>
-        </div>
-
-        {/* SCROLLING FINANCIAL STACK MARKET TICKER (Newspaper Financial section look) */}
-        <div className={`w-full overflow-hidden border-b py-2 flex items-center text-xs font-mono transition-colors duration-500 ${
-          isMidnightMode ? 'border-[#383633] bg-[#1a1a1a]' : 'border-[#1a1a1a] bg-[#faf9f6]'
-        }`}>
-          <div className="px-4 font-bold border-r flex items-center gap-1.5 shrink-0 select-none text-accent">
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>PORTFOLIO SHARES :</span>
-          </div>
-          <div className="flex whitespace-nowrap overflow-hidden relative w-full">
-            <div className="animate-ticker flex gap-8">
-              {/* Duplicate the array to scroll smoothly */}
-              {[...skillsData, ...skillsData, ...skillsData].map((skill, idx) => (
-                <div key={idx} className="flex items-center gap-1 text-xs select-none">
-                  <span className="font-bold">{skill.name}</span>
-                  <span className={skill.positive ? 'text-green-600 dark:text-green-400' : 'text-red-600'}>
-                    {skill.change}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* MAIN BODY GRID - 4 COLUMN LAYOUT */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 pt-6">
-          
-          {/* COLUMN 1: LEFT SIDEBAR ("INSIDE" STUFF & QUICK FACTS) */}
-          <div className={`lg:col-span-1 lg:border-r lg:pr-6 flex flex-col gap-6 transition-colors duration-500 ${
-            isMidnightMode ? 'lg:border-[#383633]' : 'lg:border-[#1a1a1a]'
-          }`}>
-            
-            {/* WEATHER & QUICK STATS WIDGET */}
-            <div className={`border p-4 transition-colors duration-500 rounded-sm ${
-              isMidnightMode ? 'border-[#383633] bg-[#161616]' : 'border-[#1a1a1a] bg-[#faf9f5]'
-            }`}>
-              <h3 className="font-cinzel text-base font-bold border-b pb-2 mb-3 uppercase tracking-wider">
-                TODAY'S BRIEF
-              </h3>
-              <div className="flex flex-col gap-2.5 font-mono text-xs">
-                <div className="flex justify-between">
-                  <span className="opacity-75">LOCATION:</span>
-                  <span className="font-bold">IN / GLOBAL</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="opacity-75">DEV STATUS:</span>
-                  <span className="font-bold text-green-600 dark:text-green-400">OPEN FOR ROLES</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="opacity-75">COFFEE INTAKE:</span>
-                  <span className="font-bold flex items-center gap-1">
-                    3 CUPS <Coffee className="w-3 h-3 text-accent" />
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="opacity-75">WEATHER:</span>
-                  <span className="font-bold">RAINY CODES</span>
-                </div>
-              </div>
-            </div>
-
-            {/* "INSIDE" INDEX SECTION */}
-            <div className="flex flex-col">
-              <h2 className={`font-cinzel text-xl font-bold uppercase tracking-wider border-b-2 pb-1.5 mb-3 transition-colors duration-500 ${
-                isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-              }`}>
-                INSIDE THE GAZETTE
-              </h2>
-              <div className="flex flex-col divide-y transition-colors duration-500 divide-current">
-                {insideStories.map((story, idx) => (
-                  <div key={idx} className="py-3 group cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 px-1 rounded-sm">
-                    <p className={`text-[10px] font-mono tracking-widest font-bold uppercase mb-1 ${
-                      idx % 2 === 0 ? 'text-accent' : 'text-[#8b1e3f] dark:text-[#f2647e]'
-                    }`}>
-                      {story.section} • {story.page}
-                    </p>
-                    <h4 className="font-playfair text-sm font-bold leading-snug group-hover:underline">
-                      {story.title}
-                    </h4>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* QUICK CONTACT POSTER */}
-            <div className={`mt-auto border-2 border-dashed p-4 flex flex-col items-center justify-center text-center transition-colors duration-500 ${
-              isMidnightMode ? 'border-[#ff7f41]/30 bg-[#161616]' : 'border-[#8b1e3f]/20 bg-[#faf9f5]'
-            }`}>
-              <span className="text-[10px] font-mono tracking-widest uppercase font-bold mb-2">SUBSCRIBE & CONNECT</span>
-              <p className="font-playfair text-xs leading-relaxed italic mb-4">
-                "For inquiries, contracts, or code collaboration, reach out via the official channels."
-              </p>
-              <div className="flex gap-4">
-                <a 
-                  href="https://github.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full border border-current hover:bg-accent hover:text-white transition-all"
-                  title="GitHub"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a 
-                  href="https://linkedin.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full border border-current hover:bg-accent hover:text-white transition-all"
-                  title="LinkedIn"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          {/* COLUMN 2 & 3: CENTER STORY (MAIN NEWS & PHOTO) */}
-          <div className={`lg:col-span-2 lg:border-r lg:px-2 flex flex-col transition-colors duration-500 ${
-            isMidnightMode ? 'lg:border-[#383633]' : 'lg:border-[#1a1a1a]'
-          }`}>
-            
-            {/* SPECIAL REPORT LABEL */}
-            <div className="flex items-center gap-2 mb-2">
-              <span className={`text-[10px] font-mono tracking-wider font-bold border-y py-0.5 ${mainStory.categoryColor}`}>
-                {mainStory.category}
-              </span>
-            </div>
-
-            {/* LEAD HEADLINE */}
-            <h2 
-              onClick={() => setSelectedArticle(mainStory)}
-              className="font-playfair text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight cursor-pointer hover:underline mb-4"
-            >
-              {mainStory.title}
-            </h2>
-
-            {/* LEAD SUB-HEADLINES BULLETS */}
-            <div className={`border-b pb-4 mb-4 flex flex-col gap-2 transition-colors duration-500 ${
-              isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-            }`}>
-              {mainStory.subtitles?.map((subtitle, idx) => (
-                <div key={idx} className="flex gap-2 items-start text-xs font-mono tracking-tight leading-relaxed opacity-90">
-                  <span className="text-accent shrink-0 text-lg leading-none">■</span>
-                  <p>{subtitle}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* AUTHOR BYLINE */}
-            <div className="flex items-center justify-between text-xs font-mono mb-4 italic opacity-85">
-              <span>By {mainStory.author}</span>
-              <span>{mainStory.location}</span>
-            </div>
-
-            {/* ARTICLE TEXT - MULTI COLUMN READ ON DESKTOP */}
-            <div 
-              onClick={() => setSelectedArticle(mainStory)}
-              className="font-playfair text-sm leading-relaxed text-justify md:newspaper-cols-2 md:newspaper-col-border cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] p-2 rounded-sm transition-all"
-            >
-              <p className="newspaper-drop-cap mb-3">
-                {mainStory.content[0]}
-              </p>
-              {mainStory.content.slice(1, 3).map((para, idx) => (
-                <p key={idx} className="mb-3 indent-6">
-                  {para}
-                </p>
-              ))}
-            </div>
-
-            {/* MAIN STORY IMAGE & CAPTION */}
-            {mainStory.image && (
-              <div className="my-4 flex flex-col border p-1 bg-black/5 dark:bg-white/5 transition-colors duration-500 border-current">
-                <img 
-                  src={mainStory.image} 
-                  alt={mainStory.title}
-                  className="w-full object-cover max-h-[380px] filter grayscale hover:grayscale-0 transition-all duration-700"
-                />
-                <p className={`text-[10px] font-mono p-2 leading-relaxed transition-colors duration-500 border-t mt-1 ${
-                  isMidnightMode ? 'border-[#383633] bg-[#1a1a1a]' : 'border-[#1a1a1a] bg-[#faf9f6]'
-                }`}>
-                  {mainStory.imageCaption}
-                </p>
-              </div>
-            )}
-
-            {/* MORE MAIN STORY CONTENT */}
-            <div 
-              onClick={() => setSelectedArticle(mainStory)}
-              className="font-playfair text-sm leading-relaxed text-justify md:newspaper-cols-2 md:newspaper-col-border cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] p-2 rounded-sm transition-all mt-2"
-            >
-              {mainStory.content.slice(3).map((para, idx) => (
-                <p key={idx} className="mb-3 indent-6">
-                  {para}
-                </p>
-              ))}
-            </div>
-
-          </div>
-
-          {/* COLUMN 4: RIGHT SIDEBAR (OTHER PORTFOLIO STORIES) */}
-          <div className="lg:col-span-1 flex flex-col gap-6">
-            
-            {sideArticles.map((article, idx) => (
-              <div 
-                key={article.id} 
-                className={`flex flex-col pb-6 cursor-pointer group ${
-                  idx < sideArticles.length - 1 
-                    ? `border-b transition-colors duration-500 ${isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'}` 
-                    : ''
-                }`}
-                onClick={() => setSelectedArticle(article)}
-              >
-                <span className={`text-[10px] font-mono tracking-wider font-bold mb-1.5 ${article.categoryColor}`}>
-                  {article.category}
-                </span>
-                <h3 className="font-playfair text-lg font-black leading-tight tracking-tight group-hover:underline mb-2">
-                  {article.title}
-                </h3>
-                <div className="flex justify-between text-[10px] font-mono italic opacity-75 mb-2">
-                  <span>By {article.author}</span>
-                  <span>{article.location}</span>
-                </div>
-                <p className="font-playfair text-xs leading-relaxed text-justify line-clamp-3 opacity-90">
-                  {article.content[0]}
-                </p>
-                <span className="text-[10px] font-mono text-accent mt-2 flex items-center gap-0.5 group-hover:underline">
-                  READ REPORT <Maximize2 className="w-2.5 h-2.5" />
-                </span>
-              </div>
-            ))}
-
-          </div>
-
-        </div>
-
-        {/* BOTTOM DOUBLE LINE DIVIDER */}
-        <div className={`mt-8 pt-4 border-t-4 border-double transition-colors duration-500 ${
-          isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-        }`}></div>
-
-        {/* FOOTER */}
-        <div className="flex flex-col md:flex-row items-center justify-between text-xs font-mono uppercase tracking-wider py-4 opacity-80 gap-4">
-          <p>© {new Date().getFullYear()} NITESH CHOURASIYA. EDITORIAL RESERVED.</p>
-          <div className="flex gap-6">
-            <Link to="/" className="hover:text-accent hover:underline">HOME</Link>
-            <Link to="/experience" className="hover:text-accent hover:underline">EXPERIENCE</Link>
-            <Link to="/blogs" className="hover:text-accent hover:underline">BLOGS</Link>
-          </div>
-        </div>
-
-      </div>
-
-      {/* ARTICLE READER MODAL (Classic overlay dialog) */}
-      {selectedArticle && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className={`relative w-full max-w-3xl max-h-[85vh] overflow-y-auto border-2 p-6 md:p-8 flex flex-col shadow-2xl transition-colors duration-500 ${
-            isMidnightMode 
-              ? 'paper-texture-dark text-[#e0dbd3] border-[#383633]' 
-              : 'paper-texture text-[#1a1a1a] border-[#1a1a1a]'
-          }`}>
-            
-            {/* Close button */}
-            <button
-              onClick={() => setSelectedArticle(null)}
-              className={`absolute top-4 right-4 p-1.5 rounded-full border transition-colors ${
-                isMidnightMode 
-                  ? 'border-[#383633] hover:bg-[#383633] text-[#e0dbd3]' 
-                  : 'border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white text-[#1a1a1a]'
-              }`}
-              title="Close article"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            {/* Article header */}
-            <div className="mb-4">
-              <span className={`text-xs font-mono tracking-wider font-bold uppercase ${selectedArticle.categoryColor}`}>
-                {selectedArticle.category}
-              </span>
-              <h2 className="font-playfair text-2xl md:text-4xl font-black leading-tight tracking-tight mt-1 mb-2">
-                {selectedArticle.title}
-              </h2>
-              <div className="flex items-center justify-between text-xs font-mono border-b pb-2 transition-colors duration-500 opacity-80 uppercase">
-                <span>By {selectedArticle.author || 'Staff Writer'}</span>
-                <span>{selectedArticle.location || 'GLOBAL'}</span>
-              </div>
-            </div>
-
-            {/* Article content */}
-            <div className="font-playfair text-sm md:text-base leading-relaxed text-justify space-y-4 max-w-2xl mx-auto overflow-y-auto pr-2">
-              
-              {/* Optional article image inside modal */}
-              {selectedArticle.image && (
-                <div className="my-4 border p-1 bg-black/5 dark:bg-white/5 border-current">
-                  <img 
-                    src={selectedArticle.image} 
-                    alt={selectedArticle.title}
-                    className="w-full object-cover max-h-[300px] filter grayscale"
-                  />
-                  <p className={`text-[10px] font-mono p-2 leading-relaxed border-t mt-1 ${
-                    isMidnightMode ? 'border-[#383633] bg-[#1a1a1a]' : 'border-[#1a1a1a] bg-[#faf9f6]'
-                  }`}>
-                    {selectedArticle.imageCaption}
-                  </p>
-                </div>
-              )}
-
-              {/* Main text with drop cap */}
-              <p className="newspaper-drop-cap">
-                {selectedArticle.content[0]}
-              </p>
-              
-              {selectedArticle.content.slice(1).map((para, idx) => (
-                <p key={idx} className="indent-6">
-                  {para}
-                </p>
-              ))}
-            </div>
-
-            {/* Modal footer stamp */}
-            <div className={`mt-6 pt-4 border-t flex justify-between items-center text-xs font-mono transition-colors duration-500 ${
-              isMidnightMode ? 'border-[#383633]' : 'border-[#1a1a1a]'
-            }`}>
-              <div className="flex items-center gap-1">
-                <BookOpen className="w-3.5 h-3.5 text-accent" />
-                <span>THE JOURNEY GAZETTE</span>
-              </div>
-              <button 
-                onClick={() => setSelectedArticle(null)}
-                className="hover:underline text-accent font-bold"
-              >
-                RETURN TO BROADSHEET
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-    </div>
+    <button type="button" onClick={copy} data-cursor="Copy" className="card-ol lift group flex h-full flex-col items-stretch justify-start overflow-hidden text-left" aria-label={`${name}, ${hex}. Copy the colour code.`}>
+      <span className="relative block h-24 shrink-0" style={{ background: token ? `hsl(var(${token}))` : hex }}>
+        <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-black/15 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" style={{ color: fg }}>
+          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+        </span>
+      </span>
+      <span className="block p-4">
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="font-display text-base font-extrabold">{name}</span>
+          <span className="font-mono text-[11px] text-ink2">{copied ? "copied" : hex}</span>
+        </span>
+        <span className="mt-1 block text-[13px] leading-snug text-ink2">{use}</span>
+      </span>
+    </button>
   );
 }
+
+const Design = () => {
+  useReveal();
+  const dark = typeof document !== "undefined" && document.documentElement.classList.contains("dark");
+
+  return (
+    <main className="mx-auto max-w-6xl px-5 pb-16 pt-8 md:px-10 md:pt-12">
+      <header className="tile bg-lav px-6 py-9 md:px-10 md:py-12">
+        <Wave className="right-0 top-0 w-64 text-lav2" />
+        <Waves className="inset-x-0 bottom-0 h-20 w-full text-lav2" />
+        <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
+          <div>
+            <span className="tag bg-paper/70 text-a-purple">Design system</span>
+            <h1 className="mt-5 font-display font-black leading-[1.04] text-[clamp(2.3rem,6vw,4.2rem)]">
+              How this site is <Slab>put together</Slab>
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink md:text-lg">
+              The colours, type, components and the firefly behind this portfolio. It is the same language I designed for
+              Outlawed 2.0, turned on myself.
+            </p>
+          </div>
+          <Jugnu wave track className="hidden h-44 w-auto md:block" />
+        </div>
+      </header>
+
+      {/* colour */}
+      <section className="pt-14 md:pt-20">
+        <SectionHeader index="01" label="Colour" title={<>Cream on <Slab animate>lavender</Slab></>}>
+          A warm paper panel floating on lavender, with grape for actions and sun for emphasis. Tap a swatch to copy its code.
+        </SectionHeader>
+        <h3 className="eyebrow mb-3 text-a-purple">Surfaces · follow the theme</h3>
+        <div className="reveal grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+          {surfaces.map((s) => <Swatch key={s.name} name={s.name} hex={dark ? s.dark : s.light} use={s.use} token={s.token} />)}
+        </div>
+        <h3 className="eyebrow mb-3 mt-9 text-a-purple">Brand · the same in both themes</h3>
+        <div className="reveal grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+          {brand.map((s) => <Swatch key={s.name} {...s} />)}
+        </div>
+        <h3 className="eyebrow mb-3 mt-9 text-a-purple">Tints · a tile colour and the text that sits on it</h3>
+        <div className="reveal grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
+          {toneOrder.map((key) => {
+            const t = tones[key];
+            return (
+              <div key={key} className={`tile ${t.tile} p-5`}>
+                <Wave className={`right-0 top-0 w-20 ${t.blob}`} />
+                <p className={`font-display text-3xl font-black leading-none ${t.text}`}>Aa</p>
+                <p className={`eyebrow mt-3 ${t.text}`}>{key}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* type */}
+      <section className="pt-14 md:pt-20">
+        <SectionHeader index="02" label="Type" dots="text-grape-2" title={<>Three <Slab animate>voices</Slab></>}>
+          A chunky display face for headlines, a calm sans for reading, and a mono for labels and numbers.
+        </SectionHeader>
+        <div className="reveal grid gap-4 md:gap-5 lg:grid-cols-3">
+          <div className="card-ol p-6 md:p-7">
+            <span className="tag bg-t-lav text-a-purple">Display · Gabarito</span>
+            <p className="mt-5 font-display text-6xl font-black leading-none">Ship it.</p>
+            <p className="mt-4 font-display text-xl font-extrabold">Headlines, numbers, buttons</p>
+            <p className="mt-1 font-mono text-[11px] text-ink2">800–900 · tight leading</p>
+          </div>
+          <div className="card-ol p-6 md:p-7">
+            <span className="tag bg-t-mint text-a-green">Body · Figtree</span>
+            <p className="mt-5 text-lg leading-relaxed">
+              I build products people actually use: web platforms, mobile apps and the hardware behind them.
+            </p>
+            <p className="mt-4 font-display text-xl font-extrabold">Paragraphs and UI</p>
+            <p className="mt-1 font-mono text-[11px] text-ink2">400–700 · 1.6 line height</p>
+          </div>
+          <div className="card-ol p-6 md:p-7">
+            <span className="tag bg-t-yellow text-a-amber">Mono · JetBrains Mono</span>
+            <p className="mt-5 font-mono text-2xl font-bold">01 / 08</p>
+            <p className="eyebrow mt-3 text-ink2">Eyebrow label</p>
+            <p className="mt-4 font-display text-xl font-extrabold">Labels, counters, code</p>
+            <p className="mt-1 font-mono text-[11px] text-ink2">uppercase · 0.14em tracking</p>
+          </div>
+        </div>
+      </section>
+
+      {/* components */}
+      <section className="pt-14 md:pt-20">
+        <SectionHeader index="03" label="Components" dots="text-leaf" title={<>The <Slab animate>parts bin</Slab></>}>
+          Every page on this site is built from these.
+        </SectionHeader>
+        <div className="reveal grid gap-4 md:gap-5 lg:grid-cols-2">
+          <div className="card-ol p-6 md:p-7">
+            <h3 className="eyebrow text-a-purple">Buttons</h3>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <button type="button" className="btn btn-primary">Primary <ArrowUpRight className="h-4 w-4" /></button>
+              <button type="button" className="btn btn-ghost">Secondary</button>
+              <button type="button" className="btn btn-sun">Sun</button>
+              <button type="button" className="btn btn-primary btn-sm">Small</button>
+            </div>
+            <h3 className="eyebrow mt-8 text-a-purple">Tags and chips</h3>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {toneOrder.map((key) => <span key={key} className={`tag ${tones[key].tile} ${tones[key].text}`}>{key}</span>)}
+              <span className="chip">Next.js</span><span className="chip">ESP32</span><span className="chip">Flutter</span>
+            </div>
+            <h3 className="eyebrow mt-8 text-a-purple">Dotted connector</h3>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-t-lav font-mono text-xs font-bold text-a-purple">01</span>
+              <span className="dotline flex-1 text-tang" />
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-t-mint font-mono text-xs font-bold text-a-green">02</span>
+              <span className="dotline flex-1 text-grape-2" />
+              <LogoMark />
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:gap-5">
+            <div className="card-ol p-6 md:p-7">
+              <h3 className="eyebrow text-a-purple">The highlight slab</h3>
+              <p className="mt-4 font-display text-4xl font-black leading-[1.1]">One word gets <Slab>the slab</Slab></p>
+              <p className="mt-3 text-[15px] text-ink2">Yellow on ink, tilted two degrees. Once per headline, never more.</p>
+            </div>
+            <div className="tile bg-grape p-6 text-cream md:p-7">
+              <Wave className="right-0 top-0 w-40 text-grape-2/60" />
+              <Waves className="inset-x-0 bottom-0 h-14 w-full text-grape-3" />
+              <Sparkle className="absolute right-24 top-8 w-4 text-sun animate-twinkle" />
+              <h3 className="eyebrow relative text-sun">The wave card</h3>
+              <p className="relative mt-3 font-display text-2xl font-extrabold leading-tight">Grape, with a blob in the corner and waves along the bottom.</p>
+              <p className="relative mt-2 text-[15px] text-cream/80">Reserved for the one thing on a page that matters most.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* jugnu */}
+      <section className="pt-14 md:pt-20">
+        <SectionHeader index="04" label="Jugnu" dots="text-sun-2" title={<>The <Slab animate>firefly</Slab></>}>
+          Jugnu is Hindi for firefly. He is drawn entirely in SVG and animated with CSS, so he costs a few kilobytes and no images.
+        </SectionHeader>
+        <div className="reveal grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+          {moods.map((m, i) => {
+            const t = tones[toneOrder[i]];
+            return (
+              <div key={m.name} className={`tile ${t.tile} flex flex-col items-center px-4 pb-5 pt-6 text-center`}>
+                <Wave className={`right-0 top-0 w-24 ${t.blob}`} />
+                <Jugnu mood={m.mood} wave={m.wave} track={m.name === "Watching"} className="h-32 w-auto md:h-40" title={`Jugnu the firefly, ${m.name.toLowerCase()}`} />
+                <p className="mt-3 font-display text-lg font-extrabold">{m.name}</p>
+                <p className="mt-1 text-[13px] leading-snug text-ink2">{m.where}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* motion */}
+      <section className="pt-14 md:pt-20">
+        <SectionHeader index="05" label="Motion" dots="text-tang" title={<>Moves with <Slab animate>a reason</Slab></>}>
+          Motion points at what changed, then gets out of the way. With reduced motion turned on, all of it stops.
+        </SectionHeader>
+        <div className="reveal grid gap-4 md:grid-cols-3 md:gap-5">
+          {motion.map((m, i) => {
+            const t = tones[toneOrder[(i + 2) % toneOrder.length]];
+            return (
+              <div key={m.title} className={`tile lift ${t.tile} p-6 md:p-7`}>
+                <Wave className={`right-0 top-0 w-24 ${t.blob}`} />
+                <span className={`eyebrow inline-flex items-center gap-2 ${t.text}`}><m.icon className="h-3.5 w-3.5" /> {m.title}</span>
+                <p className="mt-3 leading-relaxed">{m.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default Design;

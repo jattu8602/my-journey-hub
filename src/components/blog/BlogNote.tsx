@@ -7,48 +7,24 @@ interface BlogNoteProps {
   children: React.ReactNode;
 }
 
-const BlogNote = ({ type = 'info', title, children }: BlogNoteProps) => {
-  const configs = {
-    info: {
-      icon: Info,
-      bg: 'bg-blue-500/10 border-blue-500/30',
-      iconColor: 'text-blue-400',
-      titleColor: 'text-blue-300',
-    },
-    warning: {
-      icon: AlertTriangle,
-      bg: 'bg-amber-500/10 border-amber-500/30',
-      iconColor: 'text-amber-400',
-      titleColor: 'text-amber-300',
-    },
-    success: {
-      icon: CheckCircle,
-      bg: 'bg-green-500/10 border-green-500/30',
-      iconColor: 'text-green-400',
-      titleColor: 'text-green-300',
-    },
-    tip: {
-      icon: Lightbulb,
-      bg: 'bg-purple-500/10 border-purple-500/30',
-      iconColor: 'text-purple-400',
-      titleColor: 'text-purple-300',
-    },
-  };
+const configs = {
+  info: { icon: Info, bg: 'bg-t-blue', color: 'text-a-blue' },
+  warning: { icon: AlertTriangle, bg: 'bg-t-yellow', color: 'text-a-amber' },
+  success: { icon: CheckCircle, bg: 'bg-t-mint', color: 'text-a-green' },
+  tip: { icon: Lightbulb, bg: 'bg-t-lav', color: 'text-a-purple' },
+};
 
+const BlogNote = ({ type = 'info', title, children }: BlogNoteProps) => {
   const config = configs[type];
   const Icon = config.icon;
 
   return (
-    <div className={cn("rounded-lg border p-4 my-6", config.bg)}>
+    <div className={cn('my-6 rounded-[1.25rem] p-4 sm:p-5', config.bg)}>
       <div className="flex gap-3">
-        <Icon className={cn("w-5 h-5 flex-shrink-0 mt-0.5", config.iconColor)} />
-        <div>
-          {title && (
-            <h5 className={cn("font-medium mb-1", config.titleColor)}>{title}</h5>
-          )}
-          <div className="text-sm text-muted-foreground leading-relaxed">
-            {children}
-          </div>
+        <Icon className={cn('mt-0.5 h-5 w-5 flex-shrink-0', config.color)} />
+        <div className="min-w-0">
+          {title && <h5 className={cn('mb-1 font-display text-base font-extrabold', config.color)}>{title}</h5>}
+          <div className="text-[15px] leading-relaxed text-ink">{children}</div>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Clock, Calendar, User } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -27,28 +28,28 @@ const tocItems = [
 
 const NextJsForBeginners = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">React Framework</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">React Framework</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Next.js for Beginners
-                <span className="block text-primary mt-2">The Complete Guide</span>
+                <span className="post-slab">The Complete Guide</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 A comprehensive guide to getting started with Next.js 14 - the React framework
@@ -56,7 +57,7 @@ const NextJsForBeginners = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=600&fit=crop"
                   alt="Next.js Development"
@@ -108,7 +109,7 @@ const NextJsForBeginners = () => {
                 <li>TypeScript support</li>
               </ul>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-8">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-8">
                 <img
                   src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=800&h=400&fit=crop"
                   alt="React and Next.js ecosystem"
@@ -274,8 +275,8 @@ export default function BlogPost({ params }: BlogPostProps) {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-8">
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">Server Components (Default)</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">Server Components (Default)</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Render on the server</li>
                       <li>• Can fetch data directly</li>
@@ -283,8 +284,8 @@ export default function BlogPost({ params }: BlogPostProps) {
                       <li>• Cannot use hooks or events</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">Client Components</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">Client Components</h4>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Render in the browser</li>
                       <li>• Can use useState, useEffect</li>
@@ -441,20 +442,20 @@ const user = await fetchUser(2);
               </p>
 
               <div className="space-y-4 mb-8">
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">1. CSS Modules</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">1. CSS Modules</h4>
                   <p className="text-sm text-muted-foreground">
                     Scoped CSS with <code className="px-1 bg-secondary rounded">.module.css</code> files
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">2. Tailwind CSS</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">2. Tailwind CSS</h4>
                   <p className="text-sm text-muted-foreground">
                     Utility-first CSS framework (recommended)
                   </p>
                 </div>
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50">
-                  <h4 className="font-bold text-foreground mb-2">3. CSS-in-JS</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card">
+                  <h4 className="font-display font-extrabold text-ink mb-2">3. CSS-in-JS</h4>
                   <p className="text-sm text-muted-foreground">
                     Libraries like styled-components or Emotion
                   </p>
@@ -505,7 +506,7 @@ vercel
                 Each push to your main branch triggers a new deployment.
               </BlogNote>
 
-              <div className="rounded-xl overflow-hidden border border-border/50 my-8">
+              <div className="rounded-[1.25rem] overflow-hidden border border-line my-8">
                 <img
                   src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop"
                   alt="Deployment Dashboard"
@@ -534,35 +535,36 @@ vercel
                 <li>Testing with Jest and Playwright</li>
               </ul>
 
-              <div className="p-6 rounded-xl border border-accent/30 bg-accent/5">
-                <h4 className="font-display font-bold text-foreground mb-4">📚 Resources</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">📚 Resources</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li>
                     <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       Official Next.js Documentation
                     </a>
                   </li>
                   <li>
                     <a href="https://nextjs.org/learn" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       Next.js Interactive Tutorial
                     </a>
                   </li>
                   <li>
                     <a href="https://github.com/vercel/next.js" target="_blank" rel="noopener noreferrer"
-                       className="text-primary hover:underline">
+                       className="text-a-purple hover:underline">
                       Next.js GitHub Repository
                     </a>
                   </li>
                 </ul>
               </div>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>

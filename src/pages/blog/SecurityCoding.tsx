@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock, Calendar, Shield, Lock, Key, AlertTriangle } from "lucide-react";
 import BackToBlogs from "@/components/blog/BackToBlogs";
+import PostEnd from "@/components/blog/PostEnd";
 import TableOfContents from "@/components/blog/TableOfContents";
 import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import CodeBlock from "@/components/blog/CodeBlock";
@@ -25,28 +26,28 @@ const tocItems = [
 
 const SecurityCoding = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="post-page">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="post-bar">
+        <div className="post-bar-in">
           <BackToBlogs />
           <MobileTableOfContents items={tocItems} />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="post-main">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12">
           {/* Main Content */}
-          <article className="prose prose-invert max-w-none">
+          <article className="post-body min-w-0">
             {/* Hero Section */}
             <div className="mb-12">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <span className="text-sm font-medium uppercase tracking-wider">Web Security</span>
+              <div className="flex items-center gap-2 text-a-purple mb-4">
+                <span className="tag bg-t-lav text-a-purple">Web Security</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h1 className="post-title">
                 Security-Focused Coding
-                <span className="block text-primary mt-2">The Complete Guide</span>
+                <span className="post-slab">The Complete Guide</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 Master authentication internals, understand common web attacks, and implement
@@ -54,7 +55,7 @@ const SecurityCoding = () => {
               </p>
 
               {/* Featured image */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-border/50 mb-8">
+              <div className="mt-8 rounded-[1.25rem] overflow-hidden border border-line mb-8">
                 <img
                   src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&h=600&fit=crop"
                   alt="Security and Code"
@@ -64,10 +65,10 @@ const SecurityCoding = () => {
 
               {/* Difficulty badge */}
               <div className="flex gap-3 mt-6 mb-8">
-                <span className="px-4 py-2 rounded-full bg-red-500/10 text-red-400 text-sm font-medium border border-red-500/20">
+                <span className="px-4 py-2 rounded-full bg-t-peach text-a-red text-sm font-medium border border-a-red/35">
                   🔒 Security
                 </span>
-                <span className="px-4 py-2 rounded-full bg-green-500/10 text-green-400 text-sm font-medium border border-green-500/20">
+                <span className="px-4 py-2 rounded-full bg-t-mint text-a-green text-sm font-medium border border-a-green/35">
                   High ROI
                 </span>
               </div>
@@ -100,20 +101,20 @@ const SecurityCoding = () => {
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-red-400 mb-1">SQLi</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-red mb-1">SQLi</div>
                   <div className="text-xs text-muted-foreground">Injection</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-yellow-400 mb-1">XSS</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-amber mb-1">XSS</div>
                   <div className="text-xs text-muted-foreground">Scripts</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-purple-400 mb-1">CSRF</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-purple mb-1">CSRF</div>
                   <div className="text-xs text-muted-foreground">Forgery</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-card/50 border border-border/50">
-                  <div className="text-2xl font-bold text-blue-400 mb-1">OAuth</div>
+                <div className="text-center p-4 rounded-2xl bg-card border border-line">
+                  <div className="text-2xl font-bold text-a-blue mb-1">OAuth</div>
                   <div className="text-xs text-muted-foreground">Auth</div>
                 </div>
               </div>
@@ -132,8 +133,8 @@ const SecurityCoding = () => {
                 <h3 className="text-2xl font-semibold mb-4">JWT vs Sessions</h3>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                    <h4 className="font-bold text-blue-400 mb-2">🍪 Session-Based Auth</h4>
+                  <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                    <h4 className="font-bold text-a-blue mb-2">🍪 Session-Based Auth</h4>
                     <p className="text-sm text-muted-foreground mb-3">
                       Server stores session data, client gets a session ID cookie.
                     </p>
@@ -146,8 +147,8 @@ const SecurityCoding = () => {
                       <li>- CSRF vulnerable if using cookies</li>
                     </ul>
                   </div>
-                  <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                    <h4 className="font-bold text-green-400 mb-2">🎟️ JWT-Based Auth</h4>
+                  <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                    <h4 className="font-bold text-a-green mb-2">🎟️ JWT-Based Auth</h4>
                     <p className="text-sm text-muted-foreground mb-3">
                       Self-contained token with user data, signed by server.
                     </p>
@@ -162,8 +163,8 @@ const SecurityCoding = () => {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Session Flow</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Session Flow</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`1. User logs in with credentials
    Client ──POST /login──→ Server
@@ -182,8 +183,8 @@ const SecurityCoding = () => {
                   </pre>
                 </div>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">JWT Flow</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">JWT Flow</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`1. User logs in with credentials
    Client ──POST /login──→ Server
@@ -276,8 +277,8 @@ try {
                   allowing silent token renewal.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Token Pair Strategy</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Token Pair Strategy</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`ACCESS TOKEN                    REFRESH TOKEN
 ├─ Short-lived (15 min)         ├─ Long-lived (7-30 days)
@@ -426,8 +427,8 @@ async function authMiddleware(req, res, next) {
                   use. This limits the window of opportunity if a token is stolen.
                 </p>
 
-                <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5 my-6">
-                  <h4 className="font-bold text-red-400 mb-3">Detecting Token Theft</h4>
+                <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach my-6">
+                  <h4 className="font-bold text-a-red mb-3">Detecting Token Theft</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`SCENARIO: Attacker steals refresh token
 
@@ -556,8 +557,8 @@ class TokenFamilyService {
                   Attackers can manipulate queries to access or destroy data.
                 </p>
 
-                <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5 my-6">
-                  <h4 className="font-bold text-red-400 mb-3">💀 The Attack</h4>
+                <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach my-6">
+                  <h4 className="font-bold text-a-red mb-3">💀 The Attack</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`VULNERABLE CODE:
 const query = "SELECT * FROM users WHERE username = '" + username + "'";
@@ -708,8 +709,8 @@ results.join('\\n');`}
                   so the server thinks the request is legitimate.
                 </p>
 
-                <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5 my-6">
-                  <h4 className="font-bold text-red-400 mb-3">💀 The Attack</h4>
+                <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach my-6">
+                  <h4 className="font-bold text-a-red mb-3">💀 The Attack</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`1. User logs into bank.com
    Browser gets session cookie: session_id=abc123
@@ -828,8 +829,8 @@ app.use((req, res, next) => {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-lg border border-red-500/30 bg-red-500/5">
-                    <h4 className="font-bold text-red-400 mb-2">Stored XSS</h4>
+                  <div className="p-4 rounded-2xl border border-a-red/35 bg-t-peach">
+                    <h4 className="font-bold text-a-red mb-2">Stored XSS</h4>
                     <p className="text-sm text-muted-foreground">
                       Malicious script is saved to the database (e.g., in a comment).
                       Every user who views the page executes the script.
@@ -842,8 +843,8 @@ app.use((req, res, next) => {
 Stored in DB, shown to all users!`}
                     </pre>
                   </div>
-                  <div className="p-4 rounded-lg border border-yellow-500/30 bg-yellow-500/5">
-                    <h4 className="font-bold text-yellow-400 mb-2">Reflected XSS</h4>
+                  <div className="p-4 rounded-2xl border border-a-amber/35 bg-t-yellow">
+                    <h4 className="font-bold text-a-amber mb-2">Reflected XSS</h4>
                     <p className="text-sm text-muted-foreground">
                       Malicious script is in the URL. Victim clicks a crafted link,
                       script executes immediately.
@@ -858,8 +859,8 @@ Page shows: "Results for: <script>..."`}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-lg border border-purple-500/30 bg-purple-500/5 my-6">
-                  <h4 className="font-bold text-purple-400 mb-2">DOM-Based XSS</h4>
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav my-6">
+                  <h4 className="font-bold text-a-purple mb-2">DOM-Based XSS</h4>
                   <p className="text-sm text-muted-foreground">
                     The attack payload is executed as a result of modifying the DOM
                     in the victim's browser. The malicious script never goes to the server.
@@ -1023,8 +1024,8 @@ results.join('\\n');`}
                   server-side applications that can securely store secrets.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">Authorization Code Flow</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">Authorization Code Flow</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`┌──────────┐                              ┌──────────┐
 │   User   │                              │  Google  │
@@ -1173,8 +1174,8 @@ app.get('/auth/google/callback', async (req, res) => {
                   "pixie") adds security without needing a secret — it's now recommended for ALL OAuth flows.
                 </p>
 
-                <div className="p-4 rounded-lg border border-border/50 bg-card/50 my-6">
-                  <h4 className="font-bold text-foreground mb-3">PKCE Flow</h4>
+                <div className="p-4 rounded-2xl border border-line bg-card my-6">
+                  <h4 className="font-display font-extrabold text-ink mb-3">PKCE Flow</h4>
                   <pre className="text-sm font-mono text-muted-foreground whitespace-pre-wrap">
 {`PROBLEM: Without client_secret, anyone who intercepts the
 authorization code can exchange it for tokens!
@@ -1355,8 +1356,8 @@ function CallbackPage() {
               <h2 className="text-3xl font-bold mb-6">Security Checklist</h2>
 
               <div className="space-y-4 mb-6">
-                <div className="p-4 rounded-lg border border-green-500/30 bg-green-500/5">
-                  <h4 className="font-bold text-green-400 mb-2">Authentication</h4>
+                <div className="p-4 rounded-2xl border border-a-green/35 bg-t-mint">
+                  <h4 className="font-bold text-a-green mb-2">Authentication</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>☐ Use short-lived access tokens (15 min)</li>
                     <li>☐ Implement refresh token rotation</li>
@@ -1365,8 +1366,8 @@ function CallbackPage() {
                     <li>☐ Add MFA for sensitive accounts</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-blue-500/30 bg-blue-500/5">
-                  <h4 className="font-bold text-blue-400 mb-2">Injection Prevention</h4>
+                <div className="p-4 rounded-2xl border border-a-blue/35 bg-t-blue">
+                  <h4 className="font-bold text-a-blue mb-2">Injection Prevention</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>☐ Use parameterized queries (never string concat)</li>
                     <li>☐ Validate and sanitize all input</li>
@@ -1375,8 +1376,8 @@ function CallbackPage() {
                     <li>☐ Implement Content Security Policy</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-purple-500/30 bg-purple-500/5">
-                  <h4 className="font-bold text-purple-400 mb-2">Session Security</h4>
+                <div className="p-4 rounded-2xl border border-a-purple/35 bg-t-lav">
+                  <h4 className="font-bold text-a-purple mb-2">Session Security</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>☐ Use HttpOnly, Secure, SameSite cookies</li>
                     <li>☐ Implement CSRF protection</li>
@@ -1385,8 +1386,8 @@ function CallbackPage() {
                     <li>☐ Provide "logout everywhere" option</li>
                   </ul>
                 </div>
-                <div className="p-4 rounded-lg border border-orange-500/30 bg-orange-500/5">
-                  <h4 className="font-bold text-orange-400 mb-2">Headers & Transport</h4>
+                <div className="p-4 rounded-2xl border border-a-orange/35 bg-t-peach">
+                  <h4 className="font-bold text-a-orange mb-2">Headers & Transport</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>☐ Force HTTPS (HSTS header)</li>
                     <li>☐ Set X-Content-Type-Options: nosniff</li>
@@ -1402,30 +1403,30 @@ function CallbackPage() {
             <section id="resources" className="mb-16">
               <h2 className="text-3xl font-bold mb-6">Resources</h2>
 
-              <div className="p-6 rounded-xl border border-accent/30 bg-accent/5 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">📚 Essential Reading</h4>
+              <div className="p-6 rounded-[1.25rem] border border-a-purple/35 bg-t-lav mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">📚 Essential Reading</h4>
                 <ul className="text-muted-foreground space-y-3">
                   <li>
-                    <span className="text-primary font-medium">"OWASP Top 10"</span>
+                    <span className="text-a-purple font-medium">"OWASP Top 10"</span>
                     <span className="text-sm ml-2">— The most critical web security risks</span>
                   </li>
                   <li>
-                    <span className="text-primary font-medium">"OAuth 2.0 Simplified"</span>
+                    <span className="text-a-purple font-medium">"OAuth 2.0 Simplified"</span>
                     <span className="text-sm ml-2">— Aaron Parecki (oauth.net)</span>
                   </li>
                   <li>
-                    <span className="text-primary font-medium">"JWT Handbook"</span>
+                    <span className="text-a-purple font-medium">"JWT Handbook"</span>
                     <span className="text-sm ml-2">— Auth0 (free PDF)</span>
                   </li>
                   <li>
-                    <span className="text-primary font-medium">"Web Application Security"</span>
+                    <span className="text-a-purple font-medium">"Web Application Security"</span>
                     <span className="text-sm ml-2">— Andrew Hoffman (O'Reilly)</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="p-6 rounded-xl border border-border/50 bg-card/50 mb-6">
-                <h4 className="font-display font-bold text-foreground mb-4">🛠️ Practice</h4>
+              <div className="p-6 rounded-[1.25rem] border border-line bg-card mb-6">
+                <h4 className="font-display font-display font-extrabold text-ink mb-4">🛠️ Practice</h4>
                 <div className="grid md:grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-foreground font-bold">CTF Platforms:</span>
@@ -1454,11 +1455,12 @@ function CallbackPage() {
                 interviews and can differentiate you from other candidates!
               </BlogNote>
             </section>
+          <PostEnd />
           </article>
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-32">
               <TableOfContents items={tocItems} />
             </div>
           </aside>
